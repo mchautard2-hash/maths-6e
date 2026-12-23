@@ -183,12 +183,12 @@ Quelle notion veux-tu comprendre ?
 ### 🔢 Chiffre ou nombre ?
 Les **chiffres** sont les 10 symboles 0, 1, 2, 3, 4, 5, 6, 7, 8 et 9. Ils servent à écrire les **nombres**, comme les lettres servent à écrire les mots.
 
-:::info 💡 Exemple
+:::info Exemple
 Le nombre 2 026 s’écrit avec 4 chiffres : 2, 0, 2 et 6.  
 7 est à la fois un chiffre et un nombre (un nombre d’un seul chiffre).
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 On ne dit pas « le chiffre 2 026 », mais « le nombre 2 026 ».
 :::
 
@@ -258,11 +258,11 @@ On regroupe les chiffres **par 3 en partant de la droite** : ce sont les classes
 
 <div class="fig"><table class="tab"><tr><th colspan="3">millions</th><th colspan="3">mille</th><th colspan="3">unités</th></tr><tr><td>c</td><td>d</td><td>u</td><td>c</td><td>d</td><td>u</td><td>c</td><td>d</td><td>u</td></tr><tr class="ch"><td></td><td>4</td><td>5</td><td>7</td><td>1</td><td>2</td><td>5</td><td>4</td><td>2</td></tr></table></div>
 
-:::info 💡 Exemple
+:::info Exemple
 Dans 45 712 542 : le chiffre des centaines de mille est 7 ; le 5 de droite vaut 5 centaines, soit 500.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 **Chiffre des** centaines ≠ **nombre de** centaines ! Dans 45 712 542, le chiffre des centaines est 5, mais le nombre de centaines est 457 125 : on prend tout ce qui est à gauche, jusqu’au chiffre des centaines compris.
 :::
 
@@ -333,7 +333,7 @@ On met des **traits d’union entre tous les mots** du nombre.
 **Mille** ne prend jamais de s.  
 **Cent** et **vingt** prennent un s quand ils sont multipliés et ne sont suivis d’aucun autre nombre.
 
-:::info 💡 Exemple
+:::info Exemple
 300 → trois-cents  
 306 → trois-cent-six  
 80 → quatre-vingts  
@@ -341,7 +341,7 @@ On met des **traits d’union entre tous les mots** du nombre.
 4 000 → quatre-mille
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 « Mille » est invariable : deux-mille, et jamais « deux-milles ».  
 200 000 s’écrit deux-cent-mille : « cent » est suivi de « mille », donc pas de s.
 :::
@@ -413,12 +413,12 @@ Tu as répondu **deux-cent-quatre-vingt**.
 Le nombre qui a **le plus de chiffres** est le plus grand.  
 S’ils ont autant de chiffres, on compare les chiffres **de gauche à droite**, jusqu’au premier qui est différent.
 
-:::info 💡 Exemple
+:::info Exemple
 9 999 < 10 000 (4 chiffres contre 5).  
 45 712 > 45 698 : 45 = 45, puis 7 > 6.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 La **pointe** du signe < ou > montre toujours le plus petit nombre.  
 « Croissant » = du plus petit au plus grand ; « décroissant » = du plus grand au plus petit.
 :::
@@ -488,13 +488,13 @@ Ce rangement est juste, mais il est **décroissant** (du plus grand au plus peti
 
 <div class="fig"><svg viewBox="0 0 240 48" width="240"><line x1="4" y1="22" x2="236" y2="22" stroke="#222" stroke-width="2"/><path d="M236 22 l-8 -4 v8z" fill="#222"/><line x1="22" y1="17" x2="22" y2="27" stroke="#222" stroke-width="1.5"/><line x1="41.6" y1="17" x2="41.6" y2="27" stroke="#222" stroke-width="1.5"/><line x1="61.2" y1="17" x2="61.2" y2="27" stroke="#222" stroke-width="1.5"/><line x1="80.80000000000001" y1="17" x2="80.80000000000001" y2="27" stroke="#222" stroke-width="1.5"/><line x1="100.4" y1="17" x2="100.4" y2="27" stroke="#222" stroke-width="1.5"/><line x1="120" y1="17" x2="120" y2="27" stroke="#222" stroke-width="1.5"/><line x1="139.60000000000002" y1="17" x2="139.60000000000002" y2="27" stroke="#222" stroke-width="1.5"/><line x1="159.20000000000002" y1="17" x2="159.20000000000002" y2="27" stroke="#222" stroke-width="1.5"/><line x1="178.8" y1="17" x2="178.8" y2="27" stroke="#222" stroke-width="1.5"/><line x1="198.4" y1="17" x2="198.4" y2="27" stroke="#222" stroke-width="1.5"/><line x1="218" y1="17" x2="218" y2="27" stroke="#222" stroke-width="1.5"/><text x="22" y="42" font-size="12" text-anchor="middle">1 400</text><text x="218" y="42" font-size="12" text-anchor="middle">1 500</text><path d="M63.08 18 l8 8 M71.08 18 l-8 8" stroke="#c0392b" stroke-width="2"/><text x="67.08" y="12" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">1 423</text></svg></div>
 
-:::info 💡 Exemple
+:::info Exemple
 À la centaine : 1 400 < 1 423 < 1 500.  
 À la dizaine : 1 420 < 1 423 < 1 430.  
 Entre 1 410 et 1 420, on peut intercaler 1 415 (ou 1 411, 1 412…).
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 1 400 < 1 423 < 1 600 est vrai, mais ce n’est pas un encadrement à la centaine : 1 400 et 1 600 ne se suivent pas.
 :::
 
@@ -564,11 +564,11 @@ Valeur d’un intervalle = (écart entre deux nombres connus) ÷ (nombre d’int
 
 <div class="fig"><svg viewBox="0 0 240 48" width="240"><line x1="4" y1="22" x2="236" y2="22" stroke="#222" stroke-width="2"/><path d="M236 22 l-8 -4 v8z" fill="#222"/><line x1="22" y1="17" x2="22" y2="27" stroke="#222" stroke-width="1.5"/><line x1="71" y1="17" x2="71" y2="27" stroke="#222" stroke-width="1.5"/><line x1="120" y1="17" x2="120" y2="27" stroke="#222" stroke-width="1.5"/><line x1="169" y1="17" x2="169" y2="27" stroke="#222" stroke-width="1.5"/><line x1="218" y1="17" x2="218" y2="27" stroke="#222" stroke-width="1.5"/><text x="22" y="42" font-size="12" text-anchor="middle">15</text><text x="218" y="42" font-size="12" text-anchor="middle">35</text><path d="M165 18 l8 8 M173 18 l-8 8" stroke="#c0392b" stroke-width="2"/><text x="169" y="12" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">A</text></svg></div>
 
-:::info 💡 Exemple
+:::info Exemple
 Entre 15 et 35, il y a 4 intervalles : (35 − 15) ÷ 4 = 20 ÷ 4 = 5. Chaque intervalle vaut 5, donc A est à 15 + 3 × 5 = 30. On écrit A(30).
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 Compte les **intervalles** (les espaces), pas les traits ! Entre 15 et 35, il y a 5 traits mais 4 intervalles.
 :::
 
@@ -992,12 +992,12 @@ Dans une soustraction, le résultat est la **différence**.
 
 <div class="fig"><div class="leg"><ruby>24<rt>terme</rt></ruby><span> + </span><ruby>36<rt>terme</rt></ruby><span> = </span><ruby>60<rt>somme</rt></ruby></div><div class="leg"><ruby>27<rt>terme</rt></ruby><span> − </span><ruby>5<rt>terme</rt></ruby><span> = </span><ruby>22<rt>différence</rt></ruby></div></div>
 
-:::info 💡 Exemple
+:::info Exemple
 La somme de 24 et 36 est 60.  
 La différence entre 27 et 5 est 27 − 5 = 22.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 On peut changer l’ordre des termes d’une addition (24 + 36 = 36 + 24), mais **pas** dans une soustraction : on écrit le plus grand nombre en premier.
 :::
 
@@ -1066,14 +1066,14 @@ On aligne les chiffres de même rang (unités sous unités, dizaines sous dizain
 
 <div class="fig"><table class="pose"><tr><td class=""></td><td class=""><sup class="ret top">1</sup></td><td class=""><sup class="ret top">1</sup></td><td class=""><sup class="ret top">1</sup></td><td class=""></td></tr><tr><td class=""></td><td class="">4</td><td class="">5</td><td class="">8</td><td class="">7</td></tr><tr><td class="">+</td><td class="ru">2</td><td class="ru">7</td><td class="ru">6</td><td class="ru">5</td></tr><tr><td class=""></td><td class="">7</td><td class="">3</td><td class="">5</td><td class="">2</td></tr></table></div>
 
-:::info 💡 Exemple
+:::info Exemple
 7 + 5 = 12 : j’écris 2, je retiens 1.  
 1 + 8 + 6 = 15 : j’écris 5, je retiens 1.  
 1 + 5 + 7 = 13 : j’écris 3, je retiens 1.  
 1 + 4 + 2 = 7. Résultat : 7 352.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 N’oublie pas d’ajouter la retenue dans la colonne suivante !
 :::
 
@@ -1143,12 +1143,12 @@ Pour multiplier un nombre **entier** par 10, 100 ou 1 000, on écrit 1, 2 ou 3 z
 
 <div class="fig"><div class="leg"><ruby>21<rt>facteur</rt></ruby><span> × </span><ruby>4<rt>facteur</rt></ruby><span> = </span><ruby>84<rt>produit</rt></ruby></div></div>
 
-:::info 💡 Exemple
+:::info Exemple
 42 × 10 = 420 ; 42 × 100 = 4 200.  
 Pour tout nombre n : n × 1 = n et n × 0 = 0.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 L’astuce « j’ajoute des zéros » ne marche que pour les nombres **entiers**. Pour 2,5 × 10, c’est la virgule qui se décale (chapitre 8) : 25.
 :::
 
@@ -1215,14 +1215,14 @@ On multiplie le premier nombre par **chaque chiffre** du second, en commençant 
 
 <div class="fig"><table class="pose"><tr><td class=""></td><td class=""></td><td class=""></td><td class=""><sup class="ret mil">1</sup></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class="">2</td><td class="">4</td><td class="">5</td></tr><tr><td class="ru"></td><td class="ru"></td><td class="ru">×</td><td class="ru">1</td><td class="ru">2</td></tr><tr><td class=""></td><td class=""></td><td class=""><sup class="ret top">1</sup>4</td><td class="">9</td><td class="">0</td></tr><tr><td class="ru">+</td><td class="ru">2</td><td class="ru">4</td><td class="ru">5</td><td class="ru">0</td></tr><tr><td class=""></td><td class="">2</td><td class="">9</td><td class="">4</td><td class="">0</td></tr></table></div>
 
-:::info 💡 Exemple
+:::info Exemple
 245 × 12 :  
 245 × 2 = 490  
 245 × 10 = 2 450  
 490 + 2 450 = 2 940
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 N’oublie pas le **décalage** (le 0) pour la ligne des dizaines, ni les retenues de chaque ligne.
 :::
 
@@ -1289,12 +1289,12 @@ Vérifie les retenues : 134 × 3 = 402 et 134 × 20 = 2 680, puis 402 + 2 680 = 
 ### ➕ L’ordre de grandeur
 Un **ordre de grandeur** est un calcul simple, fait de tête, avec des nombres proches des vrais. Il sert à **vérifier** qu’un résultat est possible.
 
-:::info 💡 Exemple
+:::info Exemple
 251 × 23 ≈ 250 × 20 = 5 000.  
 Si je trouve 57 730, je sais que je me suis trompé ! (Le résultat exact est 5 773.)
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 Un ordre de grandeur n’est pas le résultat exact : on écrit ≈ (« environ égal ») et pas =.
 :::
 
@@ -1365,13 +1365,13 @@ Attention aux zéros : 500 + 300 = 800, pas 8 000.
 4. Je calcule et je vérifie avec un ordre de grandeur.  
 5. Je rédige une phrase réponse.
 
-:::info 💡 Exemple
+:::info Exemple
 « Un cinéma a 12 rangées de 25 sièges. Combien de places ? »  
 On répète 12 fois 25 : 12 × 25 = 300.  
 Le cinéma a 300 places.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 Toutes les données ne sont pas toujours utiles ! Et sans phrase réponse, le problème n’est pas fini.
 :::
 
@@ -1792,11 +1792,11 @@ Une **demi-droite** [AB) commence en A (son **origine**) et ne s’arrête pas d
 
 <div class="fig"><svg viewBox="0 0 140 36" width="140"><line x1="15" y1="15" x2="125" y2="15" stroke="#222" stroke-width="2"/><g stroke="#222" stroke-width="2"><line x1="15" y1="9" x2="15" y2="21"/><line x1="125" y1="9" x2="125" y2="21"/></g><text x="15" y="34" font-size="11" text-anchor="middle">A</text><text x="125" y="34" font-size="11" text-anchor="middle">B</text></svg><svg viewBox="0 0 140 36" width="140"><line x1="0" y1="15" x2="140" y2="15" stroke="#222" stroke-width="2"/><g stroke="#222" stroke-width="1.6"><path d="M36 10 l8 10 M44 10 l-8 10"/><path d="M96 10 l8 10 M104 10 l-8 10"/></g><text x="40" y="34" font-size="11" text-anchor="middle">A</text><text x="100" y="34" font-size="11" text-anchor="middle">B</text></svg><svg viewBox="0 0 140 36" width="140"><line x1="20" y1="15" x2="140" y2="15" stroke="#222" stroke-width="2"/><line x1="20" y1="9" x2="20" y2="21" stroke="#222" stroke-width="2"/><path d="M86 10 l8 10 M94 10 l-8 10" stroke="#222" stroke-width="1.6"/><text x="20" y="34" font-size="11" text-anchor="middle">A</text><text x="90" y="34" font-size="11" text-anchor="middle">B</text></svg></div>
 
-:::info 💡 Exemple
+:::info Exemple
 Le crochet [ montre que la ligne s’arrête ; la parenthèse ( montre qu’elle continue.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 La **longueur** du segment [AB] se note AB, sans crochets : AB = 5 cm.  
 [AB) et [BA) ne sont pas la même demi-droite : l’origine n’est pas la même !
 :::
@@ -1879,11 +1879,11 @@ Des points sont **alignés** s’ils sont sur une même droite.
 
 <div class="fig"><svg viewBox="0 0 220 40" width="220"><line x1="5" y1="20" x2="215" y2="20" stroke="#222" stroke-width="2"/><g stroke="#c0392b" stroke-width="2"><path d="M26 16 l8 8 M34 16 l-8 8"/><path d="M76 16 l8 8 M84 16 l-8 8"/><path d="M126 16 l8 8 M134 16 l-8 8"/><path d="M171 16 l8 8 M179 16 l-8 8"/></g><g font-size="12" text-anchor="middle"><text x="30" y="38">A</text><text x="80" y="38">C</text><text x="130" y="38">B</text><text x="175" y="38">E</text></g></svg></div>
 
-:::info 💡 Exemple
+:::info Exemple
 Sur la figure : C ∈ [AB] ; E ∉ [AB] mais E ∈ (AB). Les points A, C, B et E sont alignés.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 Un point peut appartenir à la droite (AB) sans appartenir au segment [AB] : c’est le cas de E.
 :::
 
@@ -1953,11 +1953,11 @@ Deux droites **sécantes** se coupent en un seul point : leur **point d’inters
 
 <div class="fig"><svg viewBox="0 0 120 70" width="120"><line x1="5" y1="60" x2="115" y2="10" stroke="#222" stroke-width="2"/><line x1="10" y1="10" x2="110" y2="62" stroke="#222" stroke-width="2"/><text x="60" y="28" font-size="11" text-anchor="middle">I</text></svg></div>
 
-:::info 💡 Exemple
+:::info Exemple
 Si (d) et (d′) se coupent en I, alors I est le point d’intersection de (d) et (d′).
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 Deux droites qui ne se touchent pas **sur le dessin** peuvent quand même être sécantes : les droites sont illimitées, il faut parfois les prolonger !
 :::
 
@@ -2025,11 +2025,11 @@ I ∈ [AB] **et** AI = IB.
 
 <div class="fig"><svg viewBox="0 0 150 40" width="150"><line x1="10" y1="22" x2="140" y2="22" stroke="#222" stroke-width="2"/><g stroke="#222" stroke-width="2"><line x1="10" y1="16" x2="10" y2="28"/><line x1="75" y1="16" x2="75" y2="28"/><line x1="140" y1="16" x2="140" y2="28"/><line x1="40" y1="30" x2="46" y2="14"/><line x1="104" y1="30" x2="110" y2="14"/></g><text x="10" y="40" font-size="11" text-anchor="middle">A</text><text x="75" y="40" font-size="11" text-anchor="middle">I</text><text x="140" y="40" font-size="11" text-anchor="middle">B</text></svg></div>
 
-:::info 💡 Exemple
+:::info Exemple
 Si AB = 6 cm et I est le milieu de [AB], alors AI = IB = 6 ÷ 2 = 3 cm.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 Les deux conditions comptent : un point situé à 3 cm de A et à 3 cm de B mais **pas sur** [AB] n’est pas le milieu.
 :::
 
@@ -2099,11 +2099,11 @@ Sur une figure, on utilise des **codages** :
 
 <div class="fig"><svg viewBox="0 0 150 40" width="150"><line x1="10" y1="22" x2="140" y2="22" stroke="#222" stroke-width="2"/><g stroke="#222" stroke-width="2"><line x1="10" y1="16" x2="10" y2="28"/><line x1="75" y1="16" x2="75" y2="28"/><line x1="140" y1="16" x2="140" y2="28"/><line x1="40" y1="30" x2="46" y2="14"/><line x1="104" y1="30" x2="110" y2="14"/></g><text x="10" y="40" font-size="11" text-anchor="middle">A</text><text x="75" y="40" font-size="11" text-anchor="middle">I</text><text x="140" y="40" font-size="11" text-anchor="middle">B</text></svg><svg viewBox="0 0 120 70" width="120"><line x1="10" y1="60" x2="110" y2="60" stroke="#222" stroke-width="2"/><line x1="40" y1="60" x2="40" y2="5" stroke="#222" stroke-width="2"/><polyline points="40,48 52,48 52,60" fill="none" stroke="#222" stroke-width="1.6"/></svg></div>
 
-:::info 💡 Exemple
+:::info Exemple
 Si [AI] et [IB] portent le même codage, alors AI = IB.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 On n’affirme jamais une égalité « parce que ça a l’air égal » : seuls le codage ou l’énoncé permettent de l’affirmer.
 :::
 
@@ -2494,11 +2494,11 @@ a est le **dividende**, b le **diviseur**.
 
 <div class="fig"><table class="pose"><tr><td class=""></td><td class="">5</td><td class="">2</td><td class=""></td><td class="pl ru">6</td><td class="ru"></td></tr><tr><td class="">−</td><td class="ru">4</td><td class="ru">8</td><td class=""></td><td class="pl">8</td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class="">4</td><td class=""></td><td class="pl"></td><td class=""></td></tr></table></div>
 
-:::info 💡 Exemple
+:::info Exemple
 52 = 6 × 8 + 4 et 4 < 6 : le quotient est 8 et le reste est 4.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 Le reste doit toujours être **plus petit que le diviseur**. 52 = 6 × 7 + 10 est vrai, mais ce n’est pas la division euclidienne, car 10 > 6.
 :::
 
@@ -2566,7 +2566,7 @@ On cherche combien de fois le diviseur « va » dans les premiers chiffres du di
 
 <div class="fig"><table class="pose"><tr><td class=""></td><td class="">8</td><td class="">5</td><td class="">3</td><td class=""></td><td class="pl ru">7</td><td class="ru"></td><td class="ru"></td><td class="ru"></td></tr><tr><td class="">−</td><td class="ru">7</td><td class=""></td><td class=""></td><td class=""></td><td class="pl">1</td><td class="">2</td><td class="">1</td><td class=""></td></tr><tr><td class=""></td><td class="">1</td><td class="">5</td><td class=""></td><td class=""></td><td class="pl"></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="">−</td><td class="ru">1</td><td class="ru">4</td><td class=""></td><td class=""></td><td class="pl"></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class="">1</td><td class="">3</td><td class=""></td><td class="pl"></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class="">−</td><td class="ru">7</td><td class=""></td><td class="pl"></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class="">6</td><td class=""></td><td class="pl"></td><td class=""></td><td class=""></td><td class=""></td></tr></table></div>
 
-:::info 💡 Exemple
+:::info Exemple
 853 ÷ 7 :  
 en 8, 7 va 1 fois, reste 1 ;  
 on abaisse 5 : en 15, 7 va 2 fois (14), reste 1 ;  
@@ -2574,7 +2574,7 @@ on abaisse 3 : en 13, 7 va 1 fois, reste 6.
 Donc 853 = 7 × 121 + 6.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 Si le diviseur ne va pas dans le nombre obtenu après avoir abaissé, on écrit **0** au quotient avant d’abaisser le chiffre suivant. Exemple : 618 ÷ 3 = 206.
 :::
 
@@ -2644,12 +2644,12 @@ Si a = b × k, avec k entier, alors :
 – b est un **diviseur** de a ;  
 – a est **divisible** par b (le reste de la division est 0).
 
-:::info 💡 Exemple
+:::info Exemple
 15 = 5 × 3 : 15 est un multiple de 5, 5 est un diviseur de 15, 15 est divisible par 5.  
 Les diviseurs de 12 sont 1, 2, 3, 4, 6 et 12.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 5 est un diviseur de 15, mais 15 n’est pas un diviseur de 5 ! Attention au sens.
 :::
 
@@ -2725,11 +2725,11 @@ Un nombre entier est divisible :
 – par **9** si la somme de ses chiffres est un multiple de 9 ;  
 – par **4** si le nombre formé par ses 2 derniers chiffres est un multiple de 4.
 
-:::info 💡 Exemple
+:::info Exemple
 123 : 1 + 2 + 3 = 6, multiple de 3 mais pas de 9. Donc 123 est divisible par 3, mais pas par 9. Il se termine par 3 : il n’est divisible ni par 2, ni par 5.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 Pour 3 et 9, on regarde la **somme des chiffres**, pas le dernier chiffre : 13 se termine par 3, mais 13 n’est pas divisible par 3 !
 :::
 
@@ -2796,12 +2796,12 @@ Tu as répondu **2**.
 ### ➗ Problèmes : que faire du reste ?
 Dans un problème, on se demande toujours ce que représente le **reste** : faut-il un groupe de plus ? Ou bien le reste est-il simplement ce qui reste ?
 
-:::info 💡 Exemple
+:::info Exemple
 130 élèves partent en cars de 50 places : 130 = 50 × 2 + 30.  
 Deux cars pleins ne suffisent pas, il reste 30 élèves : il faut **3 cars**.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 La réponse n’est pas toujours le quotient ! Relis bien la question.
 :::
 
@@ -3174,11 +3174,11 @@ On vérifie avec l’équerre et on code l’angle droit par un petit carré.
 
 <div class="fig"><svg viewBox="0 0 120 70" width="120"><line x1="10" y1="60" x2="110" y2="60" stroke="#222" stroke-width="2"/><line x1="40" y1="60" x2="40" y2="5" stroke="#222" stroke-width="2"/><polyline points="40,48 52,48 52,60" fill="none" stroke="#222" stroke-width="1.6"/></svg></div>
 
-:::info 💡 Exemple
+:::info Exemple
 Deux bords d’une feuille qui se rejoignent en un coin sont perpendiculaires.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 Deux droites qui se coupent ne sont pas forcément perpendiculaires : il faut un angle **droit**, vérifié à l’équerre ou indiqué par un codage.
 :::
 
@@ -3245,11 +3245,11 @@ Deux droites **parallèles** ne se coupent jamais, même si on les prolonge : el
 
 <div class="fig"><svg viewBox="0 0 140 60" width="140"><line x1="5" y1="15" x2="135" y2="5" stroke="#222" stroke-width="2"/><line x1="5" y1="55" x2="135" y2="45" stroke="#222" stroke-width="2"/><text x="120" y="25" font-size="11">(d)</text><text x="120" y="40" font-size="11">(d')</text></svg></div>
 
-:::info 💡 Exemple
+:::info Exemple
 Les deux rails d’une voie ferrée toute droite sont parallèles.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 Sur un dessin trop court, deux droites peuvent sembler parallèles alors qu’elles se coupent plus loin. On vérifie avec la règle et l’équerre.
 :::
 
@@ -3319,13 +3319,13 @@ Une droite est illimitée : elle n’a pas de longueur ! Si deux droites ne sont
 **P2** : si deux droites sont parallèles et qu’une troisième droite est perpendiculaire à l’une, alors elle est perpendiculaire à l’autre.  
 **P3** : si deux droites sont parallèles à une même droite, alors elles sont parallèles entre elles.
 
-:::info 💡 Exemple
+:::info Exemple
 On sait que (d1) ⊥ (Δ) et (d2) ⊥ (Δ).  
 Or, si deux droites sont perpendiculaires à une même droite, alors elles sont parallèles.  
 Donc (d1) // (d2).
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 On rédige en 3 étapes : **On sait que… Or (la propriété)… Donc…** On ne justifie jamais par « ça se voit sur la figure ».
 :::
 
@@ -3393,11 +3393,11 @@ Tu as répondu **(a) ⊥ (b)**.
 Perpendiculaire à (d) passant par A : on pose un côté de l’**angle droit** de l’équerre sur (d), on fait glisser l’équerre jusqu’à A, et on trace le long de l’autre côté.  
 Parallèle à (d) passant par A : on trace **deux perpendiculaires successives**.
 
-:::info 💡 Exemple
+:::info Exemple
 On trace (d′) ⊥ (d) passant par A, puis (d″) ⊥ (d′) passant par A. Alors (d″) // (d), d’après la propriété P1.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 On utilise le coin de l’**angle droit** de l’équerre, pas un autre coin ! Et on code l’angle droit sur la figure.
 :::
 
@@ -3728,13 +3728,13 @@ Quelle notion veux-tu comprendre ?
 Une **fraction décimale** est une fraction dont le dénominateur est 10, 100, 1 000…  
 Elle peut s’écrire comme un nombre décimal.
 
-:::info 💡 Exemple
+:::info Exemple
 $\dfrac{56}{10} = 5{,}6$  
 $\dfrac{7}{100} = 0{,}07$  
 $\dfrac{3\,451}{1\,000} = 3{,}451$
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 $\dfrac{7}{100}$ s’écrit 0,07 et pas 0,7 : ce sont 7 **centièmes**, le 7 est au 2e rang après la virgule.
 :::
 
@@ -3805,11 +3805,11 @@ Après la virgule : dixièmes, centièmes, millièmes.
 
 <div class="fig"><table class="tab"><tr><th>dizaines</th><th>unités</th><th class="v">,</th><th>dixièmes</th><th>centièmes</th><th>millièmes</th></tr><tr class="ch"><td></td><td>4</td><td class="v">,</td><td>0</td><td>3</td><td>5</td></tr></table></div>
 
-:::info 💡 Exemple
+:::info Exemple
 4,035 : la partie entière est 4 ; la partie décimale est 0,035. Le chiffre des centièmes est 3.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 Chiffre des dixièmes ≠ nombre de dixièmes : dans 4,035, le chiffre des dixièmes est 0, mais il y a 40 dixièmes (4 unités = 40 dixièmes).
 :::
 
@@ -3875,12 +3875,12 @@ Tu as répondu **8**.
 On compare d’abord les parties entières. Si elles sont égales, on compare les dixièmes, puis les centièmes…  
 Astuce : on peut ajouter des zéros inutiles pour avoir autant de chiffres après la virgule.
 
-:::info 💡 Exemple
+:::info Exemple
 8,7 et 8,65 : même partie entière (8) ; dixièmes : 7 > 6. Donc 8,7 > 8,65.  
 (Avec les zéros : 8,70 > 8,65.)
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 Le nombre qui a le plus de chiffres après la virgule n’est pas forcément le plus grand ! 8,65 a plus de chiffres que 8,7, mais il est plus petit.
 :::
 
@@ -3949,12 +3949,12 @@ Encadrer au dixième : entre deux dixièmes qui se suivent.
 
 <div class="fig"><svg viewBox="0 0 240 48" width="240"><line x1="4" y1="22" x2="236" y2="22" stroke="#222" stroke-width="2"/><path d="M236 22 l-8 -4 v8z" fill="#222"/><line x1="22" y1="17" x2="22" y2="27" stroke="#222" stroke-width="1.5"/><line x1="41.6" y1="17" x2="41.6" y2="27" stroke="#222" stroke-width="1.5"/><line x1="61.2" y1="17" x2="61.2" y2="27" stroke="#222" stroke-width="1.5"/><line x1="80.80000000000001" y1="17" x2="80.80000000000001" y2="27" stroke="#222" stroke-width="1.5"/><line x1="100.4" y1="17" x2="100.4" y2="27" stroke="#222" stroke-width="1.5"/><line x1="120" y1="17" x2="120" y2="27" stroke="#222" stroke-width="1.5"/><line x1="139.60000000000002" y1="17" x2="139.60000000000002" y2="27" stroke="#222" stroke-width="1.5"/><line x1="159.20000000000002" y1="17" x2="159.20000000000002" y2="27" stroke="#222" stroke-width="1.5"/><line x1="178.8" y1="17" x2="178.8" y2="27" stroke="#222" stroke-width="1.5"/><line x1="198.4" y1="17" x2="198.4" y2="27" stroke="#222" stroke-width="1.5"/><line x1="218" y1="17" x2="218" y2="27" stroke="#222" stroke-width="1.5"/><text x="22" y="42" font-size="12" text-anchor="middle">1</text><text x="218" y="42" font-size="12" text-anchor="middle">2</text><path d="M96.4 18 l8 8 M104.4 18 l-8 8" stroke="#c0392b" stroke-width="2"/><text x="100.4" y="12" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">A</text></svg></div>
 
-:::info 💡 Exemple
+:::info Exemple
 Le point A est 4 graduations après 1 : A(1,4).  
 Au dixième : 8,7 < 8,725 < 8,8.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 Entre deux nombres décimaux, on peut **toujours** en intercaler un autre : entre 8,7 et 8,8, il y a 8,75 ; entre 8,7 et 8,75, il y a 8,72…
 :::
 
@@ -4021,12 +4021,12 @@ Tu as répondu **5,37 < 5,38 < 5,39**.
 L’**arrondi** d’un nombre est la valeur la plus proche parmi les deux de son encadrement.  
 Pour arrondir au dixième, on regarde le chiffre des centièmes : de 0 à 4, on garde le chiffre des dixièmes ; de 5 à 9, on l’augmente de 1.
 
-:::info 💡 Exemple
+:::info Exemple
 8,725 ≈ 8,7 au dixième (le chiffre des centièmes est 2).  
 8,775 ≈ 8,8 au dixième (le chiffre des centièmes est 7).
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 Arrondir, ce n’est pas couper : l’arrondi de 8,78 au dixième est 8,8, pas 8,7.  
 Et 3,96 arrondi au dixième donne 4,0, c’est-à-dire 4.
 :::
@@ -4401,11 +4401,11 @@ Si M est sur le cercle, alors OM = r.
 
 <div class="fig"><svg viewBox="0 0 120 100" width="120"><circle cx="60" cy="50" r="40" fill="none" stroke="#222" stroke-width="2"/><line x1="60" y1="50" x2="88" y2="22" stroke="#222" stroke-width="2"/><text x="52" y="62" font-size="11">O</text><text x="78" y="44" font-size="11">r</text></svg></div>
 
-:::info 💡 Exemple
+:::info Exemple
 Pour tracer un cercle de centre O et de rayon 3 cm, on écarte le compas de 3 cm et on pique la pointe en O.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 Le cercle, c’est seulement le trait. Le cercle avec tout son intérieur s’appelle le **disque**.
 :::
 
@@ -4477,12 +4477,12 @@ Un **diamètre** est une corde qui passe par le centre : d = 2 × r.
 
 <div class="fig"><svg viewBox="0 0 130 110" width="130"><circle cx="65" cy="55" r="45" fill="none" stroke="#222" stroke-width="2"/><line x1="20" y1="55" x2="110" y2="55" stroke="#1f4e8c" stroke-width="2.5"/><line x1="36" y1="21" x2="104" y2="78" stroke="#c0392b" stroke-width="2.5"/><circle cx="65" cy="55" r="2.5"/><text x="60" y="70" font-size="11">O</text><text x="70" y="50" font-size="10" fill="#1f4e8c">diamètre</text><text x="78" y="44" font-size="10" fill="#c0392b" transform="rotate(40 78 44)">corde</text></svg></div>
 
-:::info 💡 Exemple
+:::info Exemple
 Rayon 3 cm → diamètre 2 × 3 = 6 cm.  
 Diamètre 10 cm → rayon 10 ÷ 2 = 5 cm.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 Une corde qui ne passe pas par le centre n’est pas un diamètre. Le diamètre est la plus longue des cordes.
 :::
 
@@ -4554,12 +4554,12 @@ Une **diagonale** relie deux sommets qui ne se suivent pas.
 
 <div class="fig"><svg viewBox="0 0 140 100" width="140"><polygon points="20,80 40,15 120,25 110,85" fill="none" stroke="#222" stroke-width="2"/><g stroke="#1f4e8c" stroke-width="1.6" stroke-dasharray="5 4"><line x1="20" y1="80" x2="120" y2="25"/><line x1="40" y1="15" x2="110" y2="85"/></g><g font-size="12"><text x="8" y="92">A</text><text x="32" y="12">B</text><text x="123" y="24">C</text><text x="113" y="98">D</text></g></svg></div>
 
-:::info 💡 Exemple
+:::info Exemple
 3 côtés : triangle ; 4 côtés : quadrilatère ; 5 côtés : pentagone ; 6 côtés : hexagone.  
 Les diagonales du quadrilatère ABCD sont [AC] et [BD].
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 On nomme un polygone en suivant les sommets dans l’ordre du tour : ABCD, pas ACBD.  
 Un cercle n’est pas un polygone : il n’a pas de côtés droits.
 :::
@@ -4632,11 +4632,11 @@ Il y en a deux : [AC] et [BD].
 
 <div class="fig"><svg viewBox="0 0 120 90" width="120"><polygon points="60,8 15,80 105,80" fill="none" stroke="#222" stroke-width="2"/><g stroke="#222" stroke-width="2"><line x1="33" y1="47" x2="42" y2="41"/><line x1="78" y1="41" x2="87" y2="47"/></g></svg><svg viewBox="0 0 120 100" width="120"><polygon points="60,8 12,90 108,90" fill="none" stroke="#222" stroke-width="2"/><g stroke="#222" stroke-width="2"><line x1="31" y1="50" x2="40" y2="44"/><line x1="34" y1="52" x2="43" y2="46"/><line x1="80" y1="44" x2="89" y2="50"/><line x1="77" y1="46" x2="86" y2="52"/><line x1="57" y1="84" x2="57" y2="96"/><line x1="63" y1="84" x2="63" y2="96"/></g></svg><svg viewBox="0 0 120 90" width="120"><polygon points="15,10 15,80 105,80" fill="none" stroke="#222" stroke-width="2"/><polyline points="15,68 27,68 27,80" fill="none" stroke="#222" stroke-width="1.6"/></svg></div>
 
-:::info 💡 Exemple
+:::info Exemple
 Un triangle dont les côtés mesurent 5 cm, 5 cm et 3 cm est isocèle.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 Un triangle équilatéral est aussi un triangle isocèle (il a bien deux côtés égaux, et même trois) !  
 L’hypoténuse est toujours le plus grand côté du triangle rectangle.
 :::
@@ -4704,11 +4704,11 @@ Rien n’indique un angle droit. Avec trois côtés égaux, il est équilatéral
 ### ⭕ Construire un triangle
 Pour construire un triangle dont on connaît les 3 longueurs : on trace le plus grand côté à la règle ; puis, au compas, on trace deux arcs de cercle depuis ses extrémités. Leur point d’intersection est le 3e sommet.
 
-:::info 💡 Exemple
+:::info Exemple
 ABC avec AB = 6 cm, AC = 4 cm et BC = 5 cm : on trace [AB], un arc de centre A et de rayon 4 cm, un arc de centre B et de rayon 5 cm. Ils se coupent en C.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 Ce n’est possible que si la plus grande longueur est plus petite que la somme des deux autres. Avec 2 cm, 3 cm et 7 cm : 7 > 2 + 3, les arcs ne se rencontrent pas !
 :::
 
@@ -5083,11 +5083,11 @@ On pose l’opération en **alignant les virgules** (unités sous unités), on c
 
 <div class="fig"><table class="pose"><tr><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class="">5</td><td class=""><sup class="ret gauche">1</sup>2<span class="vg">,</span></td><td class=""><sup class="ret gauche">1</sup>3</td><td class=""><sup class="ret gauche">1</sup>0</td></tr><tr><td class="">−</td><td class="ru"><sup class="ret gauche">1</sup></td><td class="ru"><sup class="ret gauche">1</sup>7<span class="vg">,</span></td><td class="ru"><sup class="ret gauche">1</sup>8</td><td class="ru">6</td></tr><tr><td class=""></td><td class="">4</td><td class="">4<span class="vg">,</span></td><td class="">4</td><td class="">4</td></tr></table></div>
 
-:::info 💡 Exemple
+:::info Exemple
 52,3 − 7,86 : on écrit 52,30 − 7,86 = 44,44.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 On n’aligne pas les derniers chiffres, mais les **virgules** ! 12,5 + 3,25 = 15,75.
 :::
 
@@ -5155,14 +5155,14 @@ Attention à la retenue : 7 + 8 = 15 dixièmes, j’écris 5 et je retiens 1. Pu
 Multiplier par 10, 100 ou 1 000 : la virgule se décale de 1, 2 ou 3 rangs vers la **droite** (le nombre devient plus grand).  
 Multiplier par 0,1 ; 0,01 ou 0,001 : elle se décale vers la **gauche** (le nombre devient plus petit).
 
-:::info 💡 Exemple
+:::info Exemple
 2,75 × 10 = 27,5  
 2,75 × 100 = 275  
 3,2 × 1 000 = 3 200  
 14,4 × 0,1 = 1,44
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 Multiplier par 0,1 rend le nombre plus **petit** : c’est comme diviser par 10.
 :::
 
@@ -5233,12 +5233,12 @@ Dans le tableau km | hm | dam | m | dm | cm | mm, chaque unité vaut 10 fois cel
 
 <div class="fig"><table class="tab"><tr><th>km</th><th>hm</th><th>dam</th><th>m</th><th>dm</th><th>cm</th><th>mm</th></tr><tr class="ch"><td></td><td></td><td></td><td>4,</td><td>2</td><td>0</td><td></td></tr></table></div>
 
-:::info 💡 Exemple
+:::info Exemple
 4,2 m = 42 dm = 420 cm.  
 350 m = 0,35 km.
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 Quand on passe à une unité plus petite, le nombre devient plus **grand** : 4,2 m = 420 cm (et pas 0,042 cm).
 :::
 
@@ -5306,12 +5306,12 @@ On multiplie sans s’occuper des virgules, puis on place la virgule : le résul
 
 <div class="fig"><table class="pose"><tr><td class=""></td><td class=""><sup class="ret mil">1</sup></td><td class=""><sup class="ret mil">2</sup></td><td class=""></td></tr><tr><td class=""></td><td class="">2<span class="vg">,</span></td><td class="">3</td><td class="">5</td></tr><tr><td class="ru"></td><td class="ru"></td><td class="ru">×</td><td class="ru">4</td></tr><tr><td class=""></td><td class="">9<span class="vg">,</span></td><td class="">4</td><td class="">0</td></tr></table></div>
 
-:::info 💡 Exemple
+:::info Exemple
 235 × 4 = 940, donc 2,35 × 4 = 9,40 = 9,4 (2 chiffres après la virgule).  
 12 × 3 = 36, donc 1,2 × 0,3 = 0,36 (1 + 1 = 2 chiffres après la virgule).
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 Pour une multiplication, on n’aligne pas les virgules !  
 0,3 × 0,2 = 0,06, et pas 0,6.
 :::
@@ -5381,12 +5381,12 @@ On pose la division comme avec des entiers. On place la virgule au quotient **au
 
 <div class="fig"><table class="pose"><tr><td class=""></td><td class="">4</td><td class="">5<span class="vg">,</span></td><td class="">6</td><td class=""></td><td class="pl ru">4</td><td class="ru"></td><td class="ru"></td><td class="ru"></td></tr><tr><td class="">−</td><td class="ru">4</td><td class=""></td><td class=""></td><td class=""></td><td class="pl">1</td><td class="">1<span class="vg">,</span></td><td class="">4</td><td class=""></td></tr><tr><td class=""></td><td class="">0</td><td class="">5</td><td class=""></td><td class=""></td><td class="pl"></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class="">−</td><td class="ru">4</td><td class=""></td><td class=""></td><td class="pl"></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class="">1</td><td class="">6</td><td class=""></td><td class="pl"></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class="">−</td><td class="ru">1</td><td class="ru">6</td><td class=""></td><td class="pl"></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class=""></td><td class=""></td><td class=""></td><td class="">0</td><td class=""></td><td class="pl"></td><td class=""></td><td class=""></td><td class=""></td></tr></table></div>
 
-:::info 💡 Exemple
+:::info Exemple
 45,6 ÷ 4 = 11,4.  
 23 ÷ 4 = 5,75 (on écrit 23 = 23,00).
 :::
 
-:::warning ⚠️ Le piège
+:::warning Le piège
 Si la division ne s’arrête pas, on donne une **valeur approchée** : 17 ÷ 3 = 5,666… ≈ 5,7 au dixième.
 :::
 

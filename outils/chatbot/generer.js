@@ -104,7 +104,7 @@ for (const h of HIBOU) {
   o += rep(`Chapitre ${n}`, `### ${nomCh(h)}\nQuelle notion veux-tu comprendre ?\n\n${btn(N.map((x, k) => [x.titre, `n${n}-${k + 1}`]).concat([[`🎯 Je teste tout le chapitre ${n}`, `Entraînement ${n}`], ['📚 Autre chapitre', 'Comprendre']]))}`, [`chapitre ${n}`, titreCh(n).toLowerCase()]);
   N.forEach((x, k) => {
     const id = `n${n}-${k + 1}`, suiv = k + 1 < N.length ? [[`➡️ Notion suivante : ${N[k + 1].titre}`, `n${n}-${k + 2}`]] : [[`🎯 Je teste tout le chapitre ${n}`, `Entraînement ${n}`]];
-    o += rep(id, `### ${h.emoji} ${x.titre}\n${lignes(x.simple)}\n${fig(x.fig)}\n:::info 💡 Exemple\n${lignes(x.exemple)}\n:::\n\n:::warning ⚠️ Le piège\n${lignes(x.piege)}\n:::\n\n${btn([['✅ J’ai compris : teste-moi !', `${id} question`], ['🤔 Explique-moi autrement', `${id} autrement`], [`📚 Les autres notions du chapitre ${n}`, `Chapitre ${n}`]])}`, x.motsCles);
+    o += rep(id, `### ${h.emoji} ${x.titre}\n${lignes(x.simple)}\n${fig(x.fig)}\n:::info Exemple\n${lignes(x.exemple)}\n:::\n\n:::warning Le piège\n${lignes(x.piege)}\n:::\n\n${btn([['✅ J’ai compris : teste-moi !', `${id} question`], ['🤔 Explique-moi autrement', `${id} autrement`], [`📚 Les autres notions du chapitre ${n}`, `Chapitre ${n}`]])}`, x.motsCles);
     o += rep(`${id} autrement`, `### 🤔 Autrement dit…\n${lignes(x.autre)}\n\n${btn([['✅ Teste-moi !', `${id} question`], ['↩️ Revoir l’explication', id], [`📚 Chapitre ${n}`, `Chapitre ${n}`]])}`);
     const Q = x.q, choix = [[Q.ok[0], `${id} q-ok`]].concat(Q.ko.map((c, j) => [c[0], `${id} q-${j + 1}`]));
     o += rep(`${id} question`, `### ❓ À toi de jouer !\n${lignes(Q.e)}\n${x.qfig ? fig(x.fig) : ''}\n${btn(choix, true)}`);
