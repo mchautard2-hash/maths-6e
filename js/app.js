@@ -34,7 +34,7 @@ function menu() {
     <details class="parents"><summary>👨‍👩‍👧 Pour les parents : comment utiliser ce site ?</summary>
       <ul><li><b>Le cours</b> : votre enfant le complète en classe ; le <b>cours corrigé</b> permet de vérifier et de réviser.</li>
       <li><b>Un peu chaque jour</b> vaut mieux que beaucoup la veille : 10 minutes d’automatismes ou de tables suffisent.</li>
-      <li>Avant un contrôle : la <b>carte mentale</b>, puis les <b>exercices corrigés</b> (correction en touchant ou en survolant l’exercice) et la <b>révision interactive</b>.</li>
+      <li>Avant un contrôle : la <b>carte mentale</b>, puis les <b>exercices corrigés</b> (correction en touchant ou en survolant l’exercice) et la <b>révision interactive</b>. La veille : l’<b>évaluation d’entraînement</b>, avec son corrigé.</li>
       <li>Aucun compte : les résultats restent sur votre appareil. Le site compte seulement le nombre de visites, sans savoir qui vient (<a href="#/licence">en savoir plus</a>).</li></ul></details>`;
 }
 // Les documents du Drive s'affichent dans le site (aperçu intégré), sans renvoyer vers le Drive.
@@ -121,6 +121,7 @@ function chapitre(n) {
   if (!dispo(c)) { $('#app').innerHTML = `${head}<p class="nd big">Ce chapitre n'est pas encore disponible.</p><p><a href="#/">← Revenir à la liste des chapitres</a></p>`; return; }
   const fiches = (c.fiches || []).map(f => tuile(f[1], ICO.fiche, f[0], 'Fiche d’exercices donnée en classe', true)).join('');
   const hibIco = `<svg class="ico" viewBox="0 0 80 90" aria-hidden="true"><ellipse cx="40" cy="55" rx="28" ry="32" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="29" cy="42" r="9" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="51" cy="42" r="9" fill="none" stroke="currentColor" stroke-width="4"/><path d="M16 30 L22 14 L32 26 M64 30 L58 14 L48 26" fill="none" stroke="currentColor" stroke-width="5"/></svg>`;
+  let num = 2; // numéro de la dernière partie affichée
   $('#app').innerHTML = `${head}${motsCles(n)}
     <section class="partie p-cours"><h2><span class="p-num">1</span> Le cours et ses exercices</h2><div class="tuiles">
       ${tuile(c.cours, ICO.cours, c.coursNom || 'Cours élève', 'Le cours à compléter en classe', true)}
@@ -133,11 +134,15 @@ function chapitre(n) {
     </div>
     ${BANKS[n] ? `<a class="tuile large" href="#/ch/${n}/quiz"><span class="t-ico">${ICO.revision}</span><span><span class="t-tit">Révision interactive</span><span class="t-txt">Environ 24 questions (40 minutes au plus), corrigées une à une avec une explication. La difficulté s’adapte à tes réponses et un bilan par compétence est donné à la fin.</span></span><span class="t-go">Commencer →</span></a>` : `<p class="nd">La révision interactive de ce chapitre sera bientôt disponible.</p>`}
     </section>
-    ${MATHIX[n] ? `<section class="partie p-jeux"><h2><span class="p-num">3</span> S’entraîner en jouant</h2>
+    ${c.evaluation ? `<section class="partie p-test"><h2><span class="p-num">${++num}</span> Se tester avant le contrôle</h2>
+      <a class="tuile large" href="${c.evaluation}" target="_blank" rel="noopener"><span class="t-ico">${ICO.note}</span><span><span class="t-tit">Évaluation d’entraînement sur 10</span><span class="t-txt">Un sujet de 30 à 35 minutes comme en classe, avec un défi bonus. Le corrigé détaillé et le barème sont à la fin.</span></span><span class="t-go">Ouvrir le PDF →</span></a>
+      <ol class="etapes"><li><b>Imprime les pages 1 et 2</b>, ou réponds sur une feuille.</li><li><b>Cherche sans aide</b> : pas de cours, pas de calculatrice.</li><li><b>Corrige-toi</b> avec les pages 3 et 4, compte tes points et remplis ton bilan.</li></ol>
+    </section>` : ''}
+    ${MATHIX[n] ? `<section class="partie p-jeux"><h2><span class="p-num">${++num}</span> S’entraîner en jouant</h2>
       <p class="p-intro">Touche un bouton : le jeu ou l’exercice s’ouvre dans un nouvel onglet.</p><div class="ronds">
       ${MATHIX[n].map(rond).join('')}</div>${consignes(MATHIX[n])}
     </section>` : ''}
-    <section class="partie p-hibou"><h2><span class="p-num">${MATHIX[n] ? 4 : 3}</span> Besoin d’aide ? Le hibou des maths</h2><div class="tuiles">
+    <section class="partie p-hibou"><h2><span class="p-num">${++num}</span> Besoin d’aide ? Le hibou des maths</h2><div class="tuiles">
       ${tuile(`#/ch/${n}/hibou`, hibIco, 'Le hibou des maths', 'Il t’explique les notions avec des exemples, te pose des questions et corrige tes erreurs', false)}
     </div></section>
 `;

@@ -10,6 +10,7 @@ const ICO = (() => {
     survol: S('<rect x="4" y="5" width="18" height="16" rx="2"/><path d="M8 11h10M8 15h6"/><path d="M19 17l8 4-3.5 1.5L22 26z" fill="currentColor"/>'),
     imprimer: S('<path d="M9 12V4h14v8"/><rect x="5" y="12" width="22" height="10" rx="2"/><path d="M9 18h14v10H9z"/>'),
     revision: S('<circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="7"/><circle cx="16" cy="16" r="2" fill="currentColor"/>'),
+    note: S('<rect x="6" y="4" width="20" height="24" rx="2"/><text x="16" y="15" text-anchor="middle" font-size="9" font-family="Comic Relief, sans-serif" font-weight="700" fill="currentColor" stroke="none">/10</text><path d="M10 20h12M10 24h8"/>'),
     dossier: S('<path d="M4 9h9l3 3h12v14H4z"/>'),
     cle: S('<circle cx="10" cy="16" r="5"/><path d="M15 16h13M24 16v4M28 16v3"/>'),
   };

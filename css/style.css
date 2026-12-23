@@ -454,3 +454,8 @@ input, select, textarea { font-size:max(16px, 1em); } /* pas de zoom automatique
 .r-aide { margin:10px 0 0; padding-left:18px; font-size:13.5px; color:var(--mut); }
 @media (max-width:720px) { .ronds { display:grid; grid-template-columns:repeat(3, 1fr); } .rond { width:auto; } .r-tit { font-size:13px; } }
 @media (hover:none) { .rond:hover .r-ico { transform:none; background:#fff; } }
+/* partie 3 : évaluation d'entraînement */
+.p-test { --pc:#a8325a; --pf:#fcf0f4; }
+.p-test .t-go { background:var(--pc); }
+.etapes { margin:10px 0 2px; padding-left:24px; font-size:14.5px; } .etapes li { margin:3px 0; }
+.partie .tuile.large { margin-top:4px; }
