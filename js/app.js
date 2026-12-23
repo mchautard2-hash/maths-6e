@@ -10,7 +10,6 @@ function menu() {
     : `<div class="chap-item off th-${c.theme}"><span class="ci-ico">${ICO.chap(c.n)}</span><span class="ci-txt"><span class="ci-n">Chapitre ${c.n}</span><span class="ci-t">${c.titre}</span><span class="ci-th">Pas encore disponible</span></span></div>`;
   let dj = null; try { const d = JSON.parse(localStorage.getItem('auto6e') || '{}'); dj = (d.jour || {})[new Date().toISOString().slice(0, 10)]; } catch (e) {}
   const nb = CHAPITRES.filter(dispo).length;
-  const groupe = (th, titre, ico) => { const L = CHAPITRES.filter(c => c.theme === th); return L.length ? `<div class="groupe"><h3><span aria-hidden="true">${ico}</span> ${titre}</h3><div class="chap-list">${L.map(item).join('')}</div></div>` : ''; };
   $('#app').innerHTML = `<section class="hero">
       <div class="hero-txt"><p class="hero-hello">Bienvenue en 6<sup>e</sup> ! 👋</p>
         <h1>Les maths, pas à pas</h1>
@@ -25,7 +24,7 @@ function menu() {
     </section>
     <h2 id="chapitres">📚 Les chapitres <span class="h2-info">${nb} disponible${nb > 1 ? 's' : ''} sur ${CHAPITRES.length}, les autres arrivent au fil de l’année</span></h2>
     <p class="intro">Dans chaque chapitre : le cours et son corrigé, la fiche d’exercices, une carte mentale, des exercices corrigés et une révision interactive.</p>
-    ${groupe('nombres', 'Nombres et calculs', '🔢')}${groupe('geo', 'Espace et géométrie', '📐')}${groupe('grandeurs', 'Grandeurs et mesures', '📏')}${groupe('donnees', 'Organisation et gestion de données', '📊')}
+    <div class="chap-list">${CHAPITRES.slice().sort((a, b) => a.n - b.n).map(item).join('')}</div>
     <h2>🧰 Pour s’entraîner aussi</h2>
     <div class="tuiles">
       <a class="tuile" href="https://mathix.org/permis_equerre/" target="_blank" rel="noopener"><span class="t-ico" aria-hidden="true">📐</span><span><span class="t-tit">Passer le permis équerre</span><span class="t-txt">Reconnaître et tracer des angles droits (site Mathix, nouvel onglet)</span></span></a>
