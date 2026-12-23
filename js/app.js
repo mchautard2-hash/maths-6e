@@ -136,6 +136,7 @@ function chapitre(n) {
     </div></section>
     <section class="partie p-eval"><h2><span class="p-num">2</span> S’exercer et réviser</h2><div class="tuiles">
       ${EXOS[n] ? tuile(`#/ch/${n}/exercices`, ICO.survol, 'Exercices corrigés', `${EXOS[n]} exercices : touche un exercice pour voir sa correction`, false) : ''}
+      ${Auto.CONSEILS[n] ? tuile(`#/automatismes/${n}`, '<span class="t-emo" aria-hidden="true">⚡</span>', 'Automatismes du chapitre', '10 questions flash, corrigées tout de suite', false) : ''}
       ${BANKS[n] ? tuile(`#/ch/${n}/quiz`, ICO.revision, 'Révision interactive', 'Environ 24 questions corrigées une à une ; la difficulté s’adapte à toi', false) : ''}
     </div>${BANKS[n] ? '' : '<p class="nd">La révision interactive de ce chapitre sera bientôt disponible.</p>'}
     </section>
@@ -226,7 +227,7 @@ function route() {
   if (typeof Tables !== 'undefined') Tables.stop();
   if (typeof Auto !== 'undefined') Auto.stop();
   if (h[0] === 'tables') return Tables.page();
-  if (h[0] === 'automatismes') return Auto.page();
+  if (h[0] === 'automatismes') return h[1] ? Auto.chapitre(+h[1]) : Auto.page();
   if (h[0] === 'licence') return licence();
   if (h[0] === 'prof') return Visites.page();
   if (h[0] === 'hibou') return Hibou.page(null);

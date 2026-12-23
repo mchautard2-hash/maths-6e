@@ -85,6 +85,12 @@ const Auto = (() => {
   function disque(n, d) { const P = i => [70 + 62 * Math.sin(2 * Math.PI * i / d), 70 - 62 * Math.cos(2 * Math.PI * i / d)]; return `<svg viewBox="0 0 140 140" width="140" role="img" aria-label="Disque partagé">${Array.from({ length: d }, (_, i) => `<path d="M70 70L${P(i)}A62 62 0 0 1 ${P(i + 1)}Z" fill="${i < n ? '#5b8fd6' : '#fff'}" ${TR}/>`).join('')}</svg>`; }
   const tabl = (h1, a, h2, b) => `<table class="au-tab"><tr><th>${h1}</th>${a.map(x => `<td>${x}</td>`).join('')}</tr><tr><th>${h2}</th>${b.map(x => `<td>${x === '?' ? '<b>?</b>' : x}</td>`).join('')}</tr></table>`;
   function cercleFig() { const P = (a, R = 72) => [100 + R * Math.cos(a * Math.PI / 180), 92 - R * Math.sin(a * Math.PI / 180)], T = { A: 70, B: 200, C: 20, D: 235, E: 320 }, g = (p, q) => `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#b8323a" stroke-width="2.5"/>`; return `<svg viewBox="0 0 200 186" width="230" role="img" aria-label="Cercle de centre O"><circle cx="100" cy="92" r="72" fill="#f3f7fd" ${TR}/>${g([100, 92], P(70))}${g(P(200), P(20))}${g(P(235), P(320))}<circle cx="100" cy="92" r="3.5" fill="#1b2233"/><text x="92" y="84" font-size="15" font-weight="700" text-anchor="end" fill="#1b2233">O</text>${Object.entries(T).map(([n, a]) => { const t = P(a, 85); return `<text x="${t[0]}" y="${t[1] + 5}" font-size="15" font-weight="700" text-anchor="middle" fill="#1b2233">${n}</text>`; }).join('')}</svg>`; }
+  const pt2 = (x, y, n, dx = 0, dy = -11) => `<path d="M${x - 5} ${y - 5}l10 10m0 -10l-10 10" stroke="#1b2233" stroke-width="2"/><text x="${x + dx}" y="${y + dy}" text-anchor="middle" font-size="16" font-weight="700" fill="#1b2233">${n}</text>`;
+  const traitAB = i => `<svg viewBox="0 0 300 70" width="300" role="img" aria-label="Tracé passant par A et B"><line x1="${[4, 90, 90, 4][i]}" y1="42" x2="${[296, 210, 296, 210][i]}" y2="42" stroke="#b8323a" stroke-width="3.5"/>${pt2(90, 42, 'A')}${pt2(210, 42, 'B')}</svg>`;
+  const alignes = () => `<svg viewBox="0 0 300 96" width="300" role="img" aria-label="Points A, B, C alignés et D"><line x1="4" y1="72" x2="296" y2="72" stroke="#8b93a1" stroke-width="2"/>${pt2(50, 72, 'A')}${pt2(130, 72, 'B')}${pt2(250, 72, 'C')}${pt2(190, 28, 'D', 15, 6)}</svg>`;
+  const ligne2 = (a, b, c, d) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#1b2233" stroke-width="2.5"/>`;
+  const deuxDroites = i => `<svg viewBox="0 0 220 140" width="230" role="img" aria-label="Deux droites">${[ligne2(10, 100, 210, 60) + ligne2(96, 8, 122, 136) + '<path d="M107.8 66.2L121.5 63.5L124.3 77.2" fill="none" stroke="#b8323a" stroke-width="2.5"/>', ligne2(10, 110, 210, 40) + ligne2(40, 10, 190, 130), ligne2(10, 70, 210, 20) + ligne2(10, 120, 210, 70), ligne2(10, 20, 170, 52) + ligne2(10, 125, 170, 84)][i]}</svg>`;
+  const echelle = () => `<svg viewBox="0 0 260 150" width="260" role="img" aria-label="Deux droites perpendiculaires à une troisième">${ligne2(8, 110, 252, 110)}${ligne2(80, 8, 80, 144)}${ligne2(180, 8, 180, 144)}<path d="M80 97h13v13M180 97h13v13" fill="none" stroke="#b8323a" stroke-width="2.5"/><g font-size="15" font-weight="700" fill="#1b2233"><text x="88" y="22">(d₁)</text><text x="188" y="22">(d₂)</text><text x="220" y="130">(d₃)</text></g></svg>`;
   function donnees() { const p = pick([2, 5]), v = shuffle([1, 2, 3, 4, 5, 6, 7, 8]).slice(0, 4).map(x => x * p); return { p, v, s: shuffle(['le football', 'la danse', 'le judo', 'la natation', 'le tennis', 'l’escalade']).slice(0, 4) }; }
   function barres({ p, v, s }) {
     const h = 15, Y = 145; let g = '<svg viewBox="0 0 330 178" width="330" role="img" aria-label="Diagramme en barres">';
@@ -475,6 +481,9 @@ const Auto = (() => {
       () => { const a = ri(3, 12), b = ri(2, 9); return N(`B est un point du segment [AC]. AC = ${a + b} cm et AB = ${a} cm. Combien mesure BC ?`, b, `AB + BC = AC, donc BC = ${a + b} − ${a} = ${b} cm.`, { u: 'cm' }); },
       () => { const q = pick([['(d₁) ⊥ (d) et (d₂) ⊥ (d)', '(d₁) // (d₂)', ['(d₁) ⊥ (d₂)', 'on ne peut rien dire'], 'Deux droites perpendiculaires à une même troisième sont parallèles entre elles.'], ['ABCD est un rectangle', '(AB) // (CD)', ['(AB) // (BC)', '(AB) ⊥ (CD)'], 'Les côtés opposés d’un rectangle sont parallèles ; les côtés consécutifs sont perpendiculaires.'], ['ABCD est un carré', '(AB) ⊥ (BC)', ['(AB) // (BC)', '(AB) ⊥ (CD)'], 'Deux côtés consécutifs d’un carré forment un angle droit.']]); return Q(`On sait que ${q[0]}. Que peut-on affirmer ?`, q[1], q[2], q[3]); },
       () => { const q = pick([['Le symbole « ∈ » se lit…', '« appartient à »', ['« est parallèle à »', '« est égal à »', '« n’appartient pas à »'], 'Par exemple, M ∈ (AB) veut dire que le point M est sur la droite (AB).'], ['Le symbole « ⊥ » se lit…', '« est perpendiculaire à »', ['« est parallèle à »', '« appartient à »', '« est sécante à »'], 'Le symbole dessine un angle droit.'], ['Le symbole « // » se lit…', '« est parallèle à »', ['« est perpendiculaire à »', '« appartient à »', '« est alignée avec »'], 'Le symbole dessine deux droites qui ne se coupent pas.']]); return Q(q[0], q[1], q[2], q[3]); },
+      () => { const T = [['une droite', '(AB)', 'Le trait dépasse des deux côtés : il est illimité.'], ['un segment', '[AB]', 'Le trait s’arrête en A et en B.'], ['une demi-droite d’origine A', '[AB)', 'Le trait part de A et continue après B.'], ['une demi-droite d’origine B', '[BA)', 'Le trait part de B et continue après A.']], i = ri(0, 3), n = Math.random() < 0.5; return Q(n ? 'Comment note-t-on la partie tracée en rouge ?' : 'Qu’a-t-on tracé en rouge ?', T[i][n ? 1 : 0], T.filter((_, j) => j !== i).map(x => x[n ? 1 : 0]), `${T[i][2]} C’est ${T[i][0]}, notée ${T[i][1]}.`.replace('un segment, notée', 'un segment, noté'), { fig: traitAB(i) }); },
+      () => { const q = pick([['C', '[AB]', 0, 'Le segment [AB] s’arrête en B, et C est plus loin.'], ['C', '[AB)', 1, 'La demi-droite [AB) part de A, passe par B et continue : elle passe par C.'], ['C', '(AB)', 1, 'La droite (AB) est illimitée : elle passe par C.'], ['A', '[BC)', 0, 'La demi-droite [BC) part de B vers C : A est de l’autre côté.'], ['B', '[AC]', 1, 'B est entre A et C.'], ['D', '(AC)', 0, 'D n’est pas aligné avec A et C.'], ['A', '[CB)', 1, 'La demi-droite [CB) part de C, passe par B et continue : elle passe par A.']]); return Q(`Quel symbole faut-il écrire ? <br>${q[0]} … ${q[1]}`, q[2] ? '∈' : '∉', [q[2] ? '∉' : '∈'], q[3], { fig: alignes() }); },
+      () => { const q = pick([['Trois points sont alignés s’ils appartiennent à une même droite.', 'Vrai', 'C’est la définition des points alignés.'], ['Si KA = KB, alors K est toujours le milieu de [AB].', 'Faux', 'Il faut aussi que K soit sur le segment [AB].'], ['[AB] et [BA] désignent le même segment.', 'Vrai', 'Les deux extrémités sont les mêmes.'], ['[AB) et [BA) désignent la même demi-droite.', 'Faux', 'La première a pour origine A, la seconde B.'], ['(AB) et (BA) désignent la même droite.', 'Vrai', 'Par deux points distincts passe une seule droite.'], ['On peut mesurer la longueur d’une droite.', 'Faux', 'Une droite est illimitée. On mesure un segment.']]); return Q(`Vrai ou faux ? ${q[0]}`, q[1], [q[1] === 'Vrai' ? 'Faux' : 'Vrai'], q[2]); },
     ] },
     { id: 'angles', nom: 'Lire et estimer un angle', ico: '🧭', g: [
       () => { const a = 10 * ri(2, 16); return N('Combien mesure cet angle ? <span class="small">(lis la graduation du rapporteur)</span>', a, `Un côté passe par 0, l’autre par ${a} : l’angle mesure ${a}°. Vérification : il est ${a < 90 ? 'aigu, donc plus petit que' : a > 90 ? 'obtus, donc plus grand que' : 'droit, donc égal à'} 90°.`, { u: '°', fig: rapporteur(a, true) }); },
@@ -682,6 +691,13 @@ const Auto = (() => {
       () => { const h = pick([1, 2, 3]), q = pick([[5, 30], [25, 15], [75, 45]]); return N(`Un élève dit : « ${h},${q[0]} h, c’est ${h} h ${q[0]} min. » C’est faux. Combien de minutes faut-il ajouter à ${h} h ?`, q[1], `0,${q[0]} h = 0,${q[0]} × 60 min = ${q[1]} min. ${h},${q[0]} h = ${h} h ${q[1]} min.`, { u: 'min' }); },
       () => { const a = ri(3, 8), b = ri(2, 6), c = ri(2, 6); return N(`Un élève calcule ${a} × (${b} + ${c}) et trouve ${a * b + c}. Il a oublié quelque chose. Quel est le bon résultat ?`, a * (b + c), `Il a multiplié seulement ${b}. D’abord les parenthèses : ${b} + ${c} = ${b + c}, puis ${a} × ${b + c} = ${a * (b + c)}.`); },
     ] },
+    { id: 'perpara', nom: 'Perpendiculaires et parallèles', ico: '🛤️', g: [
+      () => { const q = pick([['perpendiculaires', 0, 'Le petit carré code un angle droit.'], ['sécantes, mais pas perpendiculaires', 1, 'Elles se coupent, mais l’angle n’est pas droit.'], ['parallèles', 2, 'Elles gardent toujours le même écart : elles ne se coupent jamais.'], ['sécantes, mais pas perpendiculaires', 3, 'Elles ne se coupent pas sur le dessin, mais une droite est illimitée : en les prolongeant, elles se coupent.']]); return Q('Comment sont les deux droites ? <span class="small">(pense à les prolonger)</span>', q[0], ['perpendiculaires', 'parallèles', 'sécantes, mais pas perpendiculaires'].filter(x => x !== q[0]), q[2], { fig: deuxDroites(q[1]) }); },
+      () => { const q = pick([['(d₁) et (d₂)', '//', 'Elles sont toutes les deux perpendiculaires à (d₃), donc parallèles entre elles.'], ['(d₁) et (d₃)', '⊥', 'L’angle droit est codé.'], ['(d₂) et (d₃)', '⊥', 'L’angle droit est codé.']]); return Q(`Quel symbole faut-il écrire entre ${q[0]} ?`, q[1], [q[1] === '//' ? '⊥' : '//'], q[2], { fig: echelle() }); },
+      () => { const q = pick([['Deux droites perpendiculaires à une même troisième sont…', 'parallèles entre elles', ['perpendiculaires entre elles', 'sécantes'], 'C’est la propriété du cours.'], ['Deux droites sécantes ont…', 'un seul point commun', ['aucun point commun', 'deux points communs'], 'C’est leur point d’intersection.'], ['Deux droites perpendiculaires forment…', 'quatre angles droits', ['un seul angle droit', 'deux angles droits'], 'Si un angle est droit, les trois autres le sont aussi.'], ['Pour vérifier que deux droites sont perpendiculaires, on utilise…', 'une équerre', ['un compas', 'un rapporteur gradué en cm'], 'L’équerre possède un angle droit.']]); return Q(q[0], q[1], q[2], q[3]); },
+      () => { const q = pick([['Deux droites sécantes sont toujours perpendiculaires.', 'Faux', 'Elles le sont seulement si elles forment un angle droit.'], ['Deux droites perpendiculaires sont toujours sécantes.', 'Vrai', 'Elles se coupent en formant un angle droit.'], ['Deux droites parallèles peuvent se couper très loin.', 'Faux', 'Des droites parallèles ne se coupent jamais, même en les prolongeant.'], ['Par un point donné passe une seule droite perpendiculaire à une droite (d).', 'Vrai', 'On la trace avec l’équerre.'], ['Si (a) // (b), alors (b) // (a).', 'Vrai', 'Les deux droites jouent le même rôle.'], ['Si (a) ⊥ (b) et (b) ⊥ (c), alors (a) ⊥ (c).', 'Faux', '(a) et (c) sont perpendiculaires à la même droite (b) : elles sont parallèles.']]); return Q(`Vrai ou faux ? ${q[0]}`, q[1], [q[1] === 'Vrai' ? 'Faux' : 'Vrai'], q[2]); },
+      () => { const q = pick([['« (d) est perpendiculaire à (AB) »', '(d) ⊥ (AB)', ['(d) // (AB)', '(d) ∈ (AB)', '[d] ⊥ [AB]']], ['« (d) est parallèle à (AB) »', '(d) // (AB)', ['(d) ⊥ (AB)', '(d) = (AB)', '(d) ∈ (AB)']]]); return Q(`Comment écrit-on ${q[0]} ?`, q[1], q[2], '⊥ se lit « est perpendiculaire à », // se lit « est parallèle à ». Le symbole ∈ s’utilise pour un point.'); },
+    ] },
     { id: 'cercle', nom: 'Cercle et disque', ico: '⭕', g: [
       () => { const q = pick([['[OA]', 'un rayon', 'Il relie le centre O à un point du cercle.'], ['[BC]', 'un diamètre', 'Il relie deux points du cercle en passant par le centre O.'], ['[DE]', 'une corde qui n’est pas un diamètre', 'Il relie deux points du cercle, mais ne passe pas par O.']]); return Q(`Sur ce cercle de centre O, que représente le segment ${q[0]} ?`, q[1], ['un rayon', 'un diamètre', 'une corde qui n’est pas un diamètre'].filter(x => x !== q[1]), q[2], { fig: cercleFig() }); },
       () => { const x = ri(2, 30), y = Math.random() < 0.5; return y ? N(`Un cercle a un rayon de ${x} cm. Combien mesure son diamètre ?`, 2 * x, `Diamètre = 2 × rayon = ${2 * x} cm.`, { u: 'cm' }) : N(`Un cercle a un diamètre de ${x} cm. Combien mesure son rayon ?`, x / 2, `Rayon = diamètre ÷ 2 = ${F(x / 2)} cm.`, { u: 'cm' }); },
@@ -691,6 +707,34 @@ const Auto = (() => {
     ] },
   ];
   // les familles suivent les domaines du programme de 6e
+  // Chapitre(s) nécessaire(s) pour chaque question : [cas général, { chapitre: [numéros des questions] }]. 0 = acquis de l'école.
+  const CHAP = {
+    complements: [0, { 8: [2, 4] }], presque: [0, { 8: [4] }], double: [0, { 8: [2, 3, 4] }], tables: [0], tables69: [0], x10: [8, { 2: [4, 5] }], astuces: [2, { 8: [10, 11] }], distrib: [2], manquant: [2, { 8: [2] }], egalites: [2],
+    odg: [2, { 8: [2, 5], 4: [3] }], parentheses: [2, { 4: [4] }], vocab: [2, { 4: [1, 3] }], numeration: [1], grands: [1, { 8: [3], 2: [4] }], decompo: [1, { 6: [2, 3, 4] }], graduee: [6, { 10: [1], 1: [2] }], division: [4], criteres: [4],
+    dixiemes: [6], fracdec: [6], rangdec: [6], lirdec: [6], comparer: [6], encadrer: [6], arrondir: [6], decvie: [8, { 6: [2, 3] }], compdec: [8], sommesdec: [8], mul01: [8], div01: [8], mix01: [8], muldec: [8], mul05: [8], decimaux: [8],
+    fractions: [10], fracegales: [10], compfrac: [10], fracdroite: [10, { 6: [3] }], fracquant: [10], fraccalc: [10], choixop: [2, { 4: [0, 2], 8: [4] }], fois: [2], tabprop: [14], pourcent: [14, { 16: [0, 1, 2, 9, 10] }],
+    monnaie: [8, { 0: [0, 3, 6], 6: [7] }], problemes: [2, { 14: [0], 4: [6, 9] }], horloge: [0], temps: [0], durees: [0], convl: [8, { 0: [0, 4] }], mesures: [0, { 8: [0, 1], 6: [7], 15: [3, 4, 9], 18: [5] }], masses: [0, { 8: [0], 4: [1] }],
+    perimetres: [15], aires: [18], volumes: [20], droites: [3, { 5: [3, 4] }], perpara: [5], cercle: [7], figures: [7, { 17: [1, 6, 8], 13: [2], 11: [3, 4] }], angles: [11], symetrie: [13], solides: [20], donnees: [12, { 10: [3] }], proba: [19],
+    suites: [0, { 8: [1] }], programmes: [0], enigmes: [0], erreurs: [8, { 10: [2], 15: [3], 2: [5] }],
+  };
+  // thèmes conseillés pour chaque chapitre
+  const CONSEILS = {
+    1: ['numeration', 'grands', 'decompo', 'graduee'], 2: ['tables69', 'astuces', 'distrib', 'egalites', 'vocab', 'choixop'], 3: ['droites'], 4: ['division', 'criteres', 'tables69', 'choixop'], 5: ['perpara', 'droites'],
+    6: ['dixiemes', 'fracdec', 'rangdec', 'lirdec', 'comparer', 'encadrer', 'arrondir'], 7: ['cercle', 'figures'], 8: ['x10', 'mul01', 'sommesdec', 'muldec', 'mix01', 'convl'], 9: ['perpara'], 10: ['fractions', 'fracegales', 'compfrac', 'fracdroite', 'fracquant', 'fraccalc'],
+    11: ['angles', 'figures'], 12: ['donnees'], 13: ['symetrie', 'figures'], 14: ['tabprop', 'pourcent', 'fois'], 15: ['perimetres', 'convl', 'mesures'], 16: ['pourcent'], 17: ['figures'], 18: ['aires'], 19: ['proba'], 20: ['solides', 'volumes'],
+  };
+  const chapDe = (id, i) => { const c = CHAP[id] || [0], x = Object.entries(c[1] || {}).find(e => e[1].includes(i)); return x ? +x[0] : c[0]; };
+  const LISTE = typeof CHAPITRES === 'undefined' ? null : CHAPITRES;
+  // chapitres ouverts au chargement (avant la lecture du Drive) : le défi du jour s'appuie sur eux pour être le même partout
+  const BASE = LISTE ? LISTE.filter(c => c.cours).map(c => c.n) : null;
+  const ouvert = (n, base) => !n || !LISTE || (base ? BASE.includes(n) : LISTE.some(c => c.n === n && c.cours));
+  const tousG = id => TH[id].g.map((_, i) => i);
+  const vus = (id, base) => tousG(id).filter(i => ouvert(chapDe(id, i), base)); // questions déjà abordables
+  const gens = (id, base) => { const L = vus(id, base); return L.length ? L : tousG(id); }; // thème pas encore vu, choisi exprès : tout est permis
+  const themesVus = base => THEMES.map(t => t.id).filter(id => vus(id, base).length);
+  // questions d'un thème pour un chapitre : celles du chapitre s'il y en a, sinon toutes celles déjà abordables
+  const gensCh = (id, n) => { const L = tousG(id).filter(i => chapDe(id, i) === n); return L.length ? L : gens(id); };
+
   const FAMILLES = [
     ['Calcul mental', ['complements', 'presque', 'double', 'tables', 'tables69', 'astuces', 'distrib', 'manquant', 'egalites', 'odg', 'parentheses', 'vocab']],
     ['Nombres entiers', ['numeration', 'grands', 'decompo', 'graduee', 'division', 'criteres']],
@@ -699,7 +743,7 @@ const Auto = (() => {
     ['Fractions', ['fractions', 'fracegales', 'compfrac', 'fracdroite', 'fracquant', 'fraccalc']],
     ['Proportionnalité et problèmes', ['choixop', 'fois', 'tabprop', 'pourcent', 'monnaie', 'problemes']],
     ['Grandeurs et mesures', ['horloge', 'temps', 'durees', 'convl', 'mesures', 'masses', 'perimetres', 'aires', 'volumes']],
-    ['Géométrie', ['droites', 'cercle', 'figures', 'angles', 'symetrie', 'solides']],
+    ['Géométrie', ['droites', 'perpara', 'cercle', 'figures', 'angles', 'symetrie', 'solides']],
     ['Données et probabilités', ['donnees', 'proba']],
     ['Logique et programmation', ['suites', 'programmes', 'enigmes', 'erreurs']],
   ];
@@ -735,15 +779,16 @@ const Auto = (() => {
   // les grands nombres des énoncés et corrections sont écrits avec des espaces (3 960, 12 500…)
   const espaces = t => String(t).replace(/(^|[^\d,.])(\d{4,})(?![\d,.]\d)/g, (m, a, n) => a + F(+n));
   const euros = t => t.replace(/(?<a>\d,\d)(?<b>\s€)/g, '$<a>0$<b>'); // 1,3 € s'écrit 1,30 €
-  function generer(id, n) { for (let k = 0; k < 20; k++) { try { const g = n === undefined ? ri(0, TH[id].g.length - 1) : n, q = TH[id].g[g](); if (q && (q.c || Number.isFinite(q.a))) return { ...q, e: euros(espaces(q.e)), x: euros(espaces(q.x)), th: id, g }; } catch (e) { console.warn(e); } } return null; }
+  function generer(id, n) { for (let k = 0; k < 20; k++) { try { const g = n === undefined ? pick(gens(id)) : n, q = TH[id].g[g](); if (q && (q.c || Number.isFinite(q.a))) return { ...q, e: euros(espaces(q.e)), x: euros(espaces(q.x)), th: id, g }; } catch (e) { console.warn(e); } } return null; }
   // tirage varié : pas deux fois le même type de question tant qu'il en reste d'autres, ni deux fois de suite le même thème
-  function tirer(ids, vus) {
+  function tirer(ids, vus, G) {
+    const L = id => (G && G[id]) || gens(id);
     for (let k = 0; k < 60; k++) {
-      const id = tirerTheme(ids), g = ri(0, TH[id].g.length - 1), c = id + '/' + g;
+      const id = tirerTheme(ids), g = pick(L(id)), c = id + '/' + g;
       if (vus.includes(c) || (ids.length > 2 && k < 40 && vus.length && vus[vus.length - 1].split('/')[0] === id)) continue;
       const q = generer(id, g); if (q) { vus.push(c); return q; }
     }
-    vus.length = 0; const q = generer(pick(ids)); if (q) vus.push(q.th + '/' + q.g); return q;
+    vus.length = 0; const i0 = pick(ids), q = generer(i0, pick(L(i0))); if (q) vus.push(q.th + '/' + q.g); return q;
   }
   // générateur pseudo-aléatoire « graine » (même défi du jour pour toute la classe)
   function graine(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -752,44 +797,64 @@ const Auto = (() => {
   // ---------- page d'accueil des automatismes
   let P = null, chrono = null;
   function stop() { clearInterval(chrono); chrono = null; const b = document.getElementById('au-temps'); if (b) { const w = getComputedStyle(b).width; b.style.transition = 'none'; b.style.width = w; } }
+  const nomCh = n => ((LISTE || []).find(c => c.n === n) || { titre: '' }).titre;
+  // automatismes d'un chapitre : on mélange tout, ou on travaille un seul thème
+  function chapitre(n) {
+    const ids = (CONSEILS[n] || []).filter(id => TH[id]); if (!ids.length || !ouvert(n)) return page();
+    stop(); document.title = `Automatismes du chapitre ${n}`;
+    const d = ST.lire(), G = Object.fromEntries(ids.map(id => [id, gensCh(id, n)]));
+    $('#app').innerHTML = `${fil([['Accueil', '#/'], [`Chapitre ${n}`, `#/ch/${n}`], ['Automatismes']])}
+      <div class="ch-head"><span class="ch-ico">${ICO.chap(n)}</span><h1>Automatismes du chapitre ${n}<br><span class="sous">${nomCh(n)}</span></h1></div>
+      <button class="btn au-gros" id="au-mel">C’est parti ! <span>10 questions, sans chrono</span></button>
+      ${ids.length > 1 ? `<h2>Ou travaille un seul thème</h2><div class="au-un">${ids.map(id => { const e = etoiles(points(d, id)); return `<button data-id="${id}"><span class="au-th-ico">${TH[id].ico}</span><b>${TH[id].nom}</b><span class="au-et">${'★'.repeat(e)}<i>${'☆'.repeat(3 - e)}</i></span></button>`; }).join('')}</div>` : ''}
+      <p class="rangee"><a class="btn ghost" href="#/ch/${n}">← Chapitre ${n}</a> <a class="btn ghost" href="#/automatismes">⚡ Tous les automatismes</a></p>`;
+    $('#au-mel').onclick = () => lancer('libre', ids, { max: 10, g: G, ch: n });
+    $('#app').querySelectorAll('.au-un button').forEach(b => b.onclick = () => lancer('libre', [b.dataset.id], { max: 10, g: G, ch: n }));
+  }
   function page() {
     stop(); document.title = 'Automatismes – Maths 6e';
     const d = ST.lire(), dj = (d.jour || {})[new Date().toISOString().slice(0, 10)], choisis = d.v === 3 && d.sel ? d.sel : [];
+    const dispos = themesVus(), futurs = THEMES.map(t => t.id).filter(id => !dispos.includes(id)), chs = Object.keys(CONSEILS).map(Number).filter(n => ouvert(n) && nomCh(n)), der = typeof dernierCh === 'function' ? dernierCh() : 0;
+    const carte = id => { const e = etoiles(points(d, id)); return `<label class="au-th"><input type="checkbox" value="${id}" ${choisis.includes(id) ? 'checked' : ''}><span class="au-th-ico">${TH[id].ico}</span><span class="au-th-t">${TH[id].nom}</span><span class="au-et" title="${e} étoile${e > 1 ? 's' : ''} sur 3" aria-label="${e} étoile${e > 1 ? 's' : ''} sur 3">${'★'.repeat(e)}<i>${'☆'.repeat(3 - e)}</i></span></label>`; };
     const fl = suite(d), et = THEMES.reduce((t, x) => t + etoiles(points(d, x.id)), 0), grand = innerWidth > 720;
     let nb = [10, 20, 0].includes(d.nb) ? d.nb : 10, chr = d.chr ? 1 : 0;
     $('#app').innerHTML = `${fil([['Accueil', '#/'], ['Automatismes']])}
       <section class="au-dojo">${hibouSVG}
         <div><h1>Automatismes</h1><p>Quelques minutes par jour, et tu calcules vite et bien !</p>
-        <p class="au-badges">${fl > 1 ? `<span>🔥 ${fl} jours de suite</span>` : ''}<span>★ ${et} étoile${et > 1 ? 's' : ''} sur ${3 * THEMES.length}</span></p></div></section>
-      <h2>Je joue tout de suite</h2>
+        <p class="au-badges">${fl > 1 ? `<span>🔥 ${fl} jours de suite</span>` : ''}<span>★ ${et} étoile${et > 1 ? 's' : ''} sur ${3 * dispos.length}</span></p></div></section>
+      <h2>Par chapitre</h2>
+      <div class="au-chs">${chs.map(n => `<a href="#/automatismes/${n}" class="${n === der ? 'der' : ''}"><i>${n}</i><span>${nomCh(n)}</span></a>`).join('')}</div>
+      <h2>Tout mélanger</h2>
       <div class="au-modes">
         <button class="au-mode au-jour" data-m="jour"><span class="au-m-ico">📅</span><b>Le défi du jour</b><span>${dj !== undefined ? `Fait aujourd’hui : <b>${dj} / 10</b>. Reviens demain !` : 'Les mêmes 10 questions pour toute la classe.'}</span></button>
-        <button class="au-mode au-libre" data-m="surprise"><span class="au-m-ico">🎁</span><b>La série surprise</b><span>10 questions de tous les thèmes, sans chrono.</span></button>
-        <button class="au-mode au-course" data-m="course"><span class="au-m-ico">🏃</span><b>La course aux nombres</b><span>10 questions contre la montre.${d.record ? ` Ton record : <b>${d.record} / 10</b>.` : ''}</span></button>
+        <button class="au-mode au-libre" data-m="surprise"><span class="au-m-ico">🎁</span><b>La série surprise</b><span>10 questions sur les chapitres déjà vus, sans chrono.</span></button>
+        <button class="au-mode au-course" data-m="course"><span class="au-m-ico">🏃</span><b>La course aux nombres</b><span>Les chapitres déjà vus, contre la montre.${d.record ? ` Ton record : <b>${d.record} / 10</b>.` : ''}</span></button>
       </div>
-      <h2>Je choisis mes thèmes</h2>
+      <details class="au-choix-th" ${d.pv ? 'open' : ''}><summary>🎛️ Je choisis mes thèmes <span>${dispos.length} thèmes déjà abordables</span></summary>
       <div class="au-perso">
         <label class="au-tout"><input type="checkbox" id="au-tout"><b id="au-tout-t">Tout cocher</b><span id="au-nb"></span></label>
-        ${FAMILLES.map(([nom, ids], f) => `<details class="au-fam" ${(grand && f === 0) || (choisis.length < 12 && ids.some(i => choisis.includes(i))) ? 'open' : ''}><summary>${nom}<span class="au-cpt" data-f="${f}"></span></summary>
-          <label class="au-tout au-tf"><input type="checkbox" data-f="${f}"><span>Toute la partie</span></label>
-          <div class="au-themes">${ids.map(id => { const e = etoiles(points(d, id)); return `<label class="au-th"><input type="checkbox" value="${id}" ${choisis.includes(id) ? 'checked' : ''}><span class="au-th-ico">${TH[id].ico}</span><span class="au-th-t">${TH[id].nom}</span><span class="au-et" title="${e} étoile${e > 1 ? 's' : ''} sur 3" aria-label="${e} étoile${e > 1 ? 's' : ''} sur 3">${'★'.repeat(e)}<i>${'☆'.repeat(3 - e)}</i></span></label>`; }).join('')}</div></details>`).join('')}
+        ${FAMILLES.map(([nom, tousIds], f) => { const ids = tousIds.filter(id => dispos.includes(id)); return ids.length ? `<details class="au-fam" ${(grand && f === 0) || (choisis.length < 12 && ids.some(i => choisis.includes(i))) ? 'open' : ''}><summary>${nom}<span class="au-cpt" data-f="${f}"></span></summary>
+          ${ids.length > 1 ? `<label class="au-tout au-tf"><input type="checkbox" data-f="${f}"><span>Toute la partie</span></label>` : ''}
+          <div class="au-themes">${ids.map(carte).join('')}</div></details>` : ''; }).join('')}
+        ${futurs.length ? `<details class="au-fam au-futur"><summary>🔭 Pas encore vus en classe<span class="au-cpt" data-f="f"></span></summary><p class="note">Pour les curieux : ces thèmes correspondent à des chapitres à venir.</p><div class="au-themes">${futurs.map(carte).join('')}</div></details>` : ''}
         <div class="au-regl"><div role="group" aria-label="Nombre de questions"><span>Questions</span>${[[10, '10'], [20, '20'], [0, 'sans fin']].map(x => `<button data-nb="${x[0]}">${x[1]}</button>`).join('')}</div>
         <div role="group" aria-label="Chrono"><span>Chrono</span><button data-chr="0">sans</button><button data-chr="1">avec</button></div></div>
         <div class="au-go"><button class="btn" id="au-libre">C’est parti !</button></div>
-      </div>
+      </div></details>
       <p class="note">Une bonne réponse rapporte 1 point au thème, une erreur en enlève 1. Les étoiles arrivent à ${SEUILS[0]}, ${SEUILS[1]} et ${SEUILS[2]} points. <button class="lien" id="au-raz">Effacer mes résultats</button></p>
       <p class="note">Ces thèmes s’appuient sur le programme et la liste officielle des automatismes de 6e. Pour en faire encore plus : <a href="https://mathsmentales.net/automatismes-6e.html" target="_blank" rel="noopener">MathsMentales 6e</a>, les <a href="https://www.mathgm.fr/public_html/public_html/index.php/course-aux-nombres/can-coopmaths/377-can-6ieme" target="_blank" rel="noopener">courses aux nombres 6e sur MathALÉA</a> et les <a href="https://mathsapiens.fr/can.html" target="_blank" rel="noopener">vrais sujets du concours, avec corrigés</a>.</p>`;
-    const app = $('#app'), tous = THEMES.map(t => t.id);
+    const app = $('#app'), tous = dispos;
+    app.querySelector('.au-choix-th').ontoggle = e => { const d2 = ST.lire(); d2.pv = e.target.open ? 1 : 0; ST.ecrire(d2); };
     app.querySelectorAll('.au-mode').forEach(b => b.onclick = () => b.dataset.m === 'surprise' ? lancer('libre', tous, { max: 10 }) : lancer(b.dataset.m, tous));
     // cases « tout » : cochée = tout, tiret = une partie, vide = rien
     const sel = () => [...app.querySelectorAll('.au-th input:checked')].map(i => i.value);
     const save = () => { const d2 = ST.lire(); Object.assign(d2, { sel: sel(), v: 3, nb, chr }); ST.ecrire(d2); };
-    const cases = f => [...app.querySelectorAll('.au-th input')].filter(i => f === null || FAMILLES[f][1].includes(i.value));
+    const cases = f => [...app.querySelectorAll('.au-th input')].filter(i => f === 'f' ? futurs.includes(i.value) : dispos.includes(i.value) && (f === null || FAMILLES[f][1].includes(i.value)));
     const maj = () => {
       app.querySelectorAll('.au-tout input').forEach(m => { const L = cases(m.dataset.f ? +m.dataset.f : null), n = L.filter(i => i.checked).length; m.checked = n === L.length; m.indeterminate = n > 0 && n < L.length; });
-      app.querySelectorAll('.au-cpt').forEach(c => { const L = cases(+c.dataset.f), n = L.filter(i => i.checked).length; c.textContent = n ? `${n} sur ${L.length} ✔` : `${L.length} thème${L.length > 1 ? 's' : ''}`; c.classList.toggle('on', n > 0); });
+      app.querySelectorAll('.au-cpt').forEach(c => { const L = cases(c.dataset.f === 'f' ? 'f' : +c.dataset.f), n = L.filter(i => i.checked).length; c.textContent = n ? `${n} sur ${L.length} ✔` : `${L.length} thème${L.length > 1 ? 's' : ''}`; c.classList.toggle('on', n > 0); });
       app.querySelectorAll('[data-nb]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.nb === nb)); app.querySelectorAll('[data-chr]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.chr === chr));
-      const n = sel().length; $('#au-tout-t').textContent = n === THEMES.length ? 'Tout décocher' : 'Tout cocher'; $('#au-nb').textContent = `${n} thème${n > 1 ? 's' : ''} sur ${THEMES.length}`;
+      const n = sel().length; $('#au-tout-t').textContent = $('#au-tout').checked ? 'Tout décocher' : 'Tout cocher'; $('#au-nb').textContent = `${n} thème${n > 1 ? 's' : ''} choisi${n > 1 ? 's' : ''}`;
       $('#au-libre').disabled = !n; $('#au-libre').textContent = n ? `C’est parti ! (${n} thème${n > 1 ? 's' : ''})` : 'Coche au moins un thème';
     };
     const change = () => { save(); maj(); };
@@ -805,11 +870,11 @@ const Auto = (() => {
   // ---------- une partie
   function lancer(mode, ids, opt = {}) {
     stop();
-    let L = null; const vus = [];
-    if (mode === 'jour') { const j = new Date(), s = j.getFullYear() * 10000 + (j.getMonth() + 1) * 100 + j.getDate(); L = avecGraine(s, () => shuffle(THEMES.map(t => t.id)).slice(0, 10).map(i => generer(i))); }
+    let L = null; const deja = [];
+    if (mode === 'jour') { const j = new Date(), s = j.getFullYear() * 10000 + (j.getMonth() + 1) * 100 + j.getDate(); L = avecGraine(s, () => shuffle(themesVus(true)).slice(0, 10).map(i => generer(i, pick(vus(i, true))))); }
     const max = mode === 'libre' ? opt.max || Infinity : 10, fini = max !== Infinity;
-    P = { mode, ids, opt, L, vus, i: 0, res: [], serie: 0, max, chrono: mode !== 'libre' || !!opt.chrono };
-    $('#app').innerHTML = `${fil([['Accueil', '#/'], ['Automatismes', '#/automatismes'], [{ course: 'Course aux nombres', jour: 'Défi du jour', libre: 'Entraînement' }[mode]]])}
+    P = { mode, ids, opt, L, vus: deja, i: 0, res: [], serie: 0, max, chrono: mode !== 'libre' || !!opt.chrono };
+    $('#app').innerHTML = `${opt.ch ? fil([['Accueil', '#/'], [`Chapitre ${opt.ch}`, `#/ch/${opt.ch}`], ['Automatismes', `#/automatismes/${opt.ch}`], ['Entraînement']]) : fil([['Accueil', '#/'], ['Automatismes', '#/automatismes'], [{ course: 'Course aux nombres', jour: 'Défi du jour', libre: 'Entraînement' }[mode]]])}
       <div class="au-jeu">
         <div class="au-haut"><span id="au-info"></span><span id="au-serie" class="au-serie"></span><button class="lien" id="au-stop">✖ ${fini ? 'Arrêter' : 'Terminer'}</button></div>
         <div class="au-points" id="au-points">${fini ? Array.from({ length: max }, (_, k) => `<span data-k="${k}"></span>`).join('') : ''}</div>
@@ -824,7 +889,8 @@ const Auto = (() => {
     stop();
     if (!P) return;
     if (P.i >= P.max) return fin();
-    const q = P.L ? P.L[P.i] : tirer(P.ids, P.vus);
+    let q = P.L ? P.L[P.i] : tirer(P.ids, P.vus, P.opt.g);
+    if (!P.L) { P.textes = P.textes || new Set(); const c = x => x.e + (x.fig || '') ; for (let k = 0; k < 25 && q && P.textes.has(c(q)); k++) q = tirer(P.ids, P.vus, P.opt.g); if (q) P.textes.add(c(q)); } // jamais deux fois la même question
     if (!q) { P.i++; return suivante(); }
     P.q = q; P.essai = 0; P.t0 = Date.now();
     const t = TH[q.th];
@@ -916,7 +982,7 @@ const Auto = (() => {
     const msg = !n ? 'Tu n’as répondu à aucune question.' : ok === n ? '🏆 Parfait ! Sans faute !' : ok / n >= 0.7 ? '👍 Très bien ! Regarde la correction de tes erreurs.' : ok / n >= 0.4 ? '💪 C’est un bon début. Lis bien les corrections, puis rejoue.' : '🌱 Pas facile ! Lis les corrections, puis entraîne-toi sans chrono.';
     const ko = p.res.filter(x => !x.ok), bons = p.res.filter(x => x.ok), faibles = [...new Set(ko.map(x => x.q.th))];
     const ligne = x => `<li class="${x.ok ? 'ok' : 'ko'}"><div class="au-c-q">${x.q.e}</div>${x.q.fig ? `<div class="au-fig petit">${x.q.fig}</div>` : ''}<div>Bonne réponse : <b>${affiche(x.q)}</b>${x.ok ? '' : ` · ta réponse : ${x.v === null ? `<i>${x.passe ? 'passée' : 'temps écoulé'}</i>` : x.q.c ? x.v : esc(x.v)}`}</div><div class="au-expl">${!x.ok && x.v !== null && !x.q.t && diag(x.q, x.v) ? `🔎 ${diag(x.q, x.v)}<br>` : ''}💡 ${x.q.x}</div></li>`;
-    $('#app').innerHTML = `${fil([['Accueil', '#/'], ['Automatismes', '#/automatismes'], ['Résultat']])}
+    $('#app').innerHTML = `${(p.opt.ch ? fil([['Accueil', '#/'], [`Chapitre ${p.opt.ch}`, `#/ch/${p.opt.ch}`], ['Automatismes', `#/automatismes/${p.opt.ch}`], ['Résultat']]) : fil([['Accueil', '#/'], ['Automatismes', '#/automatismes'], ['Résultat']]))}
       <div class="au-fin ${top ? 'au-gagne' : ''}">
       ${top ? `<div class="au-confettis" aria-hidden="true">${Array.from({ length: 24 }, (_, i) => `<i style="left:${(i * 41) % 100}%;background:${['#f8dc4a', '#f39237', '#3f9d5a', '#2f62b8', '#c2417c'][i % 5]};animation-delay:${(i % 8) * 0.12}s"></i>`).join('')}</div>` : ''}
       ${top ? `<div class="au-fin-h">${hibouSVG}</div>` : ''}
@@ -926,10 +992,10 @@ const Auto = (() => {
       ${ko.length ? `<h2>À revoir (${ko.length})</h2><ul class="au-corr">${ko.map(ligne).join('')}</ul>` : ''}
       ${bons.length ? `<details class="au-bons"><summary>✅ Mes bonnes réponses (${bons.length})</summary><ul class="au-corr">${bons.map(ligne).join('')}</ul></details>` : ''}</div>`;
     $('#au-rejouer').onclick = () => lancer(p.mode, p.ids, p.opt);
-    if ($('#au-faibles')) $('#au-faibles').onclick = () => lancer('libre', faibles, { max: 10 });
-    $('#au-menu').onclick = () => page();
+    if ($('#au-faibles')) $('#au-faibles').onclick = () => lancer('libre', faibles, { max: 10, g: p.opt.g, ch: p.opt.ch });
+    $('#au-menu').onclick = () => p.opt.ch ? chapitre(p.opt.ch) : page();
     window.scrollTo(0, 0);
   }
   const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-  return { page, stop, diagHeure, THEMES, TH, generer, juste: (q, v) => juste(q, v), affiche, _lancer: lancer, _q: () => P && P.q };
+  return { page, chapitre, CHAP, CONSEILS, chapDe, vus, gensCh, themesVus, stop, diagHeure, THEMES, TH, generer, juste: (q, v) => juste(q, v), affiche, _lancer: lancer, _q: () => P && P.q };
 })();
