@@ -21,7 +21,7 @@ const Hibou = (() => {
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(])\*([^*\n]+)\*/g, '$1<i>$2</i>').replace(/\n/g, '<br>');
 
   // ---------- état de la conversation
-  const S = { n: null, ctx: null, niv: 1, attente: null, essais: 0 };
+  const S = { n: null, ctx: null, niv: 1, attente: null, essais: 0, journal: [], serie: 0, serieMax: 0, seance: null };
 
   // ---------- affichage
   function page(n) {
@@ -37,6 +37,7 @@ const Hibou = (() => {
     $('#saisie').onsubmit = e => { e.preventDefault(); envoyer($('#msg-h').value); };
     $('#msg-h').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); envoyer($('#msg-h').value); } };
     dit(`Salut ! Je suis <b>Hibou</b> 🦉. Écris-moi ta question comme tu veux : je t’explique les leçons, je fais et je vérifie les calculs avec toi, je te pose des questions et je t’aide quand tu te trompes.${S.n ? `<br>On travaille le <b>chapitre ${S.n}</b> : ${titreCh(S.n)}.` : ''}`);
+    const errs = aRevoir(); if (errs.length) dit(`Content de te revoir ! 😊 La dernière fois, tu as eu un peu de mal avec <b>${nomCle(errs[0]).replace(/^\S+ /, '')}</b>. On commence par le revoir ? (bouton « 🔁 Revoir mes erreurs »)`);
     dit(`<span class="small">Exemples de questions (clique pour essayer) :</span><div class="exemples">${['c’est quoi un diviseur ?', 'donne-moi des divisions à faire', '368 + 457 = 715', 'arrondis 12,46 au dixième', 'comment on trace une parallèle ?'].map(q => `<button class="ex-q" type="button">${q}</button>`).join('')}</div>`);
     menu();
     $('#chat').addEventListener('click', e => { const b = e.target.closest('.ex-q'); if (b) envoyer(b.textContent); const l = e.target.closest('.lire'); if (l) lire(l.parentElement); });
@@ -88,7 +89,7 @@ const Hibou = (() => {
   }
   function menu() {
     S.attente = null;
-    boutons([['📘 Comprendre une leçon', choisirLecon], ['✏️ Un exercice', () => exercice()], ['🎯 Tester un chapitre', () => choisirCh(n => entrainement(n))], ['🧩 Un défi', () => defi()], ['🕵️ Une enquête', () => enquete()], ['🧮 Vérifier un calcul', () => { dit('Écris ton calcul, avec ou sans ton résultat. Par exemple : <b>245 × 12 = 2 940</b>, <b>52,3 − 7,86</b> ou <b>853 : 7</b>.'); boutons([['🏠 Menu', menu]]); }], ['📈 Mes progrès', progres]].concat(aRevoir().length ? [['🔁 Revoir mes erreurs', revoirErreurs]] : []));
+    boutons([['📘 Comprendre une leçon', choisirLecon], ['✏️ Un exercice', () => exercice()], ['🎯 Tester un chapitre', () => choisirCh(n => entrainement(n))], ['🧩 Un défi', () => defi()], ['🕵️ Une enquête', () => enquete()], ['🧮 Vérifier un calcul', () => { dit('Écris ton calcul, avec ou sans ton résultat. Par exemple : <b>245 × 12 = 2 940</b>, <b>52,3 − 7,86</b> ou <b>853 : 7</b>.'); boutons([['🏠 Menu', menu]]); }], ['⏱️ Séance de 10 min', () => seance()], ['🦉 Que me conseilles-tu ?', conseil], ['📈 Mes progrès', progres]].concat(aRevoir().length ? [['🔁 Revoir mes erreurs', revoirErreurs]] : []));
   }
   function envoyer(t) {
     t = (t || '').trim(); if (!t) return; vider(); $('#msg-h').value = ''; $('#msg-h').style.height = ''; moi(t);
@@ -283,6 +284,9 @@ const Hibou = (() => {
       if (reponse(t, nt)) return;
     }
     if (A(nt, /\b(mes progres|progression|mon niveau|mes resultats|mes scores|mon score)\b/)) return progres();
+    if (A(nt, /\b(seance|sceance|session|10 minutes|dix minutes|programme de revision|plan de travail)\b/)) return seance((nt.match(/chapitre (\d)/) || [])[1] ? +(nt.match(/chapitre (\d)/))[1] : null);
+    if (A(nt, /\b(conseil\w*|par quoi (je )?commence|je fais quoi|que dois je faire|quoi faire|on fait quoi|que me proposes)\b/)) return conseil();
+    if (A(nt, /^(au revoir|bye|salut a plus|a plus|a\+|bonne nuit|a demain|je dois y aller|je m en vais|ciao|tchao)\b/)) return bilanSession();
     if (A(nt, /\b(mes erreurs|revoir mes erreurs|ce que je rate|mes fautes|reviser mes erreurs)\b/)) return revoirErreurs();
     if (A(nt, /^(menu|accueil|retour|stop|arrete|fin|quitter)\b/)) { S.choixCh = null; dit('D’accord ! Que veux-tu faire ?'); return menu(); }
     if (S.choixCh) { const c = (nt.match(/^(?:chapitre |ch |le )?(\d)$/) || nt.match(/chapitre (\d)/) || [])[1]; const f = S.choixCh; S.choixCh = null; if (c && HIB(+c)) { S.n = +c; return f(+c); } }
@@ -509,16 +513,19 @@ const Hibou = (() => {
     if (a.type === 'guide') return repondreGuide(t);
     const q = a.q; let ok;
     if (q.type === 'qcm') { const c = q.choices.find(x => N(x) === nt || N(x).replace(/\s/g, '') === nt.replace(/\s/g, '')); if (!c) { const i = '123456'.indexOf(nt) >= 0 ? +nt - 1 : 'abcdef'.indexOf(nt); if (i >= 0 && q.choices[i]) return reponse(q.choices[i], N(q.choices[i])); return false; } ok = c === q.answer; }
-    else if (q.type === 'num') { const x = U.parseNum((t.match(/-?\d[\d\s\u202f]*(?:[.,]\d+)?/) || [''])[0]); if (isNaN(x)) return false; ok = [].concat(q.answer).some(v => Math.abs(v - x) < 1e-9); }
-    else { const xs = (t.match(/\d[\d\u202f]*(?:[.,]\d+)?/g) || []).map(U.parseNum); if (xs.length < q.answer.length) return false; ok = q.answer.every((v, i) => Math.abs(v - xs[i]) < 1e-9); }
+    else if (q.type === 'num') { const x = U.parseNum((t.match(/-?\d[\d\s\u202f]*(?:[.,]\d+)?/) || [''])[0]); if (isNaN(x)) return false; ok = [].concat(q.answer).some(v => Math.abs(v - x) < 1e-9); a.val = x; }
+    else { const xs = (t.match(/\d[\d\u202f]*(?:[.,]\d+)?/g) || []).map(U.parseNum); if (xs.length < q.answer.length) return false; ok = q.answer.every((v, i) => Math.abs(v - xs[i]) < 1e-9); a.val = xs; }
+    S.journal.push({ ok, sk: a.sk.nom, essai: S.essais });
     if (!a.note) { a.note = 1; noter(`s|${S.ctx.n}|${a.sk.id}`, ok); }
     if (ok) {
-      dit(`✅ ${U.pick(['Bravo, c’est juste ! 🎉', 'Exact ! Bien raisonné.', 'Parfait !', 'Oui, c’est ça !'])}${S.essais ? '' : ' Du premier coup !'}<div class="expl">${q.expl || ''}</div>`);
+      const sr = S.essais ? serie(false) : serie(true); S.serieMax = Math.max(S.serieMax, S.serie);
+      if (S.seance && !S.essais) S.seance.score++;
+      dit(`✅ ${U.pick(['Bravo, c’est juste ! 🎉', 'Exact ! Bien raisonné.', 'Parfait !', 'Oui, c’est ça !'])}${S.essais ? '' : ' Du premier coup !'}${sr}<div class="expl">${q.expl || ''}</div>`);
       if (!S.essais) S.niv = Math.min(3, S.niv + 1);
       S.attente = null; S.ctx.type = 'fini'; return finExo(), true;
     }
-    S.essais++;
-    if (S.essais === 1) { const f = [...document.querySelectorAll('#chat .rep-inline')].pop(); if (f) f.querySelectorAll('input,button').forEach(i => { i.disabled = false; if (i.tagName === 'INPUT') i.value = ''; }); dit('❌ Pas tout à fait… Réessaie ! Tu peux demander un <b>indice</b>.'); return true; }
+    S.essais++; serie(false);
+    if (S.essais === 1) { const f = [...document.querySelectorAll('#chat .rep-inline')].pop(); if (f) f.querySelectorAll('input,button').forEach(i => { i.disabled = false; if (i.tagName === 'INPUT') i.value = ''; }); dit(`❌ Pas tout à fait…${diagnostiquer(q, a.val, t) || ''} Réessaie ! Tu peux demander un <b>indice</b>.`); return true; }
     solution(true); return true;
   }
   function indice() {
@@ -539,12 +546,81 @@ const Hibou = (() => {
     if (a.type === 'guide') { const e = a.E[a.k]; dit(`C’est <b>${F(e.r)}</b> : ${e.ok}`); a.k++; a.essais = 0; return etapeGuide(); }
     if (a.type === 'enquete') { const e = a.T.etapes[a.k]; dit(`La réponse est <b>${F(e.r)}${e.unite ? ' ' + e.unite : ''}</b>. ${e.expl}`); return etapeSuivante(); }
     const q = a.q, bonne = q.type === 'multi' ? q.labels.map((l, i) => `${l} ${F(q.answer[i])}`).join(' ; ') : q.type === 'qcm' ? q.answer : (q.show || F([].concat(q.answer)[0])) + (q.unit ? ' ' + q.unit : '');
-    dit(`${err ? 'Ce n’est toujours pas ça, regardons ensemble.' : 'Voici la correction.'}<br>La réponse est <b>${bonne}</b>.<div class="expl">${q.expl || ''}</div>`);
+    dit(`${err ? 'Ce n’est toujours pas ça, regardons ensemble.' + (diagnostiquer(q, a.val, '') || '') : 'Voici la correction.'}<br>La réponse est <b>${bonne}</b>.<div class="expl">${q.expl || ''}</div>`);
     S.niv = Math.max(1, S.niv - 1); S.attente = null; S.ctx.type = 'fini'; finExo();
   }
   function finExo() {
+    if (S.seance) { const z = S.seance; return boutons([[z.i < z.total ? `➡️ Exercice suivant (${z.i + 1}/${z.total})` : '🏁 Voir mon bilan', seanceSuivante], ['📘 Revoir la leçon', () => { const x = meilleuresNotions(S.ctx.sk ? S.ctx.sk.nom : '', 1)[0]; if (x) notion(x); }], ['⏹️ Arrêter la séance', () => { S.seance = null; menu(); }]]); }
     const c = S.ctx, x = meilleuresNotions(c.sk ? c.sk.nom : '', 1)[0];
     boutons([['✏️ Encore un', () => exercice(c.n, '', c.fixe)], ['💪 Plus dur', () => { S.niv = Math.min(3, S.niv + 1); exercice(c.n, '', c.fixe); }], ['🔀 Autre thème du chapitre', () => exercice(c.n)]].concat(x ? [[`📘 Revoir la leçon`, () => notion(x)]] : []).concat([['🏠 Menu', menu]]));
+  }
+
+  // ---------- analyse de l'erreur : on essaie de comprendre POURQUOI la réponse est fausse
+  function diagnostiquer(q, x, t) {
+    if (x == null) return '';
+    const D = m => `<br>🔎 <i>${m}</i>`;
+    if (q.type === 'multi' && Array.isArray(x)) {
+      const [r0, r1] = q.answer, [x0, x1] = x;
+      if (x0 === r1 && x1 === r0) return D('Tu as inversé les deux réponses (par exemple le quotient et le reste) !');
+      if (x0 === r0 && x1 !== r1) return D(`${q.labels[0].replace(/\s*:\s*$/, '')} est juste 👍. Recalcule ${q.labels[1].replace(/\s*:\s*$/, '').toLowerCase()} (dans une division : reste = dividende − diviseur × quotient).`);
+      if (x0 === r0 - 1 && /quotient/i.test(q.labels[0])) return D('Ton quotient est trop petit de 1 : le diviseur « va » encore une fois de plus. Rappel : le reste doit toujours être plus petit que le diviseur.');
+      if (x0 === r0 + 1 && /quotient/i.test(q.labels[0])) return D('Ton quotient est trop grand de 1 : vérifie que diviseur × quotient ne dépasse pas le dividende.');
+      return '';
+    }
+    const r = [].concat(q.answer)[0]; if (typeof r !== 'number' || typeof x !== 'number' || r === 0) return '';
+    for (const k of [10, 100, 1000]) {
+      if (Math.abs(x - r * k) < 1e-9 * k * Math.abs(r) + 1e-9) return D(`Ta réponse est ${F(k)} fois trop grande : vérifie la place de la <b>virgule</b>${k >= 10 ? ' (ou le nombre de zéros)' : ''}.`);
+      if (Math.abs(x * k - r) < 1e-9 * k * Math.abs(r) + 1e-9) return D(`Ta réponse est ${F(k)} fois trop petite : vérifie la place de la <b>virgule</b> (ou le nombre de zéros).`);
+    }
+    const sx = String(U.clean(x)).replace('.', ''), sr = String(U.clean(r)).replace('.', '');
+    if (sx !== sr && sx.length === sr.length && sx.split('').sort().join('') === sr.split('').sort().join('')) return D('Tu as les bons chiffres, mais pas dans le bon ordre.');
+    if (Number.isInteger(r) && Number.isInteger(x)) {
+      const d = Math.abs(x - r), p = Math.round(Math.log10(d));
+      if (d >= 10 && Math.pow(10, p) === d) return D(`Un seul chiffre est faux (celui des ${['unités', 'dizaines', 'centaines', 'milliers', 'dizaines de mille'][p] || 'grands rangs'}) : vérifie la <b>retenue</b> de cette colonne.`);
+      if (d === 1 && r > 10) return D('Tu es tout près ! Vérifie ton dernier petit calcul.');
+    }
+    if (/arrondi|approch|encadr/i.test(q.enonce || '')) { const rg = /unit/.test(q.enonce) ? 0 : /dixi/.test(q.enonce) ? 1 : /centi/.test(q.enonce) ? 2 : /milli/.test(q.enonce) ? 3 : null, dx = (String(U.clean(x)).split('.')[1] || '').length; if (rg !== null && dx > rg) return D(rg === 0 ? 'À l’unité, ta réponse ne doit pas avoir de chiffre après la virgule.' : `Au ${['', 'dixième', 'centième', 'millième'][rg]}, ta réponse doit avoir au plus ${rg} chiffre${rg > 1 ? 's' : ''} après la virgule.`); }
+    if (/arrondi|approch/i.test(q.enonce || '') && !Number.isInteger(r)) { const dec = (String(U.clean(r)).split('.')[1] || '').length, pas = Math.pow(10, -dec); if (Math.abs(Math.abs(x - r) - pas) < 1e-9) return D('Regarde bien le chiffre qui suit le rang demandé : de 0 à 4 on garde, de 5 à 9 on augmente de 1.'); }
+    if (x > 3 * r || x < r / 3) return D(`Ta réponse est très loin du bon résultat : fais d’abord un <b>ordre de grandeur</b> pour savoir à peu près combien tu dois trouver.`);
+    return '';
+  }
+  // séries de réussites, séance guidée, conseils, bilan
+  function serie(ok) {
+    if (!ok) { S.serie = 0; return ''; }
+    S.serie = (S.serie || 0) + 1;
+    return { 3: '<br>🔥 3 bonnes réponses d’affilée !', 5: '<br>🔥🔥 5 d’affilée, tu es en forme !', 10: '<br>🏆 10 d’affilée : impressionnant !' }[S.serie] || '';
+  }
+  function seance(n) {
+    n = n || S.n || (aRevoir()[0] ? +aRevoir()[0].split('|')[2 - (aRevoir()[0][0] === 's' ? 1 : 0)] : null);
+    if (!n || !HIB(n)) return choisirCh(seance);
+    S.n = n; S.seance = { n, i: 0, total: 6, score: 0, erreurs: aRevoir().filter(c => c.split('|')[c[0] === 'n' ? 2 : 1] == n) };
+    dit(`⏱️ <b>Séance de 10 minutes : chapitre ${n}</b><br>Je te propose 6 exercices variés${S.seance.erreurs.length ? ', en commençant par ce qui t’a posé problème' : ''}. À la fin, je te fais un bilan. C’est parti !`);
+    seanceSuivante();
+  }
+  function seanceSuivante() {
+    const z = S.seance; if (!z) return menu();
+    if (z.i >= z.total) {
+      dit(`🏁 <b>Fin de la séance !</b> <span class="score">${z.score} / ${z.total}</span> du premier coup.<br>${z.score === z.total ? '🏆 Parfait ! Essaie un défi pour aller plus loin.' : z.score >= z.total / 2 ? '👍 Belle séance ! Reviens demain pour consolider.' : '💪 Tu as travaillé, c’est ce qui compte. Revois la leçon et refais une séance demain : tu progresseras.'}`);
+      S.seance = null; return boutons([['🧩 Un défi', () => defi(z.n)], ['📈 Mes progrès', progres], ['📘 Revoir les leçons', () => lecons(z.n)], ['🏠 Menu', menu]]);
+    }
+    z.i++;
+    const c = z.erreurs.shift();
+    if (c && c[0] === 's') { const [, a, b] = c.split('|'), sk = BANKS[+a].find(x => x.id === b); if (sk) { z.dernier = sk.id; return exercice(+a, '', sk); } }
+    z.vus = z.vus || []; let L = BANKS[z.n].filter(x => !z.vus.includes(x.id)); if (!L.length) { z.vus = []; L = BANKS[z.n].filter(x => x.id !== z.dernier); }
+    const sk = U.pick(L); z.vus.push(sk.id); z.dernier = sk.id; exercice(z.n, '', sk);
+  }
+  function conseil() {
+    const err = aRevoir(), d = PG.lire(), vus = new Set(Object.keys(d).map(c => +c.split('|')[c[0] === 'n' ? 2 : 1]));
+    if (err.length) { dit(`Mon conseil 🦉 : commence par revoir ce qui t’a posé problème (${nomCle(err[0]).replace(/^\S+ /, '')}), puis fais une petite séance d’entraînement.`); return boutons([['🔁 Revoir mes erreurs', revoirErreurs], ['⏱️ Une séance de 10 minutes', () => seance()], ['🏠 Menu', menu]]); }
+    const pas = HIBOU.find(h => !vus.has(h.n));
+    if (S.n) { dit(`Mon conseil 🦉 : fais une séance de 10 minutes sur le chapitre ${S.n}, puis un défi pour aller plus loin.`); return boutons([['⏱️ Une séance de 10 minutes', () => seance(S.n)], ['🧩 Un défi', () => defi(S.n)], ['🏠 Menu', menu]]); }
+    dit(`Mon conseil 🦉 : ${pas ? `tu n’as pas encore travaillé le chapitre ${pas.n} (${titreCh(pas.n)}) avec moi. On commence par la leçon, puis quelques exercices ?` : 'tu as déjà travaillé tous les chapitres : lance une séance sur celui que tu veux, ou attaque les défis !'}`);
+    boutons((pas ? [[`📘 Chapitre ${pas.n}`, () => { S.n = pas.n; lecons(pas.n); }], [`⏱️ Séance sur le chapitre ${pas.n}`, () => seance(pas.n)]] : [['⏱️ Une séance', () => seance()], ['🧩 Un défi', () => defi()]]).concat([['🏠 Menu', menu]]));
+  }
+  function bilanSession() {
+    const J = S.journal, ok = J.filter(j => j.ok && !j.essai).length, tot = J.filter(j => !j.essai).length;
+    dit(tot ? `👋 À bientôt ! Aujourd’hui : <b>${ok} / ${tot}</b> exercices réussis du premier coup${S.serieMax >= 3 ? `, avec une série de ${S.serieMax} réussites` : ''}. ${ok / tot >= 0.7 ? 'Très bon travail ! 🎉' : 'Tu as bien travaillé, continue comme ça ! 💪'}` : '👋 À bientôt ! Reviens quand tu veux pour une leçon, un exercice ou un défi.');
+    menu();
   }
 
   // ---------- défis
