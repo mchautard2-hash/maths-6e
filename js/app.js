@@ -34,7 +34,7 @@ function menu() {
     <details class="parents"><summary>👨‍👩‍👧 Pour les parents : comment utiliser ce site ?</summary>
       <ul><li><b>Le cours</b> : votre enfant le complète en classe ; le <b>cours corrigé</b> permet de vérifier et de réviser.</li>
       <li><b>Un peu chaque jour</b> vaut mieux que beaucoup la veille : 10 minutes d’automatismes ou de tables suffisent.</li>
-      <li>Avant un contrôle : la <b>carte mentale</b>, puis les <b>exercices corrigés</b> (correction en touchant ou en survolant l’exercice) et la <b>révision interactive</b>. La veille : l’<b>évaluation d’entraînement</b>, avec son corrigé.</li>
+      <li>Avant un contrôle : la <b>carte mentale</b>, puis les <b>exercices corrigés</b> (correction en touchant ou en survolant l’exercice) et la <b>révision interactive</b>. La veille : le <b>contrôle blanc</b>, avec son corrigé.</li>
       <li>Aucun compte : les résultats restent sur votre appareil. Le site compte seulement le nombre de visites, sans savoir qui vient (<a href="#/licence">en savoir plus</a>).</li></ul></details>`;
 }
 // Les documents du Drive s'affichent dans le site (aperçu intégré), sans renvoyer vers le Drive.
@@ -134,9 +134,9 @@ function chapitre(n) {
     </div>
     ${BANKS[n] ? `<a class="tuile large" href="#/ch/${n}/quiz"><span class="t-ico">${ICO.revision}</span><span><span class="t-tit">Révision interactive</span><span class="t-txt">Environ 24 questions (40 minutes au plus), corrigées une à une avec une explication. La difficulté s’adapte à tes réponses et un bilan par compétence est donné à la fin.</span></span><span class="t-go">Commencer →</span></a>` : `<p class="nd">La révision interactive de ce chapitre sera bientôt disponible.</p>`}
     </section>
-    ${c.evaluation ? `<section class="partie p-test"><h2><span class="p-num">${++num}</span> Se tester avant le contrôle</h2>
-      <a class="tuile large" href="${c.evaluation}" target="_blank" rel="noopener"><span class="t-ico">${ICO.note}</span><span><span class="t-tit">Évaluation d’entraînement sur 10</span><span class="t-txt">Un sujet de 30 à 35 minutes comme en classe, avec un défi bonus. Le corrigé détaillé et le barème sont à la fin.</span></span><span class="t-go">Ouvrir le PDF →</span></a>
-      <ol class="etapes"><li><b>Imprime les pages 1 et 2</b>, ou réponds sur une feuille.</li><li><b>Cherche sans aide</b> : pas de cours, pas de calculatrice.</li><li><b>Corrige-toi</b> avec les pages 3 et 4, compte tes points et remplis ton bilan.</li></ol>
+    ${c.evaluation ? `<section class="partie p-test"><h2><span class="p-num">${++num}</span> Prêt pour le contrôle ?</h2>
+      <a class="tuile large" href="${c.evaluation}" target="_blank" rel="noopener"><span class="t-ico">${ICO.note}</span><span><span class="t-tit">Contrôle blanc sur 10</span><span class="t-txt">40 minutes, comme en classe : cours, QCM, exercices, raisonnement et tâche complexe. Le corrigé détaillé et le barème sont à la fin.</span></span><span class="t-go">Ouvrir le PDF →</span></a>
+      <ol class="etapes"><li><b>Imprime les pages 1 et 2</b>${[3, 5, 7].includes(n) ? ' <b>à 100 %</b> (sinon les longueurs seront fausses)' : ', ou réponds sur une feuille'}.</li><li><b>Cherche sans aide</b> : pas de cours, pas de calculatrice.</li><li><b>Corrige-toi</b> avec les pages 3 et 4, compte tes points et remplis ton bilan.</li></ol>
     </section>` : ''}
     ${MATHIX[n] ? `<section class="partie p-jeux"><h2><span class="p-num">${++num}</span> S’entraîner en jouant</h2>
       <p class="p-intro">Touche un bouton : le jeu ou l’exercice s’ouvre dans un nouvel onglet.</p><div class="ronds">

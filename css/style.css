@@ -459,3 +459,11 @@ input, select, textarea { font-size:max(16px, 1em); } /* pas de zoom automatique
 .p-test .t-go { background:var(--pc); }
 .etapes { margin:10px 0 2px; padding-left:24px; font-size:14.5px; } .etapes li { margin:3px 0; }
 .partie .tuile.large { margin-top:4px; }
+/* automatismes : familles, ceintures, tableaux */
+.au-fam { margin:10px 0; border:1.5px solid var(--ligne); border-radius:14px; padding:0 12px; background:#fff; } .au-fam[open] { padding-bottom:12px; }
+.au-fam summary { cursor:pointer; font-weight:700; font-size:18px; padding:11px 0; color:var(--bleu); } .au-fam summary span { white-space:nowrap; font-weight:400; font-size:14px; color:var(--mut); }
+.au-seul { margin:0 0 10px; font-size:15px; }
+.au-ceint { font-weight:400; font-size:13px; color:var(--mut); display:flex; align-items:center; gap:5px; } .au-c { width:22px; height:9px; border:1.5px solid #1b2233; border-radius:3px; display:inline-block; flex:none; }
+.au-jauge i { background:#2e9d57; }
+.au-tab { border-collapse:collapse; margin:0 auto; font-size:15px; } .au-tab th, .au-tab td { border:1.5px solid #1b2233; padding:6px 9px; } .au-tab th { background:#e9f0fb; }
+@media (max-width:720px) { .au-themes { grid-template-columns:1fr; } .au-tab { font-size:13px; } .au-tab th, .au-tab td { padding:5px 5px; } }

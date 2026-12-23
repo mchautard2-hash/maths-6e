@@ -282,7 +282,7 @@ const Hibou = (() => {
     ajoute(/cours|lecon|corrige/.test(nt) && !/exercice/.test(nt) ? /./ : /^$/, ch ? `📘 Le cours et son corrigé du chapitre ${n} : sur la <a href="#/ch/${n}">page du chapitre ${n}</a>, partie 1.` : '📘 Les cours et leurs corrigés : sur la page de chaque chapitre (partie 1). Les chapitres sont sur la <a href="#/">page d’accueil</a>.');
     ajoute(/carte|mental|resume|essentiel/, ch ? `🗺️ La carte mentale du chapitre ${n} : <a href="#/ch/${n}/carte">ici</a>.` : '🗺️ Les cartes mentales : sur la page de chaque chapitre (partie 1).');
     ajoute(/exercice|fiche|corrige|survol/, ch ? `✏️ Les exercices corrigés du chapitre ${n} (correction au survol) : <a href="#/ch/${n}/exercices">ici</a>.` : '✏️ Les exercices corrigés : sur la page de chaque chapitre (partie 2, « S’évaluer et réviser »).');
-    ajoute(/evaluation|controle|interro|\bds\b|se tester|me tester/, ch && ch.evaluation ? `📝 L’évaluation d’entraînement sur 10 du chapitre ${n}, avec son corrigé : <a href="${ch.evaluation}" target="_blank" rel="noopener">ouvrir le PDF</a>.` : '📝 Les évaluations d’entraînement avec corrigé : sur la page de chaque chapitre (partie 3, « Se tester avant le contrôle »).');
+    ajoute(/evaluation|controle|interro|\bds\b|se tester|me tester/, ch && ch.evaluation ? `📝 Le contrôle blanc sur 10 du chapitre ${n}, avec son corrigé : <a href="${ch.evaluation}" target="_blank" rel="noopener">ouvrir le PDF</a>.` : '📝 Les contrôles blancs avec corrigé : sur la page de chaque chapitre (partie 3, « Prêt pour le contrôle ? »).');
     ajoute(/revision|reviser|parcours|controle/, ch ? `🎯 La révision interactive du chapitre ${n} : <a href="#/ch/${n}/quiz">ici</a>.` : '🎯 Les révisions interactives : sur la page de chaque chapitre (partie 2).');
     ajoute(/automatisme|defi du jour|course aux nombres|calcul mental|flash/, '⚡ Les automatismes (course aux nombres, défi du jour) : <a href="#/automatismes">ici</a>.');
     ajoute(/table/, '✖️ Le jeu des tables de multiplication : <a href="#/tables">ici</a>.');
@@ -374,7 +374,7 @@ const Hibou = (() => {
       if (A(nt, /\b(je (ne )?sais pas|j sais pas|sais pas|aucune idee|la reponse|solution|donne la reponse|abandon)\b/)) return solution();
       if (reponse(t, nt)) return;
     }
-    if (A(nt, /\b(ou (est|sont|se trouve|se trouvent|trouver|je trouve|il y a)|comment (je )?trouve|lien|quelle page|sur le site)\b/) && A(nt, /\b(evaluation|evaluations|cours|lecon|corrige|carte|exercice|fiche|revision|automatisme|defi du jour|course aux nombres|table|permis|equerre|rapporteur|parent)/)) return guide(t);
+    if (A(nt, /\b(ou (est|sont|se trouve|se trouvent|trouver|je trouve|il y a)|comment (je )?trouve|lien|quelle page|sur le site)\b/) && A(nt, /\b(evaluation|evaluations|controles?|cours|lecon|corrige|carte|exercice|fiche|revision|automatisme|defi du jour|course aux nombres|table|permis|equerre|rapporteur|parent)/)) return guide(t);
     if (A(nt, /\b(permis equerre|permis rapporteur)\b/)) return guide(t);
     if (A(nt, /\b(defi du jour)\b/)) { dit('📅 Le défi du jour : les mêmes 10 questions pour toute la classe aujourd’hui, avec la correction tout de suite en cas d’erreur. C’est par <a href="#/automatismes"><b>ici</b></a> !'); return menu(); }
     if (A(nt, /\b(mes progres|progression|mon niveau|mes resultats|mes scores|mon score)\b/)) return progres();

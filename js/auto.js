@@ -12,9 +12,43 @@ const Auto = (() => {
   const nonEntier = x => Number.isInteger(x) ? r(x + 0.1 * pick([1, 3, 7])) : x; // un « décimal » de l'exercice doit avoir une virgule
   const Q = (e, bonne, faux, x, extra = {}) => { const c = [bonne]; for (const f of faux) if (!c.includes(f) && c.length < 4) c.push(f); return { e, a: bonne, c: shuffle(c), x, ...extra }; };
 
+  const deux = n => String(n).padStart(2, '0');
+  // ---------- les figures
+  const TR = 'stroke="#1b2233" stroke-width="2" stroke-linejoin="round"';
+  function horloge(h, m) {
+    let s = '<svg viewBox="0 0 180 180" width="180" role="img" aria-label="Horloge à aiguilles"><circle cx="90" cy="90" r="84" fill="#fff" stroke="#1b2233" stroke-width="3"/>';
+    for (let k = 0; k < 60; k++) { const a = k * Math.PI / 30, R = k % 5 ? 79 : 74; s += `<line x1="${90 + R * Math.sin(a)}" y1="${90 - R * Math.cos(a)}" x2="${90 + 83 * Math.sin(a)}" y2="${90 - 83 * Math.cos(a)}" stroke="#1b2233" stroke-width="${k % 5 ? 1 : 2.5}"/>`; }
+    for (let k = 1; k <= 12; k++) { const a = k * Math.PI / 6; s += `<text x="${90 + 61 * Math.sin(a)}" y="${96 - 61 * Math.cos(a)}" text-anchor="middle" font-size="16" fill="#1b2233">${k}</text>`; }
+    const main = (a, L, w, c) => `<line x1="90" y1="90" x2="${90 + L * Math.sin(a)}" y2="${90 - L * Math.cos(a)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+    return s + main((h % 12 + m / 60) * Math.PI / 6, 30, 7, '#1b2233') + main(m * Math.PI / 30, 48, 4, '#b8323a') + '<circle cx="90" cy="90" r="5" fill="#1b2233"/></svg>';
+  }
+  const coche = (a, b) => { const x = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2, L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [-(b[1] - a[1]) / L * 7, (b[0] - a[0]) / L * 7]; return `<line x1="${x - n[0]}" y1="${y - n[1]}" x2="${x + n[0]}" y2="${y + n[1]}" stroke="#b8323a" stroke-width="3"/>`; };
+  const coin = (p, a, b) => { const u = q => { const L = Math.hypot(q[0] - p[0], q[1] - p[1]); return [(q[0] - p[0]) / L * 13, (q[1] - p[1]) / L * 13]; }, x = u(a), y = u(b); return `<path d="M${p[0] + x[0]} ${p[1] + x[1]}l${y[0]} ${y[1]}l${-x[0]} ${-x[1]}" fill="none" stroke="#b8323a" stroke-width="2"/>`; };
+  const poly = (P, w) => `<svg viewBox="0 0 180 130" width="${w || 180}" role="img" aria-label="Figure codée"><polygon points="${P.map(p => p.join(',')).join(' ')}" fill="#e9f0fb" ${TR}/>`;
+  const T3 = (P, c, d) => poly(P) + [[0, 1], [1, 2], [2, 0]].map(([i, j], k) => c[k] ? coche(P[i], P[j]) : '').join('') + (d ? coin(P[0], P[1], P[2]) : '') + '</svg>';
+  const Q4 = (P, d, c) => poly(P) + [0, 1, 2, 3].map(i => (c ? coche(P[i], P[(i + 1) % 4]) : '') + (d ? coin(P[i], P[(i + 1) % 4], P[(i + 3) % 4]) : '')).join('') + '</svg>';
+  const sol = t => `<svg viewBox="0 0 180 140" width="180" role="img" aria-label="Solide à reconnaître"><g fill="#e9f0fb" ${TR}>${t}</g></svg>`, cache = 'fill="none" stroke-width="1.5" stroke-dasharray="5 4"';
+  const boite = (x, y, w, h, d) => `<path d="M${x} ${y}h${w}v${h}h${-w}z"/><path d="M${x} ${y}l${d} ${-d * .6}h${w}l${-d} ${d * .6}z"/><path d="M${x + w} ${y}l${d} ${-d * .6}v${h}l${-d} ${d * .6}z"/><path d="M${x} ${y + h}l${d} ${-d * .6}h${w}M${x + d} ${y + h - d * .6}v${-h}" ${cache}/>`;
+  const SOL = {
+    'cube': [sol(boite(40, 45, 80, 80, 34)), 'Ses 6 faces sont des carrés.'],
+    'pavé droit': [sol(boite(12, 60, 120, 55, 36)), 'Ses 6 faces sont des rectangles.'],
+    'pyramide': [sol('<path d="M20 115L115 125L160 95L90 12z"/><path d="M115 125L90 12" fill="none"/><path d="M20 115L65 88L160 95M65 88L90 12" ' + cache + '/>'), 'Une base polygonale et des faces triangulaires qui se rejoignent en un même sommet.'],
+    'prisme droit': [sol('<path d="M15 120L75 120L45 55z"/><path d="M75 120L165 95L135 30L45 55z"/><path d="M15 120L105 95L165 95M105 95L135 30" ' + cache + '/>'), 'Deux bases superposables et parallèles (ici, des triangles), et des faces latérales rectangulaires.'],
+    'cylindre': [sol('<path d="M45 30v80a45 15 0 0 0 90 0v-80z"/><ellipse cx="90" cy="30" rx="45" ry="15"/><path d="M45 110a45 15 0 0 1 90 0" ' + cache + '/>'), 'Deux bases en forme de disque, comme une boîte de conserve.'],
+    'cône': [sol('<path d="M40 112L90 10L140 112a50 15 0 0 1 -100 0z"/><path d="M40 112a50 15 0 0 1 100 0" ' + cache + '/>'), 'Une seule base en forme de disque et un sommet, comme un cornet de glace.'],
+    'boule': [sol('<circle cx="90" cy="70" r="58"/><path d="M32 70a58 17 0 0 0 116 0" fill="none"/><path d="M32 70a58 17 0 0 1 116 0" ' + cache + '/>'), 'Elle est ronde dans toutes les directions, comme un ballon.'],
+  };
+  function donnees() { const p = pick([2, 5]), v = shuffle([1, 2, 3, 4, 5, 6, 7, 8]).slice(0, 4).map(x => x * p); return { p, v, s: shuffle(['le football', 'la danse', 'le judo', 'la natation', 'le tennis', 'l’escalade']).slice(0, 4) }; }
+  function barres({ p, v, s }) {
+    const h = 15, Y = 145; let g = '<svg viewBox="0 0 330 178" width="330" role="img" aria-label="Diagramme en barres">';
+    for (let k = 0; k <= 8; k++) g += `<line x1="38" y1="${Y - k * h}" x2="325" y2="${Y - k * h}" stroke="${k ? '#b9c3d3' : '#1b2233'}" stroke-width="${k ? 1 : 2}"/><text x="32" y="${Y + 4 - k * h}" text-anchor="end" font-size="12" fill="#1b2233">${k * p}</text>`;
+    v.forEach((x, i) => { g += `<rect x="${54 + i * 70}" y="${Y - x / p * h}" width="38" height="${x / p * h}" fill="#5b8fd6" stroke="#1b2233" stroke-width="1.5"/><text x="${73 + i * 70}" y="${Y + 17}" text-anchor="middle" font-size="12.5" fill="#1b2233">${s[i].replace(/^(le |la |l’)/, '')}</text>`; });
+    return g + `<text x="6" y="12" font-size="12" fill="#1b2233">Nombre d’élèves</text></svg>`;
+  }
+
   // ---------- les générateurs, par thème
   const THEMES = [
-    { id: 'complements', nom: 'Compléments à 10, 100, 1 000', ico: '🧩', g: [
+    { id: 'complements', nom: 'Compléments à 10, 100, 1 000', ico: '🧩', g: [
       () => { const b = pick([10, 100, 1000]), a = b === 10 ? ri(1, 9) : b === 100 ? ri(11, 89) : ri(110, 890); return N(`Combien faut-il ajouter à ${F(a)} pour obtenir ${F(b)} ?`, b - a, `${F(a)} + ${F(b - a)} = ${F(b)}. Astuce : on complète d’abord jusqu’à la dizaine (ou la centaine) suivante.`); },
       () => { const a = ri(11, 89); return N(`${F(a)} + … = 100`, 100 - a, `On complète à la dizaine : ${F(a)} + ${10 - a % 10 === 10 ? 0 : 10 - a % 10} = ${F(Math.ceil(a / 10) * 10)}, puis jusqu’à 100 : ${F(100 - Math.ceil(a / 10) * 10)}. Total : ${F(100 - a)}.`); },
       () => { const a = r(ri(1, 9) / 10 + ri(0, 9) / 100); return N(`Combien faut-il ajouter à ${F(a)} pour obtenir 1 ?`, r(1 - a), `${F(a)} + ${F(r(1 - a))} = 1 (1 = 1,00 = 100 centièmes).`); },
@@ -37,7 +71,7 @@ const Auto = (() => {
       () => { const a = ri(3, 9), b = ri(3, 9); return N(`${a * b} ÷ ${a}`, b, `${a} × ${b} = ${a * b}, donc ${a * b} ÷ ${a} = ${b}.`); },
       () => { const a = ri(3, 9), b = ri(3, 9); return N(`Combien de fois ${a} dans ${a * b} ?`, b, `Car ${a} × ${b} = ${a * b}.`); },
     ] },
-    { id: 'x10', nom: 'Multiplier, diviser par 10, 100, 1 000', ico: '🔟', g: [
+    { id: 'x10', nom: 'Multiplier, diviser par 10, 100, 1 000', ico: '🔟', g: [
       () => { const a = r(ri(11, 999) / pick([1, 10, 100])), k = pick([10, 100, 1000]); return N(`${F(a)} × ${F(k)}`, r(a * k), `Multiplier par ${F(k)} : chaque chiffre prend une valeur ${F(k)} fois plus grande ; la virgule se décale de ${String(k).length - 1} rang${k > 10 ? 's' : ''} vers la droite.`); },
       () => { const a = ri(11, 9999), k = pick([10, 100, 1000]); return N(`${F(a)} ÷ ${F(k)}`, r(a / k), `Diviser par ${F(k)} : la virgule se décale de ${String(k).length - 1} rang${k > 10 ? 's' : ''} vers la gauche.`); },
       () => { const a = r(ri(11, 999) / 10), k = pick([0.1, 0.01]); return N(`${F(a)} × ${F(k)}`, r(a * k), `Multiplier par ${F(k)}, c’est diviser par ${k === 0.1 ? 10 : 100}.`); },
@@ -64,12 +98,16 @@ const Auto = (() => {
       () => { const n = ri(2, 9) * 1000 + ri(0, 9) * 10; return Q(`Comment s’écrit ${F(n)} en lettres ?`, LETTRES.enLettres(n), [LETTRES.enLettres(n + 100), LETTRES.enLettres(n * 10), LETTRES.enLettres(n - n % 1000 + (n % 100) * 10)].filter(x => x), `Règles : traits d’union entre tous les mots, « mille » invariable.`); },
     ] },
     { id: 'fracdec', nom: 'Fractions décimales', ico: '🍕', g: [
+      () => { const q = pick([['dixièmes', '1 unité', 10], ['centièmes', '1 unité', 100], ['millièmes', '1 unité', 1000], ['centièmes', '1 dixième', 10], ['millièmes', '1 centième', 10], ['millièmes', '1 dixième', 100]]); return N(`Combien de ${q[0]} y a-t-il dans ${q[1]} ?`, q[2], `Chaque rang vaut 10 fois le rang suivant : ${q[1]} = ${F(q[2])} ${q[0]}.`); },
       () => { const a = ri(1, 9), b = ri(1, 9), u = ri(1, 9); return N(`${u} + ${frac(a, 10)} + ${frac(b, 100)} = ? <span class="small">(en écriture décimale)</span>`, r(u + a / 10 + b / 100), `${pl(a, 'dixième')} et ${pl(b, 'centième')} : ${F(r(u + a / 10 + b / 100))}.`); },
       () => { const a = ri(11, 999), b = pick([10, 100, 1000]); return N(`${frac(a, b)} = ? <span class="small">(en écriture décimale)</span>`, r(a / b), `Diviser par ${F(b)} : ${F(r(a / b))}.`); },
       () => { const a = ri(1, 9), b = ri(1, 9); return N(`${frac(a, 10)} + ${frac(b, 100)} = ?`, r(a / 10 + b / 100), `${pl(a, 'dixième')} + ${pl(b, 'centième')} = 0,${a}${b}.`); },
       () => { const x = r(ri(101, 999) / 100); return N(`${F(x)} = ${frac('…', 100)} : quel est le numérateur ?`, Math.round(x * 100), `${F(x)} = ${Math.round(x * 100)} centièmes.`); },
     ] },
     { id: 'fractions', nom: 'Fractions simples', ico: '🥧', g: [
+      () => { const q = pick([[`Combien de quarts y a-t-il dans ${frac(1, 2)} ?`, 2, `${frac(1, 2)} = ${frac(2, 4)} : une moitié, c’est deux quarts.`], ['Combien de quarts y a-t-il dans 1 unité ?', 4, `1 = ${frac(4, 4)}.`], [`Combien de quarts y a-t-il dans 1 + ${frac(1, 2)} ?`, 6, `1 = ${frac(4, 4)} et ${frac(1, 2)} = ${frac(2, 4)} : 4 + 2 = 6 quarts.`], [`${frac(3, 4)} + … = 1. Combien de quarts manque-t-il ?`, 1, `1 = ${frac(4, 4)} et 4 − 3 = 1.`], ['Combien de demis y a-t-il dans 3 unités ?', 6, `1 unité = 2 demis, donc 3 × 2 = 6 demis.`]]); return N(q[0], q[1], q[2]); },
+      () => { const q = pick([[1, 2, 1, 4, 3, 4], [1, 2, 1, 6, 4, 6], [1, 3, 1, 6, 3, 6], [1, 5, 3, 10, 5, 10], [2, 5, 1, 10, 5, 10], [1, 4, 3, 8, 5, 8], [2, 3, 1, 6, 5, 6]]), [a, b, c, d, n, m] = q; return Q(`${frac(a, b)} + ${frac(c, d)} = ?`, frac(n, m), [frac(a + c, b + d), frac(a + c, m), frac(n + 1, m)], `On écrit avec le même dénominateur : ${frac(a, b)} = ${frac(a * d / b, d)}, donc ${frac(a * d / b, d)} + ${frac(c, d)} = ${frac(n, m)}. On n’additionne jamais les dénominateurs !`); },
+      () => { const d = pick([2, 3, 4, 5]), n = ri(1, d - 1), k = pick([2, 3, 4, 5, 10]); return N(`${frac(n, d)} = ${frac('?', d * k)} : quel est le numérateur ?`, n * k, `On multiplie le numérateur et le dénominateur par ${k} : ${n} × ${k} = ${n * k}.`); },
       () => { const d = pick([2, 3, 4, 5, 10]), q = ri(2, 12) * d; return N(`${frac(1, d)} de ${q}`, q / d, `${frac(1, d)} de ${q}, c’est ${q} ÷ ${d} = ${q / d}.`); },
       () => { const d = pick([3, 4, 5]), n = pick([2, 3, 4].filter(k => k < d && U.gcd(k, d) === 1)), q = ri(2, 10) * d; return N(`${frac(n, d)} de ${q}`, q / d * n, `${q} ÷ ${d} = ${q / d}, puis × ${n} = ${q / d * n}.`); },
       () => { const d = pick([3, 4, 5, 6, 8]), n = ri(1, d - 1); const W = 240, h = 40; let s = `<svg viewBox="0 0 ${W + 4} ${h + 4}" width="${W + 4}">`; for (let i = 0; i < d; i++) s += `<rect x="${2 + i * W / d}" y="2" width="${W / d}" height="${h}" fill="${i < n ? '#5b8fd6' : '#fff'}" stroke="#1b2233" stroke-width="2"/>`; s += '</svg>'; return Q(`Quelle fraction du rectangle est coloriée ?`, `${n}/${d}`, [`${d}/${n}`, `${d - n}/${d}`, `${n}/${d + 1}`].filter(f => f !== `${n}/${d}`), `Le rectangle est partagé en ${d} parts égales (le dénominateur) ; ${n} ${n > 1 ? 'sont coloriées' : 'est coloriée'} (le numérateur) : ${n}/${d}. Attention : ${d - n}/${d} est la partie <i>non</i> coloriée.`, { fig: s }); },
@@ -133,12 +171,53 @@ const Auto = (() => {
       () => { let a = ri(19, 61), b = ri(19, 41); if (a % 10 === 0) a++; if (b % 10 === 0) b--; const A = Math.round(a / 10) * 10, B = Math.round(b / 10) * 10; return Q(`Quel est l’ordre de grandeur de ${a} × ${b} ?`, F(A * B), [F(A * B * 10), F(A * B / 10), F(A + B)], `${a} ≈ ${A} et ${b} ≈ ${B} : ${A} × ${B} = ${F(A * B)}.`); },
       () => { const a = r(ri(195, 405) / 100), b = ri(3, 9); return Q(`${F(a)} × ${b} est proche de…`, F(Math.round(a) * b), [F(Math.round(a) * b * 10), F(Math.round(a) * b / 10), F(Math.round(a) + b)], `${F(a)} ≈ ${Math.round(a)} : ${Math.round(a)} × ${b} = ${Math.round(a) * b}.`); },
     ] },
+    { id: 'fois', nom: '« Fois plus », « fois moins »', ico: '🔁', g: [
+      () => { const k = ri(3, 6), b = ri(4, 12); return N(`Léa a ${b} cartes. Tom en a ${k} fois plus. Combien Tom a-t-il de cartes ?`, k * b, `« ${k} fois plus » : on multiplie. ${b} × ${k} = ${k * b}.`); },
+      () => { const k = ri(3, 6), b = ri(4, 12); return N(`Un vélo coûte ${F(k * b * 10)} €. Un casque coûte ${k} fois moins cher. Quel est le prix du casque ?`, b * 10, `« ${k} fois moins » : on divise. ${F(k * b * 10)} ÷ ${k} = ${b * 10} €.`, { u: '€' }); },
+      () => { const k = ri(2, 6), b = ri(4, 12); return N(`Tom a ${k * b} billes. C’est ${k} fois plus que Zoé. Combien Zoé a-t-elle de billes ?`, b, `Attention au piège : c’est Tom qui en a le plus. Zoé en a ${k} fois moins : ${k * b} ÷ ${k} = ${b}.`); },
+      () => { const q = pick([['Le tiers', 3], ['Le quart', 4], ['La moitié', 2], ['Le cinquième', 5]]), b = ri(4, 15); return N(`${q[0]} de ${q[1] * b}`, b, `On divise par ${q[1]} : ${q[1] * b} ÷ ${q[1]} = ${b}.`); },
+      () => { const k = ri(3, 9), b = ri(3, 9); return N(`Par combien faut-il multiplier ${b} pour obtenir ${k * b} ?`, k, `${b} × ${k} = ${k * b}.`); },
+    ] },
+    { id: 'horloge', nom: 'Lire l’heure', ico: '🕒', g: [
+      () => { const h = ri(1, 11), m = 5 * ri(0, 11); return N('C’est le matin. Quelle heure est-il ?', h * 60 + m, `La petite aiguille indique les heures : ${m === 0 ? `elle est sur le ${h}` : `elle a dépassé le ${h}`}. La grande aiguille est sur le ${m / 5 || 12} : ${m / 5 ? `${m / 5} × 5 = ${m}` : 0} min.`, { t: 'heure', fig: horloge(h, m) }); },
+      () => { const h = ri(1, 9), m = 5 * ri(0, 11); return N('C’est l’après-midi ou le soir. Quelle heure est-il ? <span class="small">(entre 13 h et 24 h)</span>', (h + 12) * 60 + m, `Sur le cadran, on lit ${h} h ${deux(m)}. L’après-midi, on ajoute 12 heures : ${h} + 12 = ${h + 12}, donc ${h + 12} h ${deux(m)}.`, { t: 'heure', fig: horloge(h, m) }); },
+      () => { const q = pick([['Combien y a-t-il de jours dans une année non bissextile ?', 365, 'Une année a 365 jours, et 366 jours si elle est bissextile.'], ['Combien y a-t-il de jours dans une année bissextile ?', 366, 'Le mois de février a alors 29 jours : 365 + 1 = 366.'], ['Combien y a-t-il d’années dans un siècle ?', 100, '1 siècle = 100 ans.'], ['Combien y a-t-il d’années dans un millénaire ?', 1000, '1 millénaire = 1 000 ans.'], ['Combien y a-t-il de siècles dans un millénaire ?', 10, '1 000 ÷ 100 = 10.'], ['Combien y a-t-il d’heures dans un jour ?', 24, '1 jour = 24 heures.'], ['Combien y a-t-il de secondes dans une minute ?', 60, '1 min = 60 s.'], ['Combien y a-t-il de secondes dans une heure ?', 3600, '1 h = 60 min et 1 min = 60 s : 60 × 60 = 3 600.'], ['Combien y a-t-il d’heures dans deux jours ?', 48, '2 × 24 = 48.']]); return N(q[0], q[1], q[2]); },
+    ] },
+    { id: 'aires', nom: 'Aires', ico: '🟩', g: [
+      () => { const L = ri(4, 7), l = ri(3, 4), a = ri(1, 3), b = ri(1, 2), c = 26; let g = ''; for (let i = 0; i < L; i++) for (let j = 0; j < l; j++) if (!(i >= L - a && j < b)) g += `<rect x="${5 + i * c}" y="${5 + j * c}" width="${c}" height="${c}" fill="#8fc7a4" stroke="#1b2233"/>`; return N('Chaque carreau a pour aire 1 cm². Quelle est l’aire de la figure verte ?', L * l - a * b, `On compte les carreaux : un rectangle de ${L} × ${l} = ${L * l} carreaux, moins le coin de ${a} × ${b} = ${a * b}. ${L * l} − ${a * b} = ${L * l - a * b} cm².`, { u: 'cm²', fig: `<svg viewBox="0 0 ${L * c + 10} ${l * c + 10}" width="${L * c + 10}" role="img" aria-label="Figure sur quadrillage">${g}</svg>` }); },
+      () => { const q = pick([['m²', 'dm²', 'm', 'dm'], ['dm²', 'cm²', 'dm', 'cm'], ['cm²', 'mm²', 'cm', 'mm']]), n = pick([1, 2, 3, 5]); return N(`${n} ${q[0]} = ? ${q[1]}`, 100 * n, `1 ${q[2]} = 10 ${q[3]}, donc un carré de 1 ${q[2]} de côté contient 10 × 10 = 100 carrés de 1 ${q[3]} de côté : 1 ${q[0]} = 100 ${q[1]}${n > 1 ? `, et ${n} × 100 = ${100 * n}` : ''}.`, { u: q[1] }); },
+      () => { const q = pick([['cm²', 'dm²'], ['dm²', 'm²']]), n = pick([1, 5, 20, 50, 300]); return N(`${n} ${q[0]} = ? ${q[1]}`, r(n / 100), `100 ${q[0]} = 1 ${q[1]} : on divise par 100, ${n} ÷ 100 = ${F(r(n / 100))}.`, { u: q[1] }); },
+      () => { const c = ri(2, 12); return N(`Aire d’un carré de côté ${c} cm`, c * c, `Aire = côté × côté = ${c} × ${c} = ${c * c} cm². (4 × ${c} = ${4 * c} cm, c’est le périmètre.)`, { u: 'cm²' }); },
+      () => { const c = ri(2, 9), l = ri(2, 9); return N(`Un rectangle a une aire de ${c * l} cm² et une largeur de ${Math.min(c, l)} cm. Quelle est sa longueur ?`, Math.max(c, l), `Longueur = aire ÷ largeur = ${c * l} ÷ ${Math.min(c, l)} = ${Math.max(c, l)} cm.`, { u: 'cm' }); },
+    ] },
+    { id: 'figures', nom: 'Figures, codages et angles', ico: '🔺', g: [
+      () => { const q = pick([['isocèle', T3([[20, 120], [140, 120], [80, 15]], [0, 1, 1]), 'Deux côtés portent le même codage : ils ont la même longueur.'], ['équilatéral', T3([[20, 119], [140, 119], [80, 15]], [1, 1, 1]), 'Les trois côtés portent le même codage : ils ont la même longueur.'], ['rectangle', T3([[20, 120], [160, 120], [20, 30]], [0, 0, 0], 1), 'Le petit carré code un angle droit.'], ['rectangle isocèle', T3([[30, 120], [130, 120], [30, 20]], [1, 0, 1], 1), 'Il a un angle droit et deux côtés de même longueur.']]); return Q('Observe les codages. Quel est le nom le plus précis de ce triangle ?', q[0], ['isocèle', 'équilatéral', 'rectangle', 'rectangle isocèle'].filter(x => x !== q[0]), q[2], { fig: q[1] }); },
+      () => { const q = pick([['carré', [[30, 15], [130, 15], [130, 115], [30, 115]], 1, 1, 'Il a quatre angles droits et quatre côtés de même longueur.'], ['rectangle', [[15, 25], [165, 25], [165, 110], [15, 110]], 1, 0, 'Il a quatre angles droits, mais ses côtés ne sont pas tous de même longueur.'], ['losange', [[90, 5], [165, 62], [90, 119], [15, 62]], 0, 1, 'Il a quatre côtés de même longueur, mais aucun angle droit n’est codé.']]); return Q('Observe les codages. Quel est le nom le plus précis de ce quadrilatère ?', q[0], ['carré', 'rectangle', 'losange', 'triangle'].filter(x => x !== q[0]), q[4], { fig: Q4(q[1], q[2], q[3]) }); },
+      () => { const q = pick([['un carré', 4, '2 médianes et 2 diagonales'.replace('médianes', 'droites qui passent par les milieux des côtés opposés')], ['un rectangle qui n’est pas un carré', 2, 'les 2 droites qui passent par les milieux des côtés opposés. Les diagonales n’en sont pas : en pliant, les bords ne se superposent pas'], ['un losange qui n’est pas un carré', 2, 'ses 2 diagonales'], ['un triangle équilatéral', 3, 'un par sommet'], ['un triangle isocèle qui n’est pas équilatéral', 1, 'il passe par le sommet principal et par le milieu de la base']]); return N(`Combien d’axes de symétrie possède ${q[0]} ?`, q[1], `${q[1] > 1 ? 'Ses axes' : 'Son axe'} : ${q[2]}.`); },
+      () => { const a = pick([90, 180, ri(5, 88), ri(5, 88), ri(92, 175), ri(92, 175)]), n = a === 90 ? 'droit' : a === 180 ? 'plat' : a < 90 ? 'aigu' : 'obtus'; return Q(`Un angle de ${a}° est un angle…`, n, ['aigu', 'droit', 'obtus', 'plat'].filter(x => x !== n), 'Aigu : entre 0° et 90°. Droit : 90°. Obtus : entre 90° et 180°. Plat : 180°.'); },
+    ] },
+    { id: 'solides', nom: 'Reconnaître les solides', ico: '🧊', g: [
+      () => { const k = pick(Object.keys(SOL)); return Q('Quel est ce solide ?', k, shuffle(Object.keys(SOL).filter(x => x !== k && !(k === 'cube' && x === 'pavé droit'))).slice(0, 3), SOL[k][1], { fig: SOL[k][0] }); },
+      () => { const q = pick([['faces', 'un cube', 6, '6 faces carrées.'], ['faces', 'un pavé droit', 6, '3 paires de faces opposées : 3 × 2 = 6.'], ['sommets', 'un cube', 8, '4 sommets en haut et 4 en bas.'], ['arêtes', 'un pavé droit', 12, '4 en haut, 4 en bas et 4 verticales : 4 × 3 = 12.'], ['faces', 'une pyramide à base carrée', 5, 'La base et 4 faces triangulaires : 1 + 4 = 5.'], ['sommets', 'une pyramide à base carrée', 5, '4 sommets pour la base et le sommet principal : 4 + 1 = 5.'], ['faces', 'un prisme droit à base triangulaire', 5, '2 bases et 3 faces latérales : 2 + 3 = 5.']]); return N(`Combien de ${q[0]} possède ${q[1]} ?`, q[2], q[3]); },
+    ] },
+    { id: 'donnees', nom: 'Lire un tableau, un diagramme', ico: '📊', g: [
+      () => { const D = donnees(), i = ri(0, 3); return N(`Combien d’élèves ont choisi ${D.s[i]} ?`, D.v[i], `On lit la hauteur de la barre « ${D.s[i]} » sur l’axe gradué de ${D.p} en ${D.p} : ${D.v[i]} élèves.`, { fig: barres(D) }); },
+      () => { const D = donnees(), i = ri(0, 3), j = (i + ri(1, 3)) % 4, a = D.v[i] > D.v[j] ? i : j, b = a === i ? j : i; return N(`Combien d’élèves de plus ont choisi ${D.s[a]} plutôt que ${D.s[b]} ?`, D.v[a] - D.v[b], `${D.s[a]} : ${D.v[a]} ; ${D.s[b]} : ${D.v[b]}. ${D.v[a]} − ${D.v[b]} = ${D.v[a] - D.v[b]}.`, { fig: barres(D) }); },
+      () => { const D = donnees(), t = D.v.reduce((x, y) => x + y, 0); return N('Combien d’élèves ont répondu en tout ?', t, `On ajoute : ${D.v.join(' + ')} = ${t}.`, { fig: `<table class="au-tab"><tr><th>Sport</th>${D.s.map(x => `<td>${x.replace(/^(le |la |l’)/, '')}</td>`).join('')}</tr><tr><th>Élèves</th>${D.v.map(x => `<td>${x}</td>`).join('')}</tr></table>` }); },
+      () => { const q = pick([[180, 'la moitié', 2], [90, 'le quart', 4], [120, 'le tiers', 3]]), n = 12 * ri(2, 10), a = q[0] * Math.PI / 180, x = 70 + 60 * Math.sin(a), y = 70 - 60 * Math.cos(a); return N(`${n} élèves ont répondu à une enquête. La partie foncée du diagramme représente ${q[0] === 120 ? 'un tiers' : q[0] === 90 ? 'un angle de 90°' : 'un demi-disque'} : ce sont les externes. Combien y en a-t-il ?`, n / q[2], `La partie foncée est ${q[1]} du disque : ${n} ÷ ${q[2]} = ${n / q[2]} élèves.`, { fig: `<svg viewBox="0 0 140 140" width="140" role="img" aria-label="Diagramme circulaire"><circle cx="70" cy="70" r="60" fill="#e8edf5" stroke="#1b2233" stroke-width="2"/><path d="M70 70V10A60 60 0 ${q[0] > 180 ? 1 : 0} 1 ${x} ${y}Z" fill="#3f6fb5" stroke="#1b2233" stroke-width="2"/></svg>` }); },
+    ] },
   ];
+  // les familles suivent les domaines du programme de 6e
+  const FAMILLES = [['Calcul mental', ['complements', 'presque', 'double', 'tables', 'astuces', 'manquant', 'odg']], ['Nombres entiers et décimaux', ['numeration', 'x10', 'comparer', 'graduee', 'decimaux', 'division']], ['Fractions', ['fractions', 'fracdec']], ['Proportionnalité et problèmes', ['fois', 'pourcent', 'problemes']], ['Grandeurs et mesures', ['horloge', 'durees', 'mesures', 'aires']], ['Géométrie', ['figures', 'solides']], ['Données', ['donnees']]];
   const TH = Object.fromEntries(THEMES.map(t => [t.id, t]));
 
   // ---------- stockage local
   const ST = { lire() { try { return JSON.parse(localStorage.getItem('auto6e') || '{}'); } catch (e) { return {}; } }, ecrire(d) { try { localStorage.setItem('auto6e', JSON.stringify(d)); } catch (e) {} } };
-  function noter(id, ok) { const d = ST.lire(); d.th = d.th || {}; const v = d.th[id] || [0, 0]; v[ok ? 0 : 1]++; d.th[id] = v; ST.ecrire(d); }
+  // les ceintures : +1 par bonne réponse, −1 par erreur (jamais sous 0)
+  const CEINT = [[0, 'blanche', '#ffffff'], [4, 'jaune', '#f6d743'], [8, 'orange', '#f09433'], [14, 'verte', '#3f9d5a'], [22, 'bleue', '#2f62b8'], [32, 'noire', '#1b2233']];
+  const points = (d, id) => { const v = (d.th || {})[id] || [0, 0]; return (d.pt || {})[id] ?? Math.max(0, v[0] - v[1]); };
+  const ceinture = n => CEINT.filter(c => n >= c[0]).pop();
+  function noter(id, ok) { const d = ST.lire(); d.pt = d.pt || {}; const av = points(d, id); d.pt[id] = Math.max(0, av + (ok ? 1 : -1)); if (P && ok && ceinture(d.pt[id])[0] > ceinture(av)[0]) P.gagne = [ceinture(d.pt[id])[1], TH[id].nom]; d.th = d.th || {}; const v = d.th[id] || [0, 0]; v[ok ? 0 : 1]++; d.th[id] = v; ST.ecrire(d); }
   // les thèmes ratés reviennent plus souvent
   function poidsTheme(id) { const v = ((ST.lire().th || {})[id]) || [0, 0]; return 1 + 2 * v[1] / (v[0] + v[1] + 1); }
   function tirerTheme(ids) { const P = ids.map(poidsTheme), t = P.reduce((s, x) => s + x, 0); let x = Math.random() * t; for (let i = 0; i < ids.length; i++) { x -= P[i]; if (x <= 0) return ids[i]; } return ids[0]; }
@@ -154,7 +233,7 @@ const Auto = (() => {
   function stop() { clearInterval(chrono); chrono = null; const b = document.getElementById('au-temps'); if (b) { const w = getComputedStyle(b).width; b.style.transition = 'none'; b.style.width = w; } }
   function page() {
     stop(); document.title = 'Automatismes – Maths 6e';
-    const d = ST.lire(), th = d.th || {}, today = new Date().toISOString().slice(0, 10), dj = (d.jour || {})[today];
+    const d = ST.lire(), th = d.th || {}, today = new Date().toISOString().slice(0, 10), dj = (d.jour || {})[today], choisis = d.v === 2 && d.sel ? d.sel : THEMES.map(x => x.id);
     $('#app').innerHTML = `${fil([['Accueil', '#/'], ['Automatismes']])}
       <div class="ch-head"><span class="ch-ico au-ico" aria-hidden="true">⚡</span><h1>Automatismes<br><span class="sous">Des questions flash pour devenir rapide et sûr de toi</span></h1></div>
       <div class="au-modes">
@@ -163,12 +242,14 @@ const Auto = (() => {
         <button class="au-mode au-libre" data-m="libre"><span class="au-m-ico">🎯</span><b>Entraînement par thème</b><span>Choisis tes thèmes ci-dessous : sans chrono, avec la correction expliquée après chaque question.</span></button>
       </div>
       <h2>Les thèmes</h2>
-      <p class="note">Coche les thèmes à travailler (par défaut : tous). La barre montre ta réussite.</p>
-      <div class="au-themes">${THEMES.map(t => { const v = th[t.id] || [0, 0], n = v[0] + v[1], p = n ? Math.round(100 * v[0] / n) : null; return `<label class="au-th"><input type="checkbox" value="${t.id}" ${(d.sel || THEMES.map(x => x.id)).includes(t.id) ? 'checked' : ''}><span class="au-th-ico">${t.ico}</span><span class="au-th-t">${t.nom}<span class="au-jauge" title="${p === null ? 'Pas encore travaillé' : p + ' % de réussite'}"><i style="width:${p || 0}%" class="${p === null ? '' : p >= 80 ? 'v' : p >= 50 ? 'o' : 'r'}"></i></span><span class="small">${p === null ? 'pas encore travaillé' : `${p} % de réussite (${n} question${n > 1 ? 's' : ''})`}</span></span></label>`; }).join('')}</div>
+      <p class="note">Ouvre une partie et coche ce que tu veux travailler. Chaque bonne réponse te rapproche de la ceinture suivante : <b>blanche, jaune, orange, verte, bleue, noire</b>. Une erreur enlève un point.</p>
+      ${FAMILLES.map(([nom, ids], f) => `<details class="au-fam" ${innerWidth > 720 ? 'open' : ''}><summary>${nom} <span>${ids.length} thème${ids.length > 1 ? 's' : ''}</span></summary><button class="btn ghost au-seul" data-f="${f}">🎯 S’entraîner sur cette partie</button><div class="au-themes">${ids.map(id => { const t = TH[id], n = points(d, id), c = ceinture(n), sv = CEINT[CEINT.indexOf(c) + 1], p = sv ? Math.round(100 * (n - c[0]) / (sv[0] - c[0])) : 100; return `<label class="au-th"><input type="checkbox" value="${id}" ${choisis.includes(id) ? 'checked' : ''}><span class="au-th-ico">${t.ico}</span><span class="au-th-t">${t.nom}<span class="au-ceint"><i class="au-c" style="background:${c[2]}"></i>ceinture ${c[1]}${sv ? ` · encore ${sv[0] - n}` : ' 🏆'}</span><span class="au-jauge"><i style="width:${p}%"></i></span></span></label>`; }).join('')}</div></details>`).join('')}
       <p><button class="lien" id="au-tous">Tout cocher</button> · <button class="lien" id="au-aucun">Tout décocher</button> · <button class="lien" id="au-raz">Effacer mes résultats</button></p>
+      <p class="note">Ces thèmes s’appuient sur la liste officielle des automatismes de 6e. Pour en faire encore plus (diaporamas, fiches, duels) : <a href="https://mathsmentales.net/automatismes-6e.html" target="_blank" rel="noopener">MathsMentales, automatismes de 6e</a>.</p>
       <p><a href="#/">← Retour au menu principal</a></p>`;
     const sel = () => [...$('#app').querySelectorAll('.au-th input:checked')].map(i => i.value);
-    const save = () => { const d2 = ST.lire(); d2.sel = sel(); ST.ecrire(d2); };
+    const save = () => { const d2 = ST.lire(); d2.sel = sel(); d2.v = 2; ST.ecrire(d2); };
+    $('#app').querySelectorAll('.au-seul').forEach(b => b.onclick = () => { const ids = FAMILLES[+b.dataset.f][1]; $('#app').querySelectorAll('.au-th input').forEach(i => i.checked = ids.includes(i.value)); save(); lancer('libre', ids); });
     $('#app').querySelectorAll('.au-th input').forEach(i => i.onchange = save);
     $('#au-tous').onclick = () => { $('#app').querySelectorAll('.au-th input').forEach(i => i.checked = true); save(); };
     $('#au-aucun').onclick = () => { $('#app').querySelectorAll('.au-th input').forEach(i => i.checked = false); save(); };
@@ -218,7 +299,6 @@ const Auto = (() => {
       chrono = setInterval(() => { reste--; if (reste <= 0) { stop(); repondre(null); } }, 1000);
     }
   }
-  const deux = n => String(n).padStart(2, '0');
   // la réponse attendue, écrite comme l'élève doit l'écrire
   function affiche(q) {
     if (q.c) return q.a;
@@ -231,7 +311,7 @@ const Auto = (() => {
   function juste(q, v) {
     if (q.c) return v === q.a;
     if (q.t === 'heure' || q.t === 'hm') { const x = lireHeure(v); if (isNaN(x)) return null; return q.t === 'heure' ? x % 1440 === q.a % 1440 : x === q.a; }
-    const x = U.parseNum(String(v).replace(/\s*(cm²|m²|cm|mm|km|dm|m|kg|g|mg|cl|ml|dl|l|min|s|h|€|%|ans?)\.?\s*$/i, '').trim());
+    const x = U.parseNum(String(v).replace(/\s*(mm²|cm²|dm²|m²|cm|mm|km|dm|m|kg|g|mg|cl|ml|dl|l|min|s|h|€|%|ans?)\.?\s*$/i, '').trim());
     if (isNaN(x)) return null;
     return q.verif ? q.verif(x) : Math.abs(x - q.a) < 1e-9;
   }
@@ -253,7 +333,7 @@ const Auto = (() => {
   function corrige(q, v, ok) {
     const bonne = affiche(q), d = ok || q.t ? '' : diag(q, v);
     return `${ok ? `<span class="ok">✅ ${U.pick(['Bravo !', 'Exact !', 'Parfait !', 'Bien joué !'])}</span>` : `<span class="ko">${v === null ? '⏰ Temps écoulé !' : '❌ Ce n’est pas ça.'}</span>`}
-      <div class="au-expl">${ok ? '' : `<div class="au-rep">La bonne réponse est <b>${bonne}</b>${v === null ? '' : ` (tu as répondu ${esc(v)})`}.</div>`}${d ? `<div class="au-diag">🔎 ${d}</div>` : ''}<div><b>💡 Méthode :</b> ${q.x}</div></div>`;
+      <div class="au-expl">${ok ? '' : `<div class="au-rep">La bonne réponse est <b>${bonne}</b>${v === null ? '' : ` (tu as répondu ${q.c ? v : esc(v)})`}.</div>`}${d ? `<div class="au-diag">🔎 ${d}</div>` : ''}<div><b>💡 Méthode :</b> ${q.x}</div></div>`;
   }
   function repondre(v, bouton) {
     if (!P || !P.q) return;
@@ -265,13 +345,13 @@ const Auto = (() => {
     const pt = $('#au-points').querySelector(`[data-k="${P.i}"]`); if (pt) pt.className = ok ? 'ok' : 'ko';
     $('#au-carte').querySelectorAll('button, input').forEach(b => b.disabled = true);
     if (bouton) bouton.classList.add(ok ? 'choisi-ok' : 'choisi-ko');
-    if (q.c && !ok) $('#au-carte').querySelectorAll('.au-choix button').forEach(b => { if (b.textContent === q.a) b.classList.add('choisi-ok'); });
+    if (q.c && !ok) $('#au-carte').querySelectorAll('.au-choix button').forEach(b => { if (q.c[+b.dataset.k] === q.a) b.classList.add('choisi-ok'); });
     // bonne réponse en course : on enchaîne vite ; sinon (ou en entraînement) : correction tout de suite, et l'élève passe quand il a lu
     if (ok && P.mode !== 'libre') { $('#au-retour').innerHTML = corrige(q, v, true).replace(/<div class="au-expl">[\s\S]*$/, ''); setTimeout(() => { if (P && document.getElementById('au-retour')) { P.i++; suivante(); } }, 700); return; }
     $('#au-retour').innerHTML = corrige(q, v, ok) + `<button class="btn" id="au-suiv">${P.i + 1 >= P.max ? 'Voir mon résultat →' : 'Question suivante →'}</button>`;
     $('#au-suiv').onclick = () => { P.i++; suivante(); }; $('#au-suiv').focus();
   }
-  function serieAff() { const s = $('#au-serie'); if (s) s.innerHTML = P.serie >= 3 ? `🔥 ${P.serie} d’affilée` : ''; }
+  function serieAff() { const s = $('#au-serie'); if (s) s.innerHTML = P.gagne && P.gagne[2] !== 1 ? (P.gagne[2] = 1, `🥋 Ceinture ${P.gagne[0]} !`) : P.serie >= 3 ? `🔥 ${P.serie} d’affilée` : ''; }
   function fin(arret) {
     stop(); if (!P) return; const p = P; P = null;
     const ok = p.res.filter(x => x.ok).length, n = p.res.length;
@@ -282,8 +362,8 @@ const Auto = (() => {
     const faibles = [...new Set(p.res.filter(x => !x.ok).map(x => x.q.th))];
     $('#app').innerHTML = `${fil([['Accueil', '#/'], ['Automatismes', '#/automatismes'], ['Résultat']])}
       <div class="au-fin"><h1>${p.mode === 'jour' ? '📅 Défi du jour' : p.mode === 'course' ? '🏃 Course aux nombres' : '🎯 Entraînement'} : <span class="score">${ok} / ${n}</span></h1>
-      <p class="big">${msg}${p.mode === 'course' ? ` <span class="small">(record : ${rec} / 10)</span>` : ''}</p>
-      ${n ? `<h2>La correction</h2><ol class="au-corr">${p.res.map(x => `<li class="${x.ok ? 'ok' : 'ko'}"><div class="au-c-q">${x.ok ? '✅' : '❌'} ${x.q.e}</div>${x.q.fig ? `<div class="au-fig petit">${x.q.fig}</div>` : ''}<div>Réponse attendue : <b>${affiche(x.q)}</b>${x.ok ? '' : ` · ta réponse : ${x.v === null ? '<i>temps écoulé</i>' : esc(x.v)}`}</div><div class="au-expl">${!x.ok && !x.q.t && diag(x.q, x.v) ? `<div class="au-diag">🔎 ${diag(x.q, x.v)}</div>` : ''}<b>💡 Méthode :</b> ${x.q.x}</div></li>`).join('')}</ol>` : ''}
+      <p class="big">${msg}${p.mode === 'course' ? ` <span class="small">(record : ${rec} / 10)</span>` : ''}</p>${p.gagne ? `<p class="big">🥋 Tu as gagné la <b>ceinture ${p.gagne[0]}</b> du thème « ${p.gagne[1]} ».</p>` : ''}
+      ${n ? `<h2>La correction</h2><ol class="au-corr">${p.res.map(x => `<li class="${x.ok ? 'ok' : 'ko'}"><div class="au-c-q">${x.ok ? '✅' : '❌'} ${x.q.e}</div>${x.q.fig ? `<div class="au-fig petit">${x.q.fig}</div>` : ''}<div>Réponse attendue : <b>${affiche(x.q)}</b>${x.ok ? '' : ` · ta réponse : ${x.v === null ? '<i>temps écoulé</i>' : x.q.c ? x.v : esc(x.v)}`}</div><div class="au-expl">${!x.ok && !x.q.t && diag(x.q, x.v) ? `<div class="au-diag">🔎 ${diag(x.q, x.v)}</div>` : ''}<b>💡 Méthode :</b> ${x.q.x}</div></li>`).join('')}</ol>` : ''}
       <p class="tb-boutons"><button class="btn" id="au-rejouer">🔁 ${p.mode === 'jour' ? 'Refaire le défi' : 'Rejouer'}</button>${faibles.length ? ` <button class="btn" id="au-faibles">🎯 M’entraîner sur mes erreurs</button>` : ''} <button class="btn ghost" id="au-menu">Changer de jeu</button></p></div>`;
     $('#au-rejouer').onclick = () => lancer(p.mode, p.ids);
     if ($('#au-faibles')) $('#au-faibles').onclick = () => lancer('libre', faibles);
