@@ -18,7 +18,6 @@ const driveId = u => (String(u).match(/drive\.google\.com\/file\/d\/([\w-]+)/) |
 function tuile(href, ico, titre, texte, ext) {
   if (!href) return '';
   const id = driveId(href);
-  if (id) { DOCS[id] = titre; href = `#/ch/${(location.hash.match(/ch\/(\d+)/) || [])[1]}/doc/${id}`; ext = false; }
   return `<a class="tuile" href="${href}" ${ext ? 'target="_blank" rel="noopener"' : ''}><span class="t-ico">${ico}</span><span><span class="t-tit">${titre}</span><span class="t-txt">${texte}</span></span></a>`;
 }
 function motsCles(n) {
@@ -31,17 +30,17 @@ function chapitre(n) {
   document.title = `Chapitre ${n} – ${c.titre}`;
   const head = `${fil([['Accueil', '#/'], [`Chapitre ${n}`]])}<div class="ch-head"><span class="ch-ico">${ICO.chap(n)}</span><h1><span class="nch">Chapitre ${n}</span><br>${c.titre}</h1></div>`;
   if (!dispo(c)) { $('#app').innerHTML = `${head}<p class="nd big">Ce chapitre n'est pas encore disponible.</p><p><a href="#/">← Revenir à la liste des chapitres</a></p>`; return; }
-  const fiches = (c.fiches || []).map(f => tuile(f[1], ICO.fiche, f[0], 'Fiche d’exercices du chapitre', true)).join('');
+  const fiches = (c.fiches || []).map(f => tuile(f[1], ICO.fiche, f[0], 'Fiche d’exercices du chapitre (Google Drive)', true)).join('');
   $('#app').innerHTML = `${head}${motsCles(n)}
-    <h2>Apprendre</h2><div class="tuiles">
-      ${tuile(c.cours, ICO.cours, c.coursNom || 'Cours élève', 'Le cours à compléter en classe', true)}
+    <h2>Le cours et ses exercices</h2><div class="tuiles">
+      ${tuile(c.cours, ICO.cours, c.coursNom || 'Cours élève', 'Le cours à compléter en classe (Google Drive)', true)}
       ${tuile(c.corrige, ICO.corrige, 'Cours corrigé', 'PDF à imprimer, réponses en bleu', true)}
+      ${fiches}
       ${CARTES[n] ? tuile(`#/ch/${n}/carte`, ICO.carte, 'Carte mentale', 'L’essentiel du chapitre sur une page', false) : ''}
     </div>
-    ${(EXOS[n] || fiches) ? `<h2>S’entraîner</h2><div class="tuiles">
-      ${EXOS[n] ? tuile(`#/ch/${n}/exercices`, ICO.survol, 'Exercices corrigés', `${EXOS[n]} exercices : la correction apparaît au survol`, false) : ''}
-      ${EXOS[n] ? tuile(c.supp, ICO.imprimer, 'Énoncé à imprimer', 'Les mêmes exercices en PDF', true) : ''}
-      ${fiches}
+    ${EXOS[n] ? `<h2>S’évaluer : exercices supplémentaires</h2><div class="tuiles">
+      ${tuile(`#/ch/${n}/exercices`, ICO.survol, 'Exercices corrigés', `${EXOS[n]} exercices : la correction apparaît au survol`, false)}
+      ${tuile(c.supp, ICO.imprimer, 'Énoncé à imprimer', 'Les mêmes exercices en PDF', true)}
     </div>` : ''}
     <h2>Réviser</h2>
     ${BANKS[n] ? `<a class="tuile large" href="#/ch/${n}/quiz"><span class="t-ico">${ICO.revision}</span><span><span class="t-tit">Révision interactive</span><span class="t-txt">Environ 24 questions (40 minutes au plus), corrigées une à une avec une explication. La difficulté s’adapte à tes réponses et un bilan par compétence est donné à la fin.</span></span><span class="t-go">Commencer →</span></a>` : `<p class="nd">La révision interactive de ce chapitre sera bientôt disponible.</p>`}
