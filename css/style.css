@@ -162,3 +162,5 @@ a.chap-item:hover, a.chap-item:focus { border-color:var(--bleu); background:var(
   .carte.fun .eclat { background:#fff; outline:none; } .carte.fun .centre { border:3px double #000; border-radius:50%; }
   .carte.fun .astuce { break-inside:avoid; } .hibou { width:46px; height:52px; } .bulle { font-size:11px; padding:4px 10px; }
 }
+
+footer a { color:var(--mut); }

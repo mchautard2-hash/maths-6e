@@ -4,7 +4,7 @@ const THEMES = { nombres: 'Nombres et calculs', geo: 'Espace et géométrie', gr
 const dispo = c => !!c.cours;
 const fil = (items) => `<nav class="fil">${items.map(([t, h]) => h ? `<a href="${h}">${t}</a>` : `<span>${t}</span>`).join(' › ')}</nav>`;
 function menu() {
-  document.title = 'Maths 6e – M. Chautard';
+  document.title = 'Maths 6e – M. C.';
   const item = c => dispo(c)
     ? `<a class="chap-item" href="#/ch/${c.n}"><span class="ci-ico">${ICO.chap(c.n)}</span><span class="ci-txt"><span class="ci-n">Chapitre ${c.n}</span><span class="ci-t">${c.titre}</span><span class="ci-th">${THEMES[c.theme]}</span></span></a>`
     : `<div class="chap-item off"><span class="ci-ico">${ICO.chap(c.n)}</span><span class="ci-txt"><span class="ci-n">Chapitre ${c.n}</span><span class="ci-t">${c.titre}</span><span class="ci-th">Pas encore disponible</span></span></div>`;
@@ -86,9 +86,19 @@ function carte(n) {
   $('#app').innerHTML = fil([['Accueil', '#/'], [`Chapitre ${n}`, `#/ch/${n}`], ['Carte mentale']]) + Carte.page(c);
   requestAnimationFrame(() => Carte.liens());
 }
+function licence() {
+  document.title = 'Licence et droits d’auteur';
+  $('#app').innerHTML = `${fil([['Accueil', '#/'], ['Licence']])}<h1>Licence et droits d’auteur</h1>
+    <p>Les cours, fiches, exercices, cartes mentales et révisions de ce site ont été créés par M. C., professeur de mathématiques au collège Jean Moulin, pour ses élèves de 6<sup>e</sup>.</p>
+    <p>Ils sont diffusés sous licence <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr" target="_blank" rel="noopener license">Creative Commons Attribution – Pas d’utilisation commerciale – Pas de modification 4.0 International (CC BY-NC-ND 4.0)</a>.</p>
+    <h2>Ce qui est autorisé</h2><ul class="liens"><li>Consulter, télécharger, imprimer et partager les documents, par exemple avec un camarade ou en classe.</li></ul>
+    <h2>À condition de</h2><ul class="liens"><li><b>citer l’auteur</b> (« M. C., collège Jean Moulin ») et la licence ;</li><li><b>ne pas en faire un usage commercial</b> (vente, site payant…) ;</li><li><b>ne pas diffuser de version modifiée</b>.</li></ul>
+    <p class="note">Pour toute autre utilisation, demander l’autorisation à l’auteur par l’intermédiaire du collège.</p>`;
+}
 function route() {
   const h = location.hash.replace(/^#\/?/, '').split('/');
   window.scrollTo(0, 0); const tp = document.getElementById('tip'); if (tp) tp.style.display = 'none';
+  if (h[0] === 'licence') return licence();
   if (h[0] === 'ch' && h[1]) { const n = +h[1]; if (h[2] === 'doc' && h[3]) return doc(n, h[3]); const v = { quiz, carte, exercices }[h[2]]; return v ? v(n) : chapitre(n); }
   menu();
 }

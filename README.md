@@ -15,3 +15,6 @@ Les questions de révision d'un chapitre sont dans `js/banks/chN.js` (à créer 
 2. Déployer → Nouveau déploiement → Application Web ; « Exécuter en tant que : moi » ; « Accès : tout le monde ».
 3. Copier l’URL obtenue dans `DRIVE_SYNC_URL` (fichier `js/drive.js`).
 Le site lit alors les dossiers « Chapitre N … » : un chapitre dont le dossier contient un cours en PDF devient disponible, et ses fiches d’exercices (sans les corrigés) apparaissent.
+
+## Licence
+Contenus sous licence CC BY-NC-ND 4.0 (voir `LICENSE.md`).
