@@ -29,7 +29,6 @@ function menu() {
     <div class="tuiles">
       <a class="tuile" href="https://mathix.org/permis_equerre/" target="_blank" rel="noopener"><span class="t-ico" aria-hidden="true">📐</span><span><span class="t-tit">Passer le permis équerre</span><span class="t-txt">Reconnaître et tracer des angles droits (site Mathix, nouvel onglet)</span></span></a>
       <a class="tuile" href="https://mathix.org/permis_rapporteur/" target="_blank" rel="noopener"><span class="t-ico" aria-hidden="true">🧭</span><span><span class="t-tit">Passer le permis rapporteur</span><span class="t-txt">Mesurer des angles (site Mathix, nouvel onglet)</span></span></a>
-      <a class="tuile" href="https://sites.google.com/view/mathfournel/6e/6e" target="_blank" rel="noopener"><span class="t-ico" aria-hidden="true">🎮</span><span><span class="t-tit">Jeux de révision 6e</span><span class="t-txt">Énigmes, fractions, symétrie, aires… (site de R. Fournel, nouvel onglet)</span></span></a>
     </div>
     <details class="parents"><summary>👨‍👩‍👧 Pour les parents : comment utiliser ce site ?</summary>
       <ul><li><b>Le cours</b> : votre enfant le complète en classe ; le <b>cours corrigé</b> permet de vérifier et de réviser.</li>
