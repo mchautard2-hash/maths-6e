@@ -94,3 +94,31 @@ table.pose td.pl { border-left:2px solid var(--ink); }
 table.pose .vg { position:absolute; z-index:3; right:-3px; bottom:-4px; font-weight:700; color:var(--bleu); }
 table.pose sup.ret { color:#1a8a3a; font-size:10px; position:absolute; }
 table.pose sup.top { right:2px; top:1px; } table.pose sup.gauche { left:1px; top:3px; }
+/* ---- icônes, liste des chapitres, tuiles ---- */
+.ico { width:30px; height:30px; display:inline-block; vertical-align:middle; }
+.btn .ico, .note .ico { width:20px; height:20px; margin-right:4px; }
+.chap-list { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:10px; margin-top:14px; }
+.chap-item { display:flex; gap:12px; align-items:center; padding:10px 12px; border:1.5px solid var(--ligne); border-radius:6px; text-decoration:none; color:var(--ink); background:#fff; transition:border-color .15s, background .15s; }
+a.chap-item:hover, a.chap-item:focus { border-color:var(--bleu); background:var(--clair); }
+.ci-ico { flex:none; width:48px; height:48px; border-radius:50%; border:2px solid var(--bleu); color:var(--bleu); display:grid; place-items:center; background:#fff; }
+.ci-txt { display:flex; flex-direction:column; line-height:1.25; }
+.ci-n { font-size:13px; color:var(--bleu); font-weight:700; } .ci-t { font-weight:700; font-size:16.5px; } .ci-th { font-size:12.5px; color:var(--mut); margin-top:2px; }
+.chap-item.off { color:#8a8a8a; background:#fafafa; } .chap-item.off .ci-ico { border-color:#bbb; color:#aaa; } .chap-item.off .ci-n { color:#999; }
+.ch-head { display:flex; gap:14px; align-items:center; margin:6px 0 10px; }
+.ch-head h1 { margin:0; line-height:1.2; } .ch-head .sous { font-size:20px; color:var(--mut); }
+.ch-ico { flex:none; width:64px; height:64px; border-radius:50%; border:2.5px solid var(--bleu); color:var(--bleu); display:grid; place-items:center; }
+.ch-ico .ico { width:38px; height:38px; }
+.mots { border:1.5px dashed var(--bleu); border-radius:6px; padding:8px 12px; margin:8px 0 4px; background:#fbfcff; }
+.mots-tit { display:flex; align-items:center; gap:6px; font-weight:700; color:var(--bleu); flex-wrap:wrap; } .mots-tit .ico { width:22px; height:22px; }
+.mots-aide { font-weight:400; color:var(--mut); font-size:13px; }
+.mots-liste { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.term.chip { border:1.5px solid var(--bleu); border-radius:14px; padding:2px 10px; font-size:14.5px; background:#fff; color:var(--bleu); border-bottom-style:solid; }
+.term.chip:hover, .term.chip:focus { background:var(--bleu); color:#fff; outline:none; }
+.tuiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:10px; }
+.tuile { display:flex; gap:12px; align-items:center; border:1.5px solid var(--ligne); border-radius:6px; padding:12px; text-decoration:none; color:var(--ink); background:#fff; transition:border-color .15s, background .15s; }
+.tuile:hover, .tuile:focus { border-color:var(--bleu); background:var(--clair); }
+.t-ico { flex:none; color:var(--bleu); } .t-ico .ico { width:36px; height:36px; }
+.t-tit { display:block; font-weight:700; color:var(--bleu); font-size:16.5px; } .t-txt { display:block; font-size:14px; color:var(--mut); line-height:1.35; }
+.tuile.large { max-width:none; } .t-go { margin-left:auto; flex:none; background:var(--bleu); color:#fff; font-weight:700; padding:8px 14px; border-radius:4px; }
+.btn.ghost .ico { color:var(--bleu); }
+@media (max-width:560px) { .tuile.large { flex-wrap:wrap; } .t-go { margin-left:0; } .ch-ico { width:50px; height:50px; } h1 { font-size:22px; } }

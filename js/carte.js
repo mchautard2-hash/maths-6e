@@ -20,9 +20,7 @@ const Carte = {
         <div class="centre"><div class="ct-ch">Chapitre ${c.n}</div><div class="ct-t">${c.titre}</div></div>
         ${C.branches.map((b, i) => `<div class="bra ${order[i]}"><h3><span class="bn">${i + 1}</span> ${R(b.t)}</h3><div>${R(b.h)}</div></div>`).join('')}
       </div>
-      <section class="gloss"><h2>Définitions et codages à connaître</h2>
-        <div class="glist">${C.glossaire.map(e => `<div class="gi" id="g-${e.cle}"><div class="gm">${e.mot}</div><div class="gd">${R(e.def)}</div>${e.fig ? `<div class="gf">${e.fig}</div>` : ''}</div>`).join('')}</div>
-      </section>`;
+      <p class="noprint"><a href="#/ch/${c.n}">← Retour au chapitre ${c.n}</a></p>`;
   },
   // info-bulle unique, positionnée près du mot
   init() {

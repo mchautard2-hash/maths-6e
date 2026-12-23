@@ -5,42 +5,53 @@ const dispo = c => !!c.cours;
 const fil = (items) => `<nav class="fil">${items.map(([t, h]) => h ? `<a href="${h}">${t}</a>` : `<span>${t}</span>`).join(' › ')}</nav>`;
 function menu() {
   document.title = 'Maths 6e – M. Chautard';
-  const col = list => `<ol class="chapitres">${list.map(c => `<li value="${c.n}" class="${dispo(c) ? '' : 'off'}">${dispo(c) ? `<a href="#/ch/${c.n}">${c.titre}</a>` : `${c.titre} <span class="nd">(pas encore disponible)</span>`}<span class="th">${THEMES[c.theme]}</span></li>`).join('')}</ol>`;
-  const h = Math.ceil(CHAPITRES.length / 2);
+  const item = c => dispo(c)
+    ? `<a class="chap-item" href="#/ch/${c.n}"><span class="ci-ico">${ICO.chap(c.n)}</span><span class="ci-txt"><span class="ci-n">Chapitre ${c.n}</span><span class="ci-t">${c.titre}</span><span class="ci-th">${THEMES[c.theme]}</span></span></a>`
+    : `<div class="chap-item off"><span class="ci-ico">${ICO.chap(c.n)}</span><span class="ci-txt"><span class="ci-n">Chapitre ${c.n}</span><span class="ci-t">${c.titre}</span><span class="ci-th">Pas encore disponible</span></span></div>`;
   $('#app').innerHTML = `<h1>Les chapitres de 6<sup>e</sup></h1>
-    <p class="intro">Pour chaque chapitre : le cours, son corrigé, une carte mentale, des exercices corrigés et une révision interactive.</p>
-    <div class="deuxcol">${col(CHAPITRES.slice(0, h))}${col(CHAPITRES.slice(h))}</div>`;
+    <p class="intro">Choisis un chapitre : tu y trouveras le cours et son corrigé, une carte mentale, des exercices corrigés et une révision interactive.</p>
+    <div class="chap-list">${CHAPITRES.map(item).join('')}</div>`;
+}
+function tuile(href, ico, titre, texte, ext) {
+  if (!href) return '';
+  return `<a class="tuile" href="${href}" ${ext ? 'target="_blank" rel="noopener"' : ''}><span class="t-ico">${ico}</span><span><span class="t-tit">${titre}</span><span class="t-txt">${texte}</span></span></a>`;
+}
+function motsCles(n) {
+  const C = CARTES[n]; if (!C) return '';
+  return `<div class="mots"><span class="mots-tit">${ICO.cle} Mots clés du chapitre <span class="mots-aide">(passe la souris ou touche un mot pour voir sa définition)</span></span>
+    <div class="mots-liste">${C.glossaire.map(e => `<span class="term chip" tabindex="0" data-k="${e.cle}">${e.mot}</span>`).join('')}</div></div>`;
 }
 function chapitre(n) {
   const c = CHAPITRES.find(x => x.n === n); if (!c) return menu();
   document.title = `Chapitre ${n} – ${c.titre}`;
-  const head = `${fil([['Accueil', '#/'], [`Chapitre ${n}`]])}<h1><span class="nch">Chapitre ${n}</span> ${c.titre}</h1>`;
-  if (!dispo(c)) { $('#app').innerHTML = `${head}<p class="nd big">Pas encore disponible.</p>`; return; }
-  const lien = (href, label, note, ext = true) => href ? `<li><a href="${href}" ${ext ? 'target="_blank" rel="noopener"' : ''}>${label}</a>${note ? ` <span class="note">${note}</span>` : ''}</li>` : '';
-  $('#app').innerHTML = `${head}
-    <h2>Le cours</h2><ul class="liens">
-      ${lien(c.cours, c.coursNom || 'Cours élève', 'à compléter en classe (Google Drive)')}
-      ${lien(c.corrige, 'Cours corrigé', 'PDF à imprimer, réponses en bleu')}
-      ${CARTES[n] ? lien(`#/ch/${n}/carte`, 'Carte mentale et définitions', 'l’essentiel sur une page', false) : ''}
-    </ul>
-    ${(c.fiches && c.fiches.length) ? `<h2>Exercices du chapitre</h2><ul class="liens">${c.fiches.map(f => lien(f[1], f[0], 'Google Drive')).join('')}</ul>` : ''}
-    ${EXOS[n] ? `<h2>Exercices corrigés pour s’entraîner</h2><ul class="liens">
-      ${lien(`#/ch/${n}/exercices`, `${EXOS[n]} exercices avec leur correction`, 'passe la souris sur un exercice pour voir la correction', false)}
-      ${lien(c.supp, 'Énoncé à imprimer', 'PDF')}</ul>` : ''}
-    <h2>Révision interactive</h2>
-    ${BANKS[n] ? `<p>Une série d’environ 24 questions (40 minutes au plus). Chaque réponse est corrigée aussitôt, avec une explication en cas d’erreur. La difficulté s’adapte : elle augmente quand tu réussis, et une notion ratée revient un peu plus tard. Un bilan par compétence est donné à la fin.</p>
-      <p><a class="btn" href="#/ch/${n}/quiz">Commencer la révision</a></p>` : `<p class="nd">La révision interactive de ce chapitre sera bientôt disponible.</p>`}
-    ${c.dossier ? `<p class="note"><a href="${c.dossier}" target="_blank" rel="noopener">Tous les documents du chapitre sur le Drive</a></p>` : ''}`;
+  const head = `${fil([['Accueil', '#/'], [`Chapitre ${n}`]])}<div class="ch-head"><span class="ch-ico">${ICO.chap(n)}</span><h1><span class="nch">Chapitre ${n}</span><br>${c.titre}</h1></div>`;
+  if (!dispo(c)) { $('#app').innerHTML = `${head}<p class="nd big">Ce chapitre n'est pas encore disponible.</p><p><a href="#/">← Revenir à la liste des chapitres</a></p>`; return; }
+  const fiches = (c.fiches || []).map(f => tuile(f[1], ICO.fiche, f[0], 'Fiche du chapitre (Google Drive)', true)).join('');
+  $('#app').innerHTML = `${head}${motsCles(n)}
+    <h2>Apprendre</h2><div class="tuiles">
+      ${tuile(c.cours, ICO.cours, c.coursNom || 'Cours élève', 'Le cours à compléter en classe', true)}
+      ${tuile(c.corrige, ICO.corrige, 'Cours corrigé', 'PDF à imprimer, réponses en bleu', true)}
+      ${CARTES[n] ? tuile(`#/ch/${n}/carte`, ICO.carte, 'Carte mentale', 'L’essentiel du chapitre sur une page', false) : ''}
+    </div>
+    <h2>S’entraîner</h2><div class="tuiles">
+      ${EXOS[n] ? tuile(`#/ch/${n}/exercices`, ICO.survol, 'Exercices corrigés', `${EXOS[n]} exercices : la correction apparaît au survol`, false) : ''}
+      ${EXOS[n] ? tuile(c.supp, ICO.imprimer, 'Énoncé à imprimer', 'Les mêmes exercices en PDF', true) : ''}
+      ${fiches}
+    </div>
+    <h2>Réviser</h2>
+    ${BANKS[n] ? `<a class="tuile large" href="#/ch/${n}/quiz"><span class="t-ico">${ICO.revision}</span><span><span class="t-tit">Révision interactive</span><span class="t-txt">Environ 24 questions (40 minutes au plus), corrigées une à une avec une explication. La difficulté s’adapte à tes réponses et un bilan par compétence est donné à la fin.</span></span><span class="t-go">Commencer →</span></a>` : `<p class="nd">La révision interactive de ce chapitre sera bientôt disponible.</p>`}
+    ${c.dossier ? `<p class="note">${ICO.dossier} <a href="${c.dossier}" target="_blank" rel="noopener">Tous les documents du chapitre sur le Drive</a></p>` : ''}`;
 }
 function exercices(n) {
   const c = CHAPITRES.find(x => x.n === n); if (!c || !EXOS[n]) return chapitre(n);
   document.title = `Exercices corrigés – ${c.titre}`;
   let h = `${fil([['Accueil', '#/'], [`Chapitre ${n}`, `#/ch/${n}`], ['Exercices corrigés']])}
-    <h1>Se préparer au contrôle : ${c.titre}</h1>
-    <p class="consigne">Cherche d’abord l’exercice sur ton cahier, puis <b>passe la souris sur l’exercice</b> pour afficher la correction (sur une tablette ou un téléphone : <b>touche l’exercice</b>).</p>
-    <p><a href="${c.supp}" target="_blank" rel="noopener">Télécharger l’énoncé à imprimer (PDF)</a></p>`;
+    <div class="ch-head"><span class="ch-ico">${ICO.survol}</span><h1>Exercices corrigés<br><span class="sous">${c.titre}</span></h1></div>
+    <p class="consigne">Cherche d’abord l’exercice sur ta feuille ou ton cahier, puis <b>passe la souris sur l’exercice</b> pour afficher la correction (sur tablette ou téléphone : <b>touche l’exercice</b>).</p>
+    <p><a class="btn ghost" href="${c.supp}" target="_blank" rel="noopener">${ICO.imprimer} Télécharger l’énoncé à imprimer (PDF)</a></p>`;
   for (let k = 1; k <= EXOS[n]; k++)
     h += `<figure class="exo"><img src="exos/ch${n}/e${k}.png" data-e="exos/ch${n}/e${k}.png" data-c="exos/ch${n}/e${k}_c.png" alt="Exercice ${k}" loading="lazy"><figcaption>Exercice ${k} – <span class="etat">énoncé</span></figcaption></figure>`;
+  h += `<p><a href="#/ch/${n}">← Retour au chapitre ${n}</a></p>`;
   $('#app').innerHTML = h;
   document.querySelectorAll('.exo').forEach(f => {
     const im = f.querySelector('img'), et = f.querySelector('.etat');
