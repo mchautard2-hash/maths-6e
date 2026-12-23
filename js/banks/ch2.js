@@ -26,8 +26,8 @@ BANKS[2] = [
       if (op === '−' && b > a) [a, b] = [b, a];
       const r = op === '+' ? a + b : a - b;
       return num(`Calcule : ${fr(a)} ${op} ${fr(b)}`, r,
-        op === '+' ? `On pose l'addition en alignant les unités sous les unités, les dizaines sous les dizaines… sans oublier les retenues : ${fr(a)} + ${fr(b)} = ${fr(r)}.`
-          : `On pose la soustraction en écrivant le plus grand nombre en premier et en alignant les chiffres de même rang ; quand on ne peut pas soustraire, on ajoute 10 en haut et 1 en bas (retenue). Vérification : ${fr(r)} + ${fr(b)} = ${fr(a)}.`, { show: fr(r) });
+        op === '+' ? `On pose l'addition en alignant les unités sous les unités, les dizaines sous les dizaines… sans oublier les retenues : ${fr(a)} + ${fr(b)} = ${fr(r)}.` + Poser.addsub(a, b, '+')
+          : `On pose la soustraction en écrivant le plus grand nombre en premier et en alignant les chiffres de même rang ; quand on ne peut pas soustraire, on ajoute 10 en haut et 1 en bas (retenue). Vérification : ${fr(r)} + ${fr(b)} = ${fr(a)}.` + Poser.addsub(a, b, op === '+' ? '+' : '-'), { show: fr(r) });
     } },
   { id: 'astuce', nom: 'Calculer astucieusement (regrouper les termes ou les facteurs)', partie: 'Règles 1 et 2',
     gen(l) {
@@ -53,13 +53,13 @@ BANKS[2] = [
     } },
   { id: 'mult', nom: 'Multiplier', partie: 'II – Poser une multiplication',
     gen(l) {
-      if (l === 1) { const a = ri(12, 99), b = ri(3, 9); return num(`Calcule : ${a} × ${b}`, a * b, `${a} × ${b} = ${a * b}. Pense à la retenue des dizaines.`); }
+      if (l === 1) { const a = ri(12, 99), b = ri(3, 9); return num(`Calcule : ${a} × ${b}`, a * b, `${a} × ${b} = ${a * b}. Pense à la retenue des dizaines.` + Poser.mul(a, b)); }
       if (l === 2) {
         if (Math.random() < 0.4) { const a = ri(12, 999), p = pick([10, 100, 1000]); return num(`Calcule : ${fr(a)} × ${fr(p)}`, a * p, `Multiplier par ${fr(p)}, c'est écrire ${String(p).length - 1} zéro${p > 10 ? 's' : ''} à droite du nombre entier : ${fr(a * p)}.`, { show: fr(a * p) }); }
         const a = ri(112, 489), b = ri(12, 39); return num(`Calcule : ${a} × ${b}`, a * b, `On pose : ${a} × ${b % 10} = ${a * (b % 10)} puis ${a} × ${b - b % 10} = ${fr(a * (b - b % 10))} (on décale d'un rang), et on additionne : ${fr(a * b)}.`, { show: fr(a * b) });
       }
       const a = ri(205, 987), b = ri(102, 409);
-      return num(`Calcule : ${a} × ${b}`, a * b, `On pose la multiplication en trois lignes (unités, dizaines, centaines de ${b}) puis on additionne : ${fr(a * b)}. Ordre de grandeur : ${fr(Math.round(a / 100) * 100)} × ${fr(Math.round(b / 100) * 100)} = ${fr(Math.round(a / 100) * Math.round(b / 100) * 10000)}.`, { show: fr(a * b) });
+      return num(`Calcule : ${a} × ${b}`, a * b, `On pose la multiplication en trois lignes (unités, dizaines, centaines de ${b}) puis on additionne : ${fr(a * b)}. Ordre de grandeur : ${fr(Math.round(a / 100) * 100)} × ${fr(Math.round(b / 100) * 100)} = ${fr(Math.round(a / 100) * Math.round(b / 100) * 10000)}.` + Poser.mul(a, b), { show: fr(a * b) });
     } },
   { id: 'probleme', nom: 'Résoudre un problème : choisir l’opération', partie: 'III – Choix de l’opération',
     gen(l) {

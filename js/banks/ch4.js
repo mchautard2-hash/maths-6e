@@ -19,7 +19,7 @@ BANKS[4] = [
     gen(l) {
       const { a, b, q, r } = mkDiv(l);
       return { type: 'multi', enonce: `Effectue la division euclidienne de <b>${fr(a)}</b> par <b>${b}</b>.`, labels: ['Quotient :', 'Reste :'], answer: [q, r],
-        expl: `${fr(a)} = ${b} × ${q} + ${r} et ${r} &lt; ${b}. Vérification : ${b} × ${q} = ${fr(b * q)}, puis ${fr(b * q)} + ${r} = ${fr(a)}.` };
+        expl: `${fr(a)} = ${b} × ${q} + ${r} et ${r} &lt; ${b}. Vérification : ${b} × ${q} = ${fr(b * q)}, puis ${fr(b * q)} + ${r} = ${fr(a)}.` + Poser.div(a, b) };
     } },
   { id: 'egalite', nom: 'Reconnaître l’égalité de la division euclidienne', partie: 'I – Définition (r < b)',
     gen(l) {

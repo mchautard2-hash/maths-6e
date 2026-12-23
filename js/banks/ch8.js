@@ -11,7 +11,7 @@ BANKS[8] = [
       else { a = pick([ri(5, 60), dec(ri(10, 99), 1)]); b = dec(ri(101, 999), pick([2, 3])); op = '−'; if (b > a) a = r(a + Math.ceil(b)); }
       if (op === '−' && b > a) [a, b] = [b, a];
       const res = op === '+' ? r(a + b) : r(a - b);
-      return num(`Calcule : ${fr(a)} ${op} ${fr(b)}`, res, `On aligne les virgules (unités sous unités, dixièmes sous dixièmes…) et on complète par des zéros si besoin : ${op === '−' && !fr(a).includes(',') ? `${fr(a)} = ${fr(a)},000 ; ` : ''}${fr(a)} ${op} ${fr(b)} = ${fr(res)}.`, { show: fr(res) });
+      return num(`Calcule : ${fr(a)} ${op} ${fr(b)}`, res, `On aligne les virgules (unités sous unités, dixièmes sous dixièmes…) et on complète par des zéros si besoin : ${op === '−' && !fr(a).includes(',') ? `${fr(a)} = ${fr(a)},000 ; ` : ''}${fr(a)} ${op} ${fr(b)} = ${fr(res)}.` + Poser.addsub(a, b, op === '+' ? '+' : '-'), { show: fr(res) });
     } },
   { id: 'x10', nom: 'Multiplier par 10, 100, 1 000 ou par 0,1 ; 0,01 ; 0,001', partie: 'II.1 – Décaler la virgule',
     gen(l) {
@@ -45,11 +45,11 @@ BANKS[8] = [
     } },
   { id: 'div', nom: 'Diviser un décimal par un entier', partie: 'III – Division décimale',
     gen(l) {
-      if (l === 1) { const b = ri(2, 9); let m = ri(11, 99); if (m % 10 === 0) m++; const q = dec(m, 1), a = r(b * q); return num(`Calcule : ${fr(a)} ÷ ${b}`, q, `On pose la division ; on place la virgule au quotient dès qu'on abaisse le chiffre des dixièmes. Vérification : ${b} × ${fr(q)} = ${fr(a)}.`, { show: fr(q) }); }
-      if (l === 2) { const b = pick([4, 5, 8, 2]), n = ri(11, 99); if (n % b === 0) return this.gen(l); const q = r(n / b); return num(`Calcule le quotient exact : ${n} ÷ ${b}`, q, `On écrit ${n} = ${n},00… et on continue la division après la virgule : ${n} ÷ ${b} = ${fr(q)}.`, { show: fr(q) }); }
+      if (l === 1) { const b = ri(2, 9); let m = ri(11, 99); if (m % 10 === 0) m++; const q = dec(m, 1), a = r(b * q); return num(`Calcule : ${fr(a)} ÷ ${b}`, q, `On pose la division ; on place la virgule au quotient dès qu'on abaisse le chiffre des dixièmes. Vérification : ${b} × ${fr(q)} = ${fr(a)}.` + Poser.div(a, b, 1), { show: fr(q) }); }
+      if (l === 2) { const b = pick([4, 5, 8, 2]), n = ri(11, 99); if (n % b === 0) return this.gen(l); const q = r(n / b); return num(`Calcule le quotient exact : ${n} ÷ ${b}`, q, `On écrit ${n} = ${n},00… et on continue la division après la virgule : ${n} ÷ ${b} = ${fr(q)}.` + Poser.div(n, b, 3), { show: fr(q) }); }
       const b = pick([3, 6, 7, 9]), n = ri(10, 99); let red = b / U.gcd(n, b); while (red % 2 === 0) red /= 2; while (red % 5 === 0) red /= 5; if (red === 1) return this.gen(l);
       const q = Math.round(n * 100 / b) / 100; // arrondi au centième
-      return num(`La division ${n} ÷ ${b} ne s'arrête jamais. Donne la valeur approchée <b>arrondie au centième</b> du quotient.`, q, `On calcule trois chiffres après la virgule : ${n} ÷ ${b} ≈ ${fr(Math.floor(n * 1000 / b) / 1000)}… puis on arrondit au centième : ${fr(q, 2)}.`, { show: fr(q, 2) });
+      return num(`La division ${n} ÷ ${b} ne s'arrête jamais. Donne la valeur approchée <b>arrondie au centième</b> du quotient.`, q, `On calcule trois chiffres après la virgule : ${n} ÷ ${b} ≈ ${fr(Math.floor(n * 1000 / b) / 1000)}… puis on arrondit au centième : ${fr(q, 2)} (le chiffre des millièmes est ${Math.floor(n * 1000 / b) % 10}).` + Poser.div(n, b, 3), { show: fr(q, 2) });
     } },
   { id: 'problemes', nom: 'Problèmes et ordres de grandeur', partie: 'Problèmes',
     gen(l) {

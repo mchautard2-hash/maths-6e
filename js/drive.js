@@ -2,7 +2,7 @@
 // Si DRIVE_SYNC_URL est renseigné (script Apps Script, voir outils/drive-sync.gs),
 // le site lit les dossiers « Chapitre N … » du Drive : un chapitre dont le dossier
 // contient un cours en PDF devient disponible automatiquement.
-const DRIVE_SYNC_URL = '';
+const DRIVE_SYNC_URL = 'https://script.google.com/macros/s/AKfycbzi3AuxRvMu0Y4i1bO7jDaLs0biveklpcmOfh8BICZqc74T4qDZRpi9stNsf73QHspE/exec';
 const Drive = {
   num(name) { const m = name.match(/(?:chapitre|ch)\s*(\d+)/i); return m ? +m[1] : null; },
   interdit: /corrig|correction|professeur|prof\b|solution/i,

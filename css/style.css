@@ -86,3 +86,11 @@ figure.exo figcaption { font-size:13px; color:var(--mut); }
   .ct-t { font-size:22px; } .ct-ch { font-size:15px; } .carte .centre { min-height:0; padding:8px; }
   .term { border-bottom:1px dotted #000; } .bra svg { max-height:70px; width:auto; }
 }
+/* opérations posées */
+table.pose { border-collapse:collapse; margin:8px 0; font-size:17px; }
+table.pose td { width:22px; height:24px; border:1px solid #d2d2d2; text-align:center; position:relative; padding:0; color:var(--bleu); font-weight:700; }
+table.pose td.ru { border-bottom:2px solid var(--ink); }
+table.pose td.pl { border-left:2px solid var(--ink); }
+table.pose .vg { position:absolute; z-index:3; right:-3px; bottom:-4px; font-weight:700; color:var(--bleu); }
+table.pose sup.ret { color:#1a8a3a; font-size:10px; position:absolute; }
+table.pose sup.top { right:2px; top:1px; } table.pose sup.gauche { left:1px; top:3px; }
