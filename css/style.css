@@ -277,3 +277,6 @@ body[data-p] main { border-radius:0 0 14px 14px; }
 .rep-inline { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:8px; }
 .rep-inline input { font:inherit; font-size:17px; padding:4px 8px; border:2px solid var(--bleu); border-radius:8px; width:7em; }
 .rep-inline .btn.petit { padding:5px 12px; font-size:15px; }
+.msg.lui .txt { position:relative; padding-right:34px; }
+.lire { position:absolute; top:4px; right:4px; border:none; background:none; cursor:pointer; font-size:15px; opacity:.55; padding:2px; }
+.lire:hover, .lire:focus { opacity:1; }

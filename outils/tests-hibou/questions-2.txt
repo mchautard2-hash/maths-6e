@@ -1,0 +1,30 @@
+je n'arrive pas à faire les divisions posées|Poser une division|division
+c'est quoi la différence entre un multiple et un diviseur|Multiples et diviseurs
+comment on fait pour savoir si c'est divisible par 2|critères de divisibilité|Les critères
+explique moi les nombres décimaux|décimal|Partie entière
+le prof a parlé de sécantes je comprends pas|sécantes
+comment faire pour encadrer un nombre|Encadrer
+c'est quoi le symbole //|parallèles|Parallèles
+j'ai du mal avec les conversions|Convertir
+comment convertir des kg en g|Convertir
+une division euclidienne c'est quoi|division euclidienne
+combien de diagonales a un pentagone|5|diagonales|polygone
+qu'est ce qu'un nombre entier|entier|Chiffre|nombre
+comment on calcule le périmètre|périmètre|Pas|pas encore|compris
+c'est quoi un angle aigu|angle|pas|compris
+explique les priorités de calcul|priorité|calcul|compris
+24 x 15 =360|juste
+1,5 + 2,75 = 4,25|juste
+c'est juste 7 x 8 = 54 ?|56
+que vaut 5 au carré|25|carré|compris
+calcule la moitié de 3,6|1,8
+combien de dizaines dans 1 234|123
+quel est le chiffre des dixièmes dans 12,345|3
+écris 45 en lettres|quarante-cinq
+écris 71 en lettres|soixante-et-onze
+2 heures c'est combien de minutes|120|compris|heure
+je veux un exercice facile|Exercice
+un exercice sur les fractions|Fraction
+des exos de calcul mental|astucieusement|Calcul|Exercice
+fais moi un quiz sur le cercle|cercle|Cercle|Rayon|Vocabulaire
+j'ai compris|Que veux-tu|menu|Menu|Super
