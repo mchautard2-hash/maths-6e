@@ -42,20 +42,28 @@ const Poser = (() => {
     }
     return grid({ cols: n + 1, rows: 4, cells, small, rules: [[2, 1, n + 1]], commas: nd ? [1, 2, 3].map(r => [ni, r]) : [] });
   }
-  function mul(a, b) {
+  function mul(a, b) {   // avec les retenues : une ligne par chiffre du multiplicateur, puis celles de l'addition
     const [ea, da] = split(a), [eb, db] = split(b), A = +(ea + da), B = +(eb + db), k = da.length + db.length;
     const sa = ea + da, sb = eb + db, res = A * B, parts = [];
-    [...sb].reverse().forEach((ch, j) => { if (ch !== '0' || sb.length === 1) parts.push([+ch * A, j]); });
+    [...sb].reverse().forEach((ch, j) => { if (ch !== '0' || sb.length === 1) parts.push([+ch * A, j, +ch]); });
     const sres = k ? String(res).padStart(k + 1, '0') : String(res);
     const w = Math.max(sa.length, sb.length + 1, sres.length, ...parts.map(([p, j]) => String(p).length + j)) + 1;
-    const cells = [], rules = [[2, 0, w]], commas = [];
+    const digA = [...String(A)].map(Number), carry = [];
+    for (const [, , d] of parts) { const row = []; let c = 0; for (let i = digA.length - 1; i >= 0; i--) { const t = digA[i] * d + c; c = Math.floor(t / 10); if (c && i > 0) row.push([w - 1 - (digA.length - i), c]); } if (row.length) carry.push(row); }
+    const off = carry.length, cells = [], small = [], rules = [[off + 1, 0, w]], commas = [];
+    carry.forEach((row, r) => row.forEach(([c, v]) => small.push([c, r, String(v), 'mil'])));
     const put = (s, r) => [...s].reverse().forEach((ch, i) => cells.push([w - 1 - i, r, ch]));
-    put(sa, 1); put(sb, 2); cells.push([w - 1 - sb.length, 2, '×']);
-    if (da.length) commas.push([w - 1 - da.length, 1]); if (db.length) commas.push([w - 1 - db.length, 2]);
-    let row = 3;
-    if (parts.length > 1) { for (const [p, j] of parts) { put(String(p) + '0'.repeat(j), row); row++; } cells.push([0, row - 1, '+']); rules.push([row - 1, 0, w]); }
+    put(sa, off); put(sb, off + 1); cells.push([w - 1 - sb.length, off + 1, '×']);
+    if (da.length) commas.push([w - 1 - da.length, off]); if (db.length) commas.push([w - 1 - db.length, off + 1]);
+    let row = off + 2;
+    if (parts.length > 1) {
+      const first = row, lines = parts.map(([p, j]) => String(p) + '0'.repeat(j));
+      for (const s of lines) { put(s, row); row++; }
+      cells.push([0, row - 1, '+']); rules.push([row - 1, 0, w]);
+      let c = 0; for (let pos = 0; pos < w; pos++) { const t = lines.reduce((acc, s) => acc + (pos < s.length ? +s[s.length - 1 - pos] : 0), 0) + c; c = Math.floor(t / 10); if (c) small.push([w - 2 - pos, first, String(c), 'top']); }
+    }
     put(sres, row); if (k) commas.push([w - 1 - k, row]);
-    return grid({ cols: w, rows: row + 1, cells, rules, commas });
+    return grid({ cols: w, rows: row + 1, cells, small, rules, commas });
   }
   function div(a, b, ndec = 0) {
     const [ea, da] = split(a), nint = ea.length, Dg = [...ea + da];

@@ -34,6 +34,7 @@ const Quiz = {
   },
   check(val) {
     const { q } = this.s.cur;
+    if (Formats[q.type]) return Formats[q.type].check(q, val);
     if (q.type === 'qcm') return val === q.answer;
     if (q.type === 'num') {
       const x = U.parseNum(val); if (isNaN(x)) return null;
@@ -62,7 +63,8 @@ const Quiz = {
     const min = Math.floor((Date.now() - S.t0) / 60000);
     const stars = '★'.repeat(lvl) + '☆'.repeat(3 - lvl);
     let inp = '';
-    if (q.type === 'qcm') inp = `<div class="choices">${q.choices.map((c, i) => `<button class="choice" data-i="${i}">${c}</button>`).join('')}</div>`;
+    if (Formats[q.type]) inp = Formats[q.type].html(q);
+    else if (q.type === 'qcm') inp = `<div class="choices">${q.choices.map((c, i) => `<button class="choice" data-i="${i}">${c}</button>`).join('')}</div>`;
     else if (q.type === 'num' || q.type === 'text')
       inp = `<form class="ansform"><input id="ans" autocomplete="off" ${q.type === 'num' ? 'inputmode="decimal"' : ''} placeholder="Ta réponse" aria-label="Ta réponse">${q.unit ? `<span class="unit">${q.unit}</span>` : ''}<button class="btn">Valider</button></form>`;
     else if (q.type === 'multi')
@@ -79,18 +81,21 @@ const Quiz = {
       f.onsubmit = e => { e.preventDefault(); this.answer(q.type === 'multi' ? [...R.querySelectorAll('.m')].map(x => x.value) : R.querySelector('#ans').value); };
       const first = R.querySelector('input'); if (first) setTimeout(() => first.focus(), 50);
     }
+    if (Formats[q.type]) Formats[q.type].init(q, R, v => this.answer(v));
     R.querySelector('#stop').onclick = () => this.end();
     if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([R]);
   },
   flash(t) { const m = this.s.root.querySelector('#msg'); m.className = 'warn'; m.textContent = t; },
   feedback(ok, q, val) {
     const R = this.s.root;
-    R.querySelectorAll('button.choice, .ansform input, .ansform button').forEach(b => b.disabled = true);
+    R.querySelectorAll('button.choice, .ansform input, .ansform button, .qcard .etiq, .qcard #valider, .qcard #effacer').forEach(b => b.disabled = true);
+    R.querySelectorAll('.cible').forEach(c => c.onclick = null);
+    if (Formats[q.type]) Formats[q.type].reveal(q, R, val);
     if (q.type === 'qcm') R.querySelectorAll('.choice').forEach(b => {
       const c = q.choices[+b.dataset.i];
       if (c === q.answer) b.classList.add('good'); else if (c === val) b.classList.add('bad');
     });
-    const good = q.type === 'multi' ? q.labels.map((l, i) => `${l} ${U.fr(q.answer[i])}`).join(' ; ')
+    const good = Formats[q.type] ? Formats[q.type].good(q) : q.type === 'multi' ? q.labels.map((l, i) => `${l} ${U.fr(q.answer[i])}`).join(' ; ')
       : q.type === 'qcm' ? q.answer : (q.show || U.fr(Array.isArray(q.answer) ? q.answer[0] : q.answer)) + (q.unit ? ' ' + q.unit : '');
     const m = R.querySelector('#msg'), card = R.querySelector('.qcard');
     const svgp = R.querySelector('svg.parcours'); if (svgp) svgp.outerHTML = Parcours.carte(this.s);

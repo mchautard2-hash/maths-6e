@@ -201,3 +201,25 @@ svg.parcours .avatar { transition:transform .6s ease; }
 .secoue { animation:secoue .45s; } @keyframes secoue { 20%, 60% { transform:translateX(-7px); } 40%, 80% { transform:translateX(7px); } }
 .trophee { display:flex; gap:16px; align-items:center; } .trophee h2 { margin:0 0 4px; }
 @media (prefers-reduced-motion: reduce) { .confetti { display:none; } .secoue { animation:none; } }
+
+/* ---- formats de questions ---- */
+.consigne-f { font-size:14px; color:var(--mut); margin-bottom:8px; }
+.etiquettes { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+.etiq { font:inherit; font-size:17px; background:#fff; border:2px solid #8a8a8a; border-radius:10px; padding:6px 12px; cursor:pointer; color:var(--ink); position:relative; }
+.etiq:hover:not(:disabled) { border-color:var(--bleu); background:var(--clair); }
+.etiq:disabled { opacity:.45; cursor:default; }
+.etiq.pose { cursor:default; background:var(--clair); border-color:var(--bleu); }
+.zone-ordre { min-height:46px; border:2px dashed var(--bleu); border-radius:10px; padding:6px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+.zone-ordre .sep { font-weight:700; font-size:18px; }
+.paires { display:grid; grid-template-columns:1fr 1fr; gap:14px; } .paires .col { display:flex; flex-direction:column; gap:8px; }
+.paires .etiq.actif { background:#fff6d6; border-color:#b8860b; }
+.paires .etiq[data-num]:not([data-num=""])::after { content:attr(data-num); position:absolute; top:-8px; right:-8px; background:#1b2233; color:#fff; border-radius:50%; width:20px; height:20px; font-size:12px; display:grid; place-items:center; }
+.boites { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:6px 0; }
+.boite { border:2px solid var(--ligne); border-radius:10px; padding:6px 10px; min-height:60px; } .boite.b0 { border-color:#1d4f91; } .boite.b1 { border-color:#b0480a; }
+.etiq.t0 { border-color:#1d4f91; background:#eef4ff; } .etiq.t1 { border-color:#b0480a; background:#fff3e8; }
+.etiq.mini2 { font-size:14px; padding:2px 8px; cursor:default; }
+.etiq.good { outline:3px solid var(--ok); } .etiq.bad { outline:3px solid var(--ko); }
+svg.placer .cible { cursor:pointer; } svg.placer .cible:hover { fill:rgba(29,79,145,.08); }
+table.pose sup.mil { left:0; right:0; top:4px; font-size:12px; }
+.bra .def { font-size:13.5px; margin-top:4px; padding-top:3px; border-top:1px dotted var(--bc, #999); }
+@media print { .bra .def { font-size:9.5pt; } }

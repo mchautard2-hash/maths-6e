@@ -1,12 +1,12 @@
 CARTES[3] = {
   astuce: `Crochet = ça s’arrête ; parenthèse = ça continue. [AB], (AB), [AB)… je regarde de quel côté !`,
   branches: [
-    { t: '[[segment|Segment]] [AB]', h: `${FIG.segment}<div class="petit">il s’arrête en A et en B</div>` },
-    { t: '[[droite|Droite]] (AB)', h: `${FIG.droite}<div class="petit">elle ne s’arrête jamais</div>` },
+    { t: '[[segment|Segment]] [AB]', h: `${FIG.segment}<div class="petit">il s’arrête en A et en B</div><div class="def">sa [[longueur]] se note AB (sans crochets)</div>` },
+    { t: '[[droite|Droite]] (AB)', h: `${FIG.droite}<div class="petit">elle ne s’arrête jamais</div><div class="def">par deux points distincts passe une seule droite</div>` },
     { t: '[[demidroite|Demi-droite]] [AB)', h: `${FIG.demiDroite}<div class="petit">elle part de A, son [[origine]]</div>` },
     { t: '∈ ou ∉ ?', h: `<svg viewBox="0 0 200 40" width="200"><line x1="5" y1="20" x2="195" y2="20" stroke="#222" stroke-width="2"/><g stroke="#222" stroke-width="2"><line x1="40" y1="14" x2="40" y2="26"/><line x1="120" y1="14" x2="120" y2="26"/></g><path d="M76 15 l8 10 M84 15 l-8 10 M161 15 l8 10 M169 15 l-8 10" stroke="#c0392b" stroke-width="2"/><g font-size="12" text-anchor="middle"><text x="40" y="38">A</text><text x="80" y="38" fill="#c0392b">C</text><text x="120" y="38">B</text><text x="165" y="38" fill="#c0392b">E</text></g></svg><div class="exemple">C ∈ [AB] &nbsp; E ∉ [AB]</div><div class="petit">A, B, C, E sont [[alignes|alignés]]</div>` },
-    { t: '[[secantes|Sécantes]]', h: `${FIG.secantes}<div class="petit">elles se coupent en I, leur [[intersection|point d’intersection]]</div>` },
-    { t: '[[milieu|Milieu]]', h: `${FIG.memeLongueur}<div class="exemple">I ∈ [AB] et AI = IB</div><div class="petit">même [[codage]] = même [[longueur]]</div>` },
+    { t: '[[secantes|Sécantes]]', h: `${FIG.secantes}<div class="petit">elles se coupent en I, leur [[intersection|point d’intersection]]</div><div class="def">deux droites sécantes ont un seul point commun</div>` },
+    { t: '[[milieu|Milieu]]', h: `${FIG.memeLongueur}<div class="exemple">I ∈ [AB] et AI = IB</div><div class="petit">même [[codage]] = même [[longueur]]</div><div class="def">AB = 6 cm → AI = IB = 3 cm</div>` },
   ],
   glossaire: [
     { cle: 'point', mot: 'Point', def: 'Endroit précis du plan, représenté par une croix et nommé par une lettre majuscule.' },
