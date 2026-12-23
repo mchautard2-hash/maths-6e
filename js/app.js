@@ -30,10 +30,10 @@ function chapitre(n) {
   document.title = `Chapitre ${n} – ${c.titre}`;
   const head = `${fil([['Accueil', '#/'], [`Chapitre ${n}`]])}<div class="ch-head"><span class="ch-ico">${ICO.chap(n)}</span><h1><span class="nch">Chapitre ${n}</span><br>${c.titre}</h1></div>`;
   if (!dispo(c)) { $('#app').innerHTML = `${head}<p class="nd big">Ce chapitre n'est pas encore disponible.</p><p><a href="#/">← Revenir à la liste des chapitres</a></p>`; return; }
-  const fiches = (c.fiches || []).map(f => tuile(f[1], ICO.fiche, f[0], 'Fiche d’exercices du chapitre (Google Drive)', true)).join('');
+  const fiches = (c.fiches || []).map(f => tuile(f[1], ICO.fiche, f[0], 'Fiche d’exercices donnée en classe', true)).join('');
   $('#app').innerHTML = `${head}${motsCles(n)}
     <h2>Le cours et ses exercices</h2><div class="tuiles">
-      ${tuile(c.cours, ICO.cours, c.coursNom || 'Cours élève', 'Le cours à compléter en classe (Google Drive)', true)}
+      ${tuile(c.cours, ICO.cours, c.coursNom || 'Cours élève', 'Le cours à compléter en classe', true)}
       ${tuile(c.corrige, ICO.corrige, 'Cours corrigé', 'PDF à imprimer, réponses en bleu', true)}
       ${fiches}
       ${CARTES[n] ? tuile(`#/ch/${n}/carte`, ICO.carte, 'Carte mentale', 'L’essentiel du chapitre sur une page', false) : ''}
