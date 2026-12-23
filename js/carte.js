@@ -4,23 +4,43 @@ window.CARTES = window.CARTES || {};
 const Carte = {
   terme(n, html) {
     const g = CARTES[n].glossaire;
-    return html.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, k, t) => {
+    return html.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, k, t, off) => {
       const e = g.find(x => x.cle === k.trim()); if (!e) return t || k;
-      return `<span class="term" tabindex="0" data-k="${e.cle}">${t || e.mot}</span>`;
+      // mot du glossaire repris dans une phrase : minuscule, sauf en début de ligne
+      const debut = /(^|<br>|\.\s)\s*$/.test(html.slice(0, off));
+      const mot = t || (debut ? e.mot : e.mot.charAt(0).toLowerCase() + e.mot.slice(1));
+      return `<span class="term" tabindex="0" data-k="${e.cle}">${mot}</span>`;
     });
   },
   page(c) {
     const C = CARTES[c.n], R = h => this.terme(c.n, h);
     const pos = ['tl', 'tc', 'tr', 'ml', 'mr', 'bl', 'bc', 'br'];
     const six = C.branches.length <= 6, order = six ? ['tl', 'tr', 'ml', 'mr', 'bl', 'br'] : pos;
+    const hibou = `<svg class="hibou" viewBox="0 0 80 90" aria-hidden="true"><ellipse cx="40" cy="55" rx="28" ry="32" fill="#f4e3c4" stroke="#5a3e1b" stroke-width="2.5"/><ellipse cx="40" cy="62" rx="16" ry="20" fill="#fff7e8" stroke="#5a3e1b" stroke-width="1.5"/><path d="M16 30 L22 14 L32 26 M64 30 L58 14 L48 26" fill="#f4e3c4" stroke="#5a3e1b" stroke-width="2.5" stroke-linejoin="round"/><circle cx="29" cy="40" r="10" fill="#fff" stroke="#5a3e1b" stroke-width="2"/><circle cx="51" cy="40" r="10" fill="#fff" stroke="#5a3e1b" stroke-width="2"/><circle cx="31" cy="41" r="4" fill="#1b2233"/><circle cx="49" cy="41" r="4" fill="#1b2233"/><path d="M36 50 L40 57 L44 50 Z" fill="#e8a33a" stroke="#5a3e1b" stroke-width="1.5"/><path d="M18 72 q-6 -8 0 -18 M62 72 q6 -8 0 -18" fill="none" stroke="#5a3e1b" stroke-width="2"/><rect x="22" y="22" width="36" height="6" rx="1" fill="#1b2233"/><path d="M24 22 L40 14 L56 22" fill="#1b2233"/><path d="M56 23 v9" stroke="#e8a33a" stroke-width="2"/></svg>`;
     return `
       <h1 class="noprint">Carte mentale : ${c.titre}</h1>
       <p class="noprint consigne">Passe la souris sur les mots <span class="term demo">soulignés en pointillés</span> (ou touche-les sur une tablette) pour voir leur définition. <button class="btn petit" onclick="window.print()">Imprimer la carte (1 page)</button></p>
-      <div class="carte${six ? ' c6' : ''}">
-        <div class="centre"><div class="ct-ch">Chapitre ${c.n}</div><div class="ct-t">${c.titre}</div></div>
-        ${C.branches.map((b, i) => `<div class="bra ${order[i]}"><h3><span class="bn">${i + 1}</span> ${R(b.t)}</h3><div>${R(b.h)}</div></div>`).join('')}
+      <div class="carte fun${six ? ' c6' : ''}" id="carte">
+        <svg class="liens" id="liens" aria-hidden="true"></svg>
+        <div class="centre"><div class="eclat"><div class="ct-ch">Chapitre ${c.n}</div><div class="ct-t">${c.titre}</div></div></div>
+        ${C.branches.map((b, i) => `<div class="bra ${order[i]} c${i % 8}"><h3><span class="bn">${i + 1}</span> <span class="bt">${R(b.t)}</span></h3><div>${R(b.h)}</div></div>`).join('')}
+        ${C.astuce ? `<div class="astuce">${hibou}<div class="bulle"><b>Le conseil du hibou :</b> ${R(C.astuce)}</div></div>` : ''}
       </div>
       <p class="noprint"><a href="#/ch/${c.n}">← Retour au chapitre ${c.n}</a></p>`;
+  },
+  // traits courbes du centre vers chaque branche
+  liens() {
+    const box = document.getElementById('carte'), svg = document.getElementById('liens'); if (!box || !svg) return;
+    const B = box.getBoundingClientRect(), ce = box.querySelector('.centre').getBoundingClientRect();
+    const cx = ce.left + ce.width / 2 - B.left, cy = ce.top + ce.height / 2 - B.top;
+    svg.setAttribute('viewBox', `0 0 ${B.width} ${B.height}`); svg.setAttribute('width', B.width); svg.setAttribute('height', B.height);
+    let h = '';
+    box.querySelectorAll('.bra').forEach(el => {
+      const r = el.getBoundingClientRect(), x = r.left + r.width / 2 - B.left, y = r.top + r.height / 2 - B.top;
+      const mx = (cx + x) / 2 + (y - cy) * 0.15, my = (cy + y) / 2 - (x - cx) * 0.15;
+      h += `<path d="M${cx} ${cy} Q${mx} ${my} ${x} ${y}" />`;
+    });
+    svg.innerHTML = h;
   },
   // info-bulle unique, positionnée près du mot
   init() {

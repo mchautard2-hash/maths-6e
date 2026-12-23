@@ -1,4 +1,5 @@
 CARTES[5] = {
+  astuce: `Pas de petit carré (codage) ? Alors je n’ai pas le droit de dire que l’angle est droit, même s’il en a l’air !`,
   branches: [
     { t: '[[secantes|Droites sécantes]]', h: `${FIG.secantes}<br>Elles ont un seul point commun.` },
     { t: '[[perp|Droites perpendiculaires]]', h: `${FIG.angleDroit}<br>Deux droites sécantes qui forment un [[angledroit|angle droit]].<br>On note (d) ⊥ (d'). On vérifie avec l'[[equerre|équerre]].` },

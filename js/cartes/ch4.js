@@ -1,4 +1,5 @@
 CARTES[4] = {
+  astuce: `Le reste est toujours plus petit que le diviseur. Sinon, c’est que je peux encore en mettre un de plus !`,
   branches: [
     { t: '[[diveucl|Division euclidienne]]', h: `<table class="mini"><tr><td>52</td><td style="border-left:2px solid #222;border-bottom:2px solid #222">6</td></tr><tr><td>−48</td><td>8</td></tr><tr><td>4</td><td></td></tr></table>52 = 6 × 8 + 4 avec 4 &lt; 6.` },
     { t: 'Vocabulaire', h: `a = b × q + r avec r &lt; b<br>a : [[dividende]] ; b : [[diviseur]] ;<br>q : [[quotient]] ; r : [[reste]].` },

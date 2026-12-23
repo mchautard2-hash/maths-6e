@@ -1,4 +1,5 @@
 CARTES[1] = {
+  astuce: `Pour lire un grand nombre, je fais des paquets de 3 chiffres en partant de la droite !`,
   branches: [
     { t: 'Définition', h: `On écrit les nombres avec 10 [[chiffre|chiffres]] : 0, 1, 2, …, 9.<br>On regroupe par paquets de 10 et on range les chiffres en [[classe|classes]] de 3 :<table class="mini"><tr><th>milliards</th><th>millions</th><th>mille</th><th>unités</th></tr><tr><td>c d u</td><td>c d u</td><td>c d u</td><td>c d u</td></tr></table>` },
     { t: 'Écrire', h: `<b>En chiffres :</b> un espace entre chaque classe, en partant des unités : 45 712 542.<br><b>En lettres :</b> des traits d'union partout ; « mille » invariable ; « cent » et « vingt » prennent un s s'ils sont multipliés et non suivis d'un nombre (trois-cents, quatre-vingts mais trois-cent-six) ; million(s), milliard(s).` },

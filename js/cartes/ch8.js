@@ -1,4 +1,5 @@
 CARTES[8] = {
+  astuce: `Dans une multiplication, je compte les chiffres après la virgule dans les deux nombres : le résultat en a autant !`,
   branches: [
     { t: 'Addition et soustraction', h: `On pose en [[aligner|alignant les virgules]] (unités sous unités, dixièmes sous dixièmes…) et on complète par des zéros : 12 = 12,00.<br>18,2 + 5,96 = 24,16 ; 12 − 4,37 = 7,63.` },
     { t: '× 10 ; 100 ; 1 000', h: `On décale la virgule de 1, 2 ou 3 rangs vers la <b>droite</b> (le nombre devient plus grand) :<br>2,75 × 10 = 27,5 ; 0,12 × 1 000 = 120.` },

@@ -1,4 +1,5 @@
 CARTES[7] = {
+  astuce: `Le diamètre, c’est 2 rayons mis bout à bout : d = 2 × r.`,
   branches: [
     { t: '[[cercle|Le cercle]]', h: `${FIG.cercle}<br>Tous les points à la distance r du [[centre]] O. Si M est sur le cercle, OM = r.` },
     { t: 'Vocabulaire du cercle', h: `[[rayon]] : relie le centre à un point du cercle ;<br>[[corde]] : relie deux points du cercle ;<br>[[diametre|diamètre]] : corde qui passe par le centre ;<br>[[arc]] : portion de cercle.<br><b>d = 2 × r</b> et <b>r = d ÷ 2</b>.` },

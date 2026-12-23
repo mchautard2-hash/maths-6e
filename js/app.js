@@ -84,6 +84,7 @@ function carte(n) {
   const c = CHAPITRES.find(x => x.n === n); if (!c || !dispo(c) || !CARTES[n]) return chapitre(n);
   document.title = `Carte mentale – ${c.titre}`;
   $('#app').innerHTML = fil([['Accueil', '#/'], [`Chapitre ${n}`, `#/ch/${n}`], ['Carte mentale']]) + Carte.page(c);
+  requestAnimationFrame(() => Carte.liens());
 }
 function route() {
   const h = location.hash.replace(/^#\/?/, '').split('/');
@@ -92,6 +93,8 @@ function route() {
   menu();
 }
 window.addEventListener('hashchange', route);
+window.addEventListener('resize', () => Carte.liens());
+window.addEventListener('beforeprint', () => setTimeout(() => Carte.liens(), 0));
 window.addEventListener('DOMContentLoaded', () => {
   Carte.init(); route();
   Drive.charger().then(() => { if (!/quiz/.test(location.hash)) route(); });

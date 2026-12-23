@@ -1,4 +1,5 @@
 CARTES[6] = {
+  astuce: `8,7 est plus grand que 8,65 : je compare chiffre par chiffre, pas le « nombre de chiffres » !`,
   branches: [
     { t: '[[fracdec|Fractions décimales]]', h: `Dénominateur 10, 100, 1 000…<br>{56/10} se lit « cinquante-six dixièmes ».<br>10 dixièmes = 1 unité ; 10 centièmes = 1 dixième ; 10 millièmes = 1 centième.`.replace(/\{(\d+)\/(\d+)\}/g, '<span class="frac"><span>$1</span><span>$2</span></span>') },
     { t: '[[decimal|Nombre décimal]]', h: `Il peut s'écrire avec une fraction décimale : 7,21 = <span class="frac"><span>721</span><span>100</span></span>.<br>7,21 = 7 + 0,21 : [[pentiere|partie entière]] 7, [[pdecimale|partie décimale]] 0,21.<br>On supprime les [[zeros|zéros inutiles]] : 00158,5 = 158,5 ; 25,410 = 25,41.` },

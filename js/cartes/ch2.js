@@ -1,4 +1,5 @@
 CARTES[2] = {
+  astuce: `Avant de poser un calcul, je cherche un ordre de grandeur : il me dira si mon résultat est cohérent.`,
   branches: [
     { t: 'Addition', h: `24 + 36 = 60 : 24 et 36 sont les [[terme|termes]], 60 est la [[somme]].<br>[[r1|Règle 1]] : on peut changer l'ordre des termes et les regrouper : 13 + 34 + 7 + 26 = (13 + 7) + (34 + 26) = 80.` },
     { t: 'Soustraction', h: `27 − 5 = 22 : 22 est la [[difference|différence]] de 27 et 5.<br>On ne peut <b>pas</b> changer l'ordre : on écrit le terme le plus grand en premier.<br>Une soustraction est une addition à trou : 5 + … = 27.` },

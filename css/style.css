@@ -129,3 +129,36 @@ a.chap-item:hover, a.chap-item:focus { border-color:var(--bleu); background:var(
 .doc-view { position:relative; margin:12px 0; border:1.5px solid var(--ligne); }
 .doc-view iframe { display:block; width:100%; height:80vh; min-height:520px; border:0; }
 .doc-cache { position:absolute; top:0; right:0; width:64px; height:56px; background:#fff; }
+
+/* ---- carte mentale « fun » ---- */
+.carte.fun { position:relative; gap:18px; padding:10px; background:
+  radial-gradient(circle, #e7ecf5 1.2px, transparent 1.3px) 0 0/18px 18px; border-radius:10px; }
+.carte.fun .liens { position:absolute; inset:0; pointer-events:none; z-index:0; }
+.carte.fun .liens path { fill:none; stroke:#9fb3d6; stroke-width:4; stroke-linecap:round; stroke-dasharray:2 9; }
+.carte.fun .bra { position:relative; z-index:1; border:2.5px solid var(--bc); background:var(--bg); border-radius:14px 18px 12px 16px; box-shadow:4px 4px 0 var(--bc); transform:rotate(var(--rot, -0.8deg)); transition:transform .15s; }
+.carte.fun .bra:nth-child(even) { --rot:0.9deg; }
+.carte.fun .bra:hover { transform:rotate(0) scale(1.02); }
+.carte.fun .bra h3 { border-bottom:2px dashed var(--bc); color:var(--bc); font-size:17px; }
+.carte.fun .bn { background:var(--bc); color:#fff; border-color:var(--bc); width:26px; height:26px; font-size:14px; }
+.carte.fun .c0 { --bc:#1d4f91; --bg:#eef4ff; } .carte.fun .c1 { --bc:#b0480a; --bg:#fff3e8; }
+.carte.fun .c2 { --bc:#1e7a3c; --bg:#ecf8ef; } .carte.fun .c3 { --bc:#8a2b8f; --bg:#f8edf9; }
+.carte.fun .c4 { --bc:#a3122a; --bg:#fdeef0; } .carte.fun .c5 { --bc:#0f6e7a; --bg:#e8f7f8; }
+.carte.fun .c6 { --bc:#6b5a00; --bg:#fdf8dc; } .carte.fun .c7 { --bc:#3d3d9e; --bg:#efeffc; }
+.carte.fun .centre { border:0; background:none; z-index:1; padding:0; }
+.carte.fun .eclat { background:#ffd54a; color:#1b2233; padding:34px 30px; text-align:center;
+  clip-path:polygon(50% 0%,61% 12%,76% 4%,79% 20%,95% 18%,89% 34%,100% 45%,89% 56%,96% 72%,80% 73%,77% 90%,62% 83%,50% 100%,38% 83%,23% 90%,20% 73%,4% 72%,11% 56%,0% 45%,11% 34%,5% 18%,21% 20%,24% 4%,39% 12%); min-width:230px; }
+.carte.fun .ct-t { font-size:23px; } .carte.fun .ct-ch { color:#5a4500; font-weight:700; }
+.carte.fun .astuce { grid-column:1 / -1; display:flex; align-items:center; gap:12px; z-index:1; }
+.hibou { width:70px; height:78px; flex:none; }
+.bulle { position:relative; background:#fff; border:2.5px solid #5a3e1b; border-radius:16px; padding:8px 14px; font-size:15px; }
+.bulle::before { content:''; position:absolute; left:-12px; top:50%; border:6px solid transparent; border-right:8px solid #5a3e1b; transform:translateY(-50%); }
+@media (max-width:760px) { .carte.fun .bra { transform:none; } .carte.fun .liens { display:none; } }
+@media print {
+  .carte.fun { background:none; height:auto; min-height:0; grid-template-rows:none; gap:7px; padding:0; }
+  .carte.fun .bra { font-size:12.5px; padding:5px 8px; } .carte.fun .bra h3 { font-size:14px; margin-bottom:3px; } .carte.fun .eclat { padding:18px 16px; min-width:0; } .carte.fun .ct-t { font-size:19px; }
+  .carte.fun .bra { box-shadow:2px 2px 0 #000; border-color:#000; background:#fff; transform:none; }
+  .carte.fun .bra h3, .carte.fun .bn { color:#000; border-color:#000; } .carte.fun .bn { background:#fff; }
+  .carte.fun .liens { display:none; }
+  .carte.fun .eclat { background:#fff; outline:none; } .carte.fun .centre { border:3px double #000; border-radius:50%; }
+  .carte.fun .astuce { break-inside:avoid; } .hibou { width:46px; height:52px; } .bulle { font-size:11px; padding:4px 10px; }
+}

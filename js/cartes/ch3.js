@@ -1,4 +1,5 @@
 CARTES[3] = {
+  astuce: `Crochet = ça s’arrête ; parenthèse = ça continue. [AB], (AB), [AB)… je regarde de quel côté !`,
   branches: [
     { t: 'Point', h: `Un [[point]] se représente par une croix et se nomme par une lettre majuscule : ×A.<br>Deux points [[distinct|distincts]] ne sont pas au même endroit.` },
     { t: '[[segment|Segment]] [AB]', h: `${FIG.segment}<br>Il s'arrête en A et en B (ses extrémités). Notation : [AB] ou [BA]. Sa [[longueur]] se note AB.` },
