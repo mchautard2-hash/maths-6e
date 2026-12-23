@@ -45,7 +45,6 @@ const MATHIX = {
   1: [['https://www.mathix.org/nombre_en_lettres/index.html', '✍️', 'Écrire les nombres en lettres', 'Remplis des chèques : 4 niveaux, ta réponse est vérifiée']],
   2: [['https://mathix.org/mathador', '🎯', 'Mathadorix', 'Atteins un nombre cible avec + − × ÷ : du calcul mental en jeu'],
       ['https://www.mathix.org/course-produit/', '🏎️', 'Course au produit', 'Une course de voitures où il faut connaître ses tables de multiplication']],
-  3: [['https://edugeotrace.forge.apps.education.fr/app.html', '📐', 'ÉduGéotrace : la trousse numérique', 'Règle, équerre, compas à manipuler au doigt ou à la souris : refais les tracés du cours (points, droites, segments, demi-droites) sans papier. Gratuit, sans compte']],
   4: [['https://mathix.org/rullo_produit', '🧩', 'Rullo produit', 'Un casse-tête où les critères de divisibilité sont la clé'],
       ['https://mathix.org/labydiv2', '🌀', 'Labyrinthe de la divisibilité', 'Sors du labyrinthe grâce aux critères de divisibilité par 2, 3, 4, 5 et 9 (sur ordinateur : il se joue avec les flèches du clavier)']],
   5: [['https://mathix.org/permis_equerre/', '📐', 'Passer le permis équerre', 'Tracer des perpendiculaires et des parallèles avec méthode, puis obtenir son permis']],
@@ -54,12 +53,10 @@ const MATHIX = {
   7: [['https://mathix.org/mots-croises/', '🔤', 'Mots croisés de géométrie', 'Grille « vocabulaire de géométrie » : rayon, diamètre, centre, triangles rectangle, isocèle, équilatéral…']],
   8: [['https://www.mathix.org/division_assistee/', '➗', 'Division assistée', 'Pose une division décimale pas à pas : chaque chiffre est vérifié (5 niveaux)'],
       ['https://mathix.org/calcul_mental_nombres_maudits/', '🧙', 'Les nombres maudits', 'Calcul mental sur les décimaux : choisis le niveau « 6e Initiation »']],
-  9: [['https://edugeotrace.forge.apps.education.fr/app.html', '📐', 'ÉduGéotrace : la trousse numérique', 'Trace la médiatrice d’un segment à la règle et au compas, comme sur ta feuille, au doigt ou à la souris']],
   10: [['https://mathix.org/fraction', '🍰', 'Construis les fractions', 'Assemble des parts de disque (demis, tiers, quarts…) pour représenter chaque fraction, niveau après niveau'],
        ['https://mathix.org/regle_fraction', '📏', 'Mesurer avec une règle en fractions', 'Mesure des segments avec des règles graduées en demis, tiers, quarts…']],
   11: [['https://mathix.org/permis_rapporteur/', '📐', 'Passer le permis rapporteur', 'Mesurer et construire des angles avec précision, puis obtenir son permis']],
-  13: [['https://mathix.org/transformation', '🦋', 'Construire le symétrique', 'Choisis « Symétrie axiale » dans le menu, trace le symétrique sur papier quadrillé, puis clique sur « Dessiner la solution » pour vérifier'],
-       ['https://edugeotrace.forge.apps.education.fr/app.html', '📐', 'ÉduGéotrace : la trousse numérique', 'Construis le symétrique d’une figure avec la règle, l’équerre et le compas virtuels']],
+  13: [['https://mathix.org/transformation', '🦋', 'Construire le symétrique', 'Choisis « Symétrie axiale » dans le menu, trace le symétrique sur papier quadrillé, puis clique sur « Dessiner la solution » pour vérifier']],
   15: [['https://mathix.org/conversion/', '📊', 'Le tableau de conversion', 'Place une longueur dans le tableau et vois où va la virgule']],
   17: [['https://mathix.org/puzzle-zukei', '🔷', 'Zukei : trouve les quadrilatères', 'Retrouve carrés, rectangles, losanges… cachés dans une grille de points (43 niveaux)']],
   18: [['https://mathix.org/perimaire', '🃏', 'Périmaire', 'Un jeu de cartes (IREM de Basse-Normandie) contre l’ordinateur pour ne plus confondre aire et périmètre']],
@@ -95,7 +92,7 @@ function chapitre(n) {
     ${BANKS[n] ? `<a class="tuile large" href="#/ch/${n}/quiz"><span class="t-ico">${ICO.revision}</span><span><span class="t-tit">Révision interactive</span><span class="t-txt">Environ 24 questions (40 minutes au plus), corrigées une à une avec une explication. La difficulté s’adapte à tes réponses et un bilan par compétence est donné à la fin.</span></span><span class="t-go">Commencer →</span></a>` : `<p class="nd">La révision interactive de ce chapitre sera bientôt disponible.</p>`}
     </section>
     ${MATHIX[n] ? `<section class="partie p-jeux"><h2><span class="p-num">3</span> S’entraîner en jouant</h2>
-      <p class="p-intro">Des exercices, des jeux et des outils interactifs repérés sur le site Mathix, choisis pour ce chapitre. Ils s’ouvrent dans un nouvel onglet.</p><div class="tuiles">
+      <p class="p-intro">Des exercices et des jeux interactifs repérés sur le site Mathix, choisis pour ce chapitre. Ils s’ouvrent dans un nouvel onglet.</p><div class="tuiles">
       ${MATHIX[n].map(m => tuile(m[0], `<span aria-hidden="true" style="font-size:28px">${m[1]}</span>`, m[2], m[3], true)).join('')}
     </div></section>` : ''}
     <section class="partie p-hibou"><h2><span class="p-num">${MATHIX[n] ? 4 : 3}</span> Besoin d’aide ? Le hibou des maths</h2><div class="tuiles">
