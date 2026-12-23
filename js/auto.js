@@ -803,11 +803,11 @@ const Auto = (() => {
     const ids = (CONSEILS[n] || []).filter(id => TH[id]); if (!ids.length || !ouvert(n)) return page();
     stop(); document.title = `Automatismes du chapitre ${n}`;
     const d = ST.lire(), G = Object.fromEntries(ids.map(id => [id, gensCh(id, n)]));
-    $('#app').innerHTML = `${fil([['Accueil', '#/'], [`Chapitre ${n}`, `#/ch/${n}`], ['Automatismes']])}
+    $('#app').innerHTML = `${fil([['Accueil', '#/'], ['Automatismes', '#/automatismes'], [`Chapitre ${n}`]])}
       <div class="ch-head"><span class="ch-ico">${ICO.chap(n)}</span><h1>Automatismes du chapitre ${n}<br><span class="sous">${nomCh(n)}</span></h1></div>
       <button class="btn au-gros" id="au-mel">C’est parti ! <span>10 questions, sans chrono</span></button>
       ${ids.length > 1 ? `<h2>Ou travaille un seul thème</h2><div class="au-un">${ids.map(id => { const e = etoiles(points(d, id)); return `<button data-id="${id}"><span class="au-th-ico">${TH[id].ico}</span><b>${TH[id].nom}</b><span class="au-et">${'★'.repeat(e)}<i>${'☆'.repeat(3 - e)}</i></span></button>`; }).join('')}</div>` : ''}
-      <p class="rangee"><a class="btn ghost" href="#/ch/${n}">← Chapitre ${n}</a> <a class="btn ghost" href="#/automatismes">⚡ Tous les automatismes</a></p>`;
+      <p class="rangee"><a class="btn ghost" href="#/automatismes">⚡ Tous les automatismes</a></p>`;
     $('#au-mel').onclick = () => lancer('libre', ids, { max: 10, g: G, ch: n });
     $('#app').querySelectorAll('.au-un button').forEach(b => b.onclick = () => lancer('libre', [b.dataset.id], { max: 10, g: G, ch: n }));
   }
@@ -874,7 +874,7 @@ const Auto = (() => {
     if (mode === 'jour') { const j = new Date(), s = j.getFullYear() * 10000 + (j.getMonth() + 1) * 100 + j.getDate(); L = avecGraine(s, () => shuffle(themesVus(true)).slice(0, 10).map(i => generer(i, pick(vus(i, true))))); }
     const max = mode === 'libre' ? opt.max || Infinity : 10, fini = max !== Infinity;
     P = { mode, ids, opt, L, vus: deja, i: 0, res: [], serie: 0, max, chrono: mode !== 'libre' || !!opt.chrono };
-    $('#app').innerHTML = `${opt.ch ? fil([['Accueil', '#/'], [`Chapitre ${opt.ch}`, `#/ch/${opt.ch}`], ['Automatismes', `#/automatismes/${opt.ch}`], ['Entraînement']]) : fil([['Accueil', '#/'], ['Automatismes', '#/automatismes'], [{ course: 'Course aux nombres', jour: 'Défi du jour', libre: 'Entraînement' }[mode]]])}
+    $('#app').innerHTML = `${opt.ch ? fil([['Accueil', '#/'], ['Automatismes', '#/automatismes'], [`Chapitre ${opt.ch}`, `#/automatismes/${opt.ch}`], ['Entraînement']]) : fil([['Accueil', '#/'], ['Automatismes', '#/automatismes'], [{ course: 'Course aux nombres', jour: 'Défi du jour', libre: 'Entraînement' }[mode]]])}
       <div class="au-jeu">
         <div class="au-haut"><span id="au-info"></span><span id="au-serie" class="au-serie"></span><button class="lien" id="au-stop">✖ ${fini ? 'Arrêter' : 'Terminer'}</button></div>
         <div class="au-points" id="au-points">${fini ? Array.from({ length: max }, (_, k) => `<span data-k="${k}"></span>`).join('') : ''}</div>
@@ -982,7 +982,7 @@ const Auto = (() => {
     const msg = !n ? 'Tu n’as répondu à aucune question.' : ok === n ? '🏆 Parfait ! Sans faute !' : ok / n >= 0.7 ? '👍 Très bien ! Regarde la correction de tes erreurs.' : ok / n >= 0.4 ? '💪 C’est un bon début. Lis bien les corrections, puis rejoue.' : '🌱 Pas facile ! Lis les corrections, puis entraîne-toi sans chrono.';
     const ko = p.res.filter(x => !x.ok), bons = p.res.filter(x => x.ok), faibles = [...new Set(ko.map(x => x.q.th))];
     const ligne = x => `<li class="${x.ok ? 'ok' : 'ko'}"><div class="au-c-q">${x.q.e}</div>${x.q.fig ? `<div class="au-fig petit">${x.q.fig}</div>` : ''}<div>Bonne réponse : <b>${affiche(x.q)}</b>${x.ok ? '' : ` · ta réponse : ${x.v === null ? `<i>${x.passe ? 'passée' : 'temps écoulé'}</i>` : x.q.c ? x.v : esc(x.v)}`}</div><div class="au-expl">${!x.ok && x.v !== null && !x.q.t && diag(x.q, x.v) ? `🔎 ${diag(x.q, x.v)}<br>` : ''}💡 ${x.q.x}</div></li>`;
-    $('#app').innerHTML = `${(p.opt.ch ? fil([['Accueil', '#/'], [`Chapitre ${p.opt.ch}`, `#/ch/${p.opt.ch}`], ['Automatismes', `#/automatismes/${p.opt.ch}`], ['Résultat']]) : fil([['Accueil', '#/'], ['Automatismes', '#/automatismes'], ['Résultat']]))}
+    $('#app').innerHTML = `${(p.opt.ch ? fil([['Accueil', '#/'], ['Automatismes', '#/automatismes'], [`Chapitre ${p.opt.ch}`, `#/automatismes/${p.opt.ch}`], ['Résultat']]) : fil([['Accueil', '#/'], ['Automatismes', '#/automatismes'], ['Résultat']]))}
       <div class="au-fin ${top ? 'au-gagne' : ''}">
       ${top ? `<div class="au-confettis" aria-hidden="true">${Array.from({ length: 24 }, (_, i) => `<i style="left:${(i * 41) % 100}%;background:${['#f8dc4a', '#f39237', '#3f9d5a', '#2f62b8', '#c2417c'][i % 5]};animation-delay:${(i % 8) * 0.12}s"></i>`).join('')}</div>` : ''}
       ${top ? `<div class="au-fin-h">${hibouSVG}</div>` : ''}

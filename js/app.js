@@ -63,44 +63,30 @@ const MATHIX = {
       ['https://www.mathix.org/nombre_en_lettres/index.html', '✍️', 'Écrire les nombres en lettres', 'Remplis des chèques : 4 niveaux, ta réponse est vérifiée']],
   2: [['https://juliettehernando.com/dessins-caches.php', '🖼️', 'Les dessins cachés', 'Tables, divisions, soustractions : chaque bonne réponse dévoile un morceau d’illustration <i>(J. Hernando)</i>'],
       ['https://juliettehernando.com/jeu-coffres-partage.php', '💎', 'Les coffres du partage', '6 problèmes de partage à résoudre avec des schémas en barres <i>(J. Hernando)</i>'],
-      ['https://mathix.org/mathador', '🎯', 'Mathadorix', 'Atteins un nombre cible avec + − × ÷ : du calcul mental en jeu'],
-      ['https://www.mathix.org/course-produit/', '🏎️', 'Course au produit', 'Une course de voitures où il faut connaître ses tables de multiplication']],
+      ['https://mathix.org/mathador', '🎯', 'Mathadorix', 'Atteins un nombre cible avec + − × ÷ : du calcul mental en jeu']],
   4: [['https://juliettehernando.com/jeu-gare-colis-egares.php', '🚂', 'La gare des colis égarés', '8 défis : trouve le quotient et le reste pour remplir les wagons <i>(J. Hernando)</i>'],
       ['https://juliettehernando.com/jeu-mino-maths.php', '👾', 'Mino-Maths', 'Traverse 5 labyrinthes en suivant les multiples ou les diviseurs <i>(J. Hernando)</i>'],
-      ['https://mathix.org/rullo_produit', '🧩', 'Rullo produit', 'Un casse-tête où les critères de divisibilité sont la clé'],
-      ['https://mathix.org/labydiv2', '🌀', 'Labyrinthe de la divisibilité', 'Sors du labyrinthe grâce aux critères de divisibilité par 2, 3, 4, 5 et 9 (sur ordinateur : il se joue avec les flèches du clavier)'],
-      ['https://view.genially.com/603793f022f12e0dabcdd8b3', '🍬', 'Divisions euclidiennes', 'Vocabulaire, égalités à compléter, questions flash et problèmes de partage <i>(Genially de Juliette Hernando)</i>'],
-      ['https://sites.google.com/view/mathfournel/6e/chapitres-6e/division', '🐠', 'Jeux sur la division', 'Problèmes, multiples et diviseurs : descends jusqu’à « Pour réviser à la maison » <i>(R. Fournel)</i>']],
+      ['https://mathix.org/rullo_produit', '🧩', 'Rullo produit', 'Un casse-tête où les critères de divisibilité sont la clé']],
   5: [['https://mathix.org/permis_equerre/', '📐', 'Passer le permis équerre', 'Tracer des perpendiculaires et des parallèles avec méthode, puis obtenir son permis'],
       ['https://sites.google.com/view/mathfournel/6e/chapitres-6e/parall%C3%A8les-perpendiculaires-1', '🛤️', 'Position des droites', 'Reconnaître des droites parallèles ou perpendiculaires : descends jusqu’à « Pour réviser à la maison » <i>(R. Fournel)</i>']],
   6: [['https://juliettehernando.com/jeu-metro-decimaux.php', '🚇', 'Le métro des décimaux', 'Place les stations sur la droite graduée, en dixièmes puis en centièmes <i>(J. Hernando)</i>'],
-      ['https://juliettehernando.com/jeu-traces-secrets.php', '✨', 'Les tracés secrets (décimaux)', 'Place des décimaux sur des droites graduées pour faire apparaître un dessin <i>(J. Hernando)</i>'],
       ['https://www.mathix.org/differentes_ecritures_nombres/', '🔢', 'Différentes écritures d’un nombre', 'Fraction décimale, décomposition, partie entière et partie décimale : à toi de les écrire'],
-      ['https://mathix.org/arrondi', '🎯', 'Arrondir un nombre', '10 questions d’arrondi corrigées'],
       ['https://view.genially.com/60632642bfdb130d23f3803c', '↔️', 'Repérer, comparer, ranger, encadrer', 'Compare des décimaux avec &lt;, &gt; ou =, range-les et repère-les <i>(Genially de Juliette Hernando)</i>']],
   7: [['https://juliettehernando.com/jeu-programmes-construction.php', '⭕', 'Reproduction de figures', 'Reproduis des figures faites de cercles et de demi-cercles : ton tracé est vérifié <i>(J. Hernando)</i>'],
       ['https://mathix.org/mots-croises/', '🔤', 'Mots croisés de géométrie', 'Grille « vocabulaire de géométrie » : rayon, diamètre, centre, triangles rectangle, isocèle, équilatéral…'],
-      ['https://view.genially.com/606eb7bcb483a40d16035a3e', '🔷', 'Polygones', 'Vocabulaire et origine des noms, reconnaître un polygone, quiz <i>(R. Fournel)</i>'],
-      ['https://sites.google.com/view/mathfournel/6e/chapitres-6e/triangles-particuliers', '🔺', 'Triangles particuliers', 'Vocabulaire et constructions : descends jusqu’à « Pour réviser à la maison » <i>(R. Fournel)</i>']],
+      ['https://view.genially.com/606eb7bcb483a40d16035a3e', '🔷', 'Polygones', 'Vocabulaire et origine des noms, reconnaître un polygone, quiz <i>(R. Fournel)</i>']],
   8: [['https://juliettehernando.com/jeu-marche-magiciens.php', '🔮', 'Le marché des magiciens', '8 additions de décimaux à calculer de tête <i>(J. Hernando)</i>'],
-      ['https://juliettehernando.com/jeu-aiguillages-du-sommet.php', '🚠', 'Les aiguillages du sommet', '12 calculs et problèmes sur les entiers et les décimaux, avec des indices <i>(J. Hernando)</i>'],
       ['https://www.mathix.org/division_assistee/', '➗', 'Division assistée', 'Pose une division décimale pas à pas : chaque chiffre est vérifié (5 niveaux)'],
-      ['https://mathix.org/calcul_mental_nombres_maudits/', '🧙', 'Les nombres maudits', 'Calcul mental sur les décimaux : choisis le niveau « 6e Initiation »'],
-      ['https://view.genially.com/5f3fd2c9c529860d7914ce78', '➕', 'Additions et soustractions de décimaux', 'Retrouve les opérations bien posées, puis entraîne-toi aux compléments <i>(Genially de Juliette Hernando)</i>'],
       ['https://sites.google.com/view/mathfournel/6e/chapitres-6e/multiplications', '✖️', 'Jeux de multiplications', 'Multiplier des décimaux, multiplier par 10, 100 ou 0,1 : descends jusqu’à « Pour réviser à la maison » <i>(R. Fournel)</i>']],
   10: [['https://juliettehernando.com/jeu-nurserie-dragons.php', '🐉', 'La nurserie des dragons', 'Prends une fraction d’une quantité pour nourrir les dragonneaux <i>(J. Hernando)</i>'],
       ['https://juliettehernando.com/jeu-banquet-ecureuils.php', '🐿️', 'Le banquet des écureuils', 'Additionne et soustrais des fractions de même dénominateur <i>(J. Hernando)</i>'],
-      ['https://mathix.org/fraction', '🍰', 'Construis les fractions', 'Assemble des parts de disque (demis, tiers, quarts…) pour représenter chaque fraction, niveau après niveau'],
-       ['https://mathix.org/regle_fraction', '📏', 'Mesurer avec une règle en fractions', 'Mesure des segments avec des règles graduées en demis, tiers, quarts…'],
-      ['https://view.genially.com/5f48f021ab36c80d598909e1', '🧁', 'Fractions et partages', 'Aide à préparer un anniversaire en calculant des parts de gâteaux et de donuts <i>(Genially de Juliette Hernando)</i>'],
-      ['https://view.genially.com/6256ba374bcab5001278af7d', '🏆', 'Les 3 épreuves des fractions', 'Écrire des fractions, trouver la partie coloriée, colorier le bon nombre de cases <i>(R. Fournel)</i>']],
+      ['https://mathix.org/fraction', '🍰', 'Construis les fractions', 'Assemble des parts de disque (demis, tiers, quarts…) pour représenter chaque fraction, niveau après niveau']],
   11: [['https://juliettehernando.com/jeu-phare-angles.php', '🗼', 'Le phare des angles', '10 défis : construis un angle, puis lis une mesure sur le rapporteur <i>(J. Hernando)</i>'],
       ['https://mathix.org/permis_rapporteur/', '📐', 'Passer le permis rapporteur', 'Mesurer et construire des angles avec précision, puis obtenir son permis'],
       ['https://view.genially.com/5fb17d13adefec0d0e85ac68', '👀', 'Angles : vocabulaire et mesures', 'Reconnais les angles, estime des mesures à vue d’œil, utilise le rapporteur <i>(Genially de Juliette Hernando)</i>']],
   13: [['https://juliettehernando.com/jeu-jardin-reflets.php', '⛲', 'Le jardin des reflets', 'Place et oriente les statues par symétrie axiale <i>(J. Hernando)</i>'],
       ['https://mathix.org/transformation', '🦋', 'Construire le symétrique', 'Choisis « Symétrie axiale » dans le menu, trace le symétrique sur papier quadrillé, puis clique sur « Dessiner la solution » pour vérifier'],
-      ['https://view.genially.com/5f3fd323c529860d7914ce7c', '🗡️', 'Symétrie axiale', 'Place le symétrique d’un point ou d’une figure, avec et sans quadrillage <i>(Genially de Juliette Hernando)</i>'],
-      ['https://view.genially.com/601db4aca198a90d2050c91a', '🔍', 'Le jeu des 7 erreurs', 'Entoure les 7 erreurs de la symétrie axiale. La symétrie centrale, c’est pour la 5e <i>(R. Fournel)</i>']],
+      ['https://view.genially.com/5f3fd323c529860d7914ce7c', '🗡️', 'Symétrie axiale', 'Place le symétrique d’un point ou d’une figure, avec et sans quadrillage <i>(Genially de Juliette Hernando)</i>']],
   15: [['https://juliettehernando.com/jeu-chantier-baleines.php', '🐋', 'Le chantier des baleines', '10 défis sur la longueur d’un cercle et le périmètre <i>(J. Hernando)</i>'],
       ['https://mathix.org/conversion/', '📊', 'Le tableau de conversion', 'Place une longueur dans le tableau et vois où va la virgule'],
       ['https://view.genially.com/60c629a3e948810d27bf94f1', '🔁', 'Conversions', 'Longueurs et masses : cours, jeux et questions flash <i>(Genially de Juliette Hernando)</i>']],
@@ -116,14 +102,10 @@ const MATHIX = {
 // consignes indispensables, affichées sous les boutons ronds (une bulle ne se voit pas sur téléphone)
 const CONSIGNES = {
   'Les tracés secrets': 'choisis « La clairière dorée », puis « La forêt givrée » (nombres entiers).',
-  'Les tracés secrets (décimaux)': 'choisis « Le ciel des fêtes » (décimaux positifs).',
   'Reproduction de figures': 'plus facile sur ordinateur ou tablette.',
   'Le jardin des reflets': 'garde « Axiale · 6e » (la symétrie centrale, c’est pour la 5e).',
-  'Les nombres maudits': 'choisis le niveau « 6e Initiation ».',
-  'Labyrinthe de la divisibilité': 'sur ordinateur, avec les flèches du clavier.',
   'Construire le symétrique': 'choisis « Symétrie axiale », trace sur papier quadrillé, puis clique sur « Dessiner la solution ».',
   'Mots croisés de géométrie': 'choisis la grille « vocabulaire de géométrie ».',
-  'Le jeu des 7 erreurs': 'fais seulement la symétrie axiale (la symétrie centrale, c’est pour la 5e).',
 };
 function rond(m) {
   const src = /Hernando/.test(m[3]) ? 'J. Hernando' : /Fournel/.test(m[3]) ? 'R. Fournel' : 'Mathix', d = m[3].replace(/ <i>.*<\/i>/, '');
@@ -164,7 +146,6 @@ function chapitre(n) {
     </div></section>
     <section class="partie p-eval"><h2><span class="p-num">2</span> S’exercer et réviser</h2><div class="tuiles">
       ${EXOS[n] ? tuile(`#/ch/${n}/exercices`, ICO.survol, 'Exercices corrigés', `${EXOS[n]} exercices : touche un exercice pour voir sa correction`, false) : ''}
-      ${Auto.CONSEILS[n] ? tuile(`#/automatismes/${n}`, '<span class="t-emo" aria-hidden="true">⚡</span>', 'Automatismes du chapitre', '10 questions flash, corrigées tout de suite', false) : ''}
       ${BANKS[n] ? tuile(`#/ch/${n}/quiz`, ICO.revision, 'Révision interactive', 'Environ 24 questions corrigées une à une ; la difficulté s’adapte à toi', false) : ''}
     </div>${BANKS[n] ? '' : '<p class="nd">La révision interactive de ce chapitre sera bientôt disponible.</p>'}
     </section>
