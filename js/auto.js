@@ -213,17 +213,55 @@ const Auto = (() => {
 
   // ---------- stockage local
   const ST = { lire() { try { return JSON.parse(localStorage.getItem('auto6e') || '{}'); } catch (e) { return {}; } }, ecrire(d) { try { localStorage.setItem('auto6e', JSON.stringify(d)); } catch (e) {} } };
-  // les ceintures : +1 par bonne réponse, −1 par erreur (jamais sous 0)
-  const CEINT = [[0, 'blanche', '#ffffff'], [4, 'jaune', '#f6d743'], [8, 'orange', '#f09433'], [14, 'verte', '#3f9d5a'], [22, 'bleue', '#2f62b8'], [32, 'noire', '#1b2233']];
+  // ---------- les ceintures : 10 questions choisies pour leur difficulté, gagnée à partir de 8 bonnes réponses
+  // q : { thème: [numéros des générateurs] } ; t : coefficient du chrono (0 = sans chrono)
+  const CEINTURES = [
+    { nom: 'blanche', col: '#ffffff', titre: 'Je m’échauffe', txt: 'compléments à 100, doubles, petites tables, lire l’heure, solides', t: 0,
+      q: { complements: [0, 1], double: [0, 1], tables: [0], numeration: [0, 2], horloge: [0], solides: [0], fois: [0], donnees: [0], manquant: [0] } },
+    { nom: 'jaune', col: '#f8dc4a', titre: 'Je prends confiance', txt: 'ajouter 9 ou 99, tables à trous, triangles codés, durées, aires', t: 0,
+      q: { presque: [0], tables: [1, 2], double: [5], numeration: [1], figures: [0], durees: [0, 1], division: [2], fois: [3], mesures: [2, 4], horloge: [1], aires: [0] } },
+    { nom: 'orange', col: '#f39237', titre: 'J’accélère', txt: '× 10 et ÷ 100, calculs astucieux, fractions, périmètres, angles', t: 1.5,
+      q: { presque: [1], tables: [3], astuces: [0, 5], x10: [0, 1], fracdec: [0], fractions: [3, 5], comparer: [3], mesures: [3], figures: [1, 3], problemes: [1, 2], manquant: [1], horloge: [2], division: [1] } },
+    { nom: 'verte', col: '#3f9d5a', titre: 'Je deviens solide', txt: 'nombres décimaux, fractions égales, droite graduée, diagrammes', t: 1.5,
+      q: { double: [2, 3], fractions: [0, 2, 6], fracdec: [1, 2, 3], decimaux: [0, 3], comparer: [0, 4], graduee: [0], division: [0], numeration: [3], fois: [1, 4], durees: [2], pourcent: [1], mesures: [5], donnees: [1, 3] } },
+    { nom: 'bleue', col: '#2f62b8', titre: 'Je suis expert', txt: 'pourcentages, conversions, arrondis, ordres de grandeur', t: 1,
+      q: { decimaux: [1, 2], astuces: [2, 4], x10: [2, 3], comparer: [1, 2], fractions: [4], pourcent: [0, 2], mesures: [0, 1], figures: [2], aires: [1, 3], solides: [1], complements: [2], double: [4], problemes: [0], odg: [0, 1], durees: [3], fracdec: [4], manquant: [2], donnees: [2], numeration: [4] } },
+    { nom: 'noire', col: '#20242e', titre: 'Je relève le grand défi', txt: 'sommes de fractions, énigmes, pièges de vocabulaire, conversions d’aires', t: 1,
+      q: { decimaux: [4], astuces: [1, 3], fractions: [1], aires: [2, 4], problemes: [3, 4], pourcent: [3], fois: [2], durees: [3, 4], odg: [2], division: [3], x10: [2], comparer: [2] } },
+  ];
+  const REUSSI = 8;
+  const gagnee = (d, k) => ((d.cb || {})[k] || 0) >= REUSSI;
+  const plusHaute = d => { for (let k = 5; k >= 0; k--) if (gagnee(d, k)) return k; return -1; };
+  const conseillee = d => { for (let k = 0; k < 6; k++) if (!gagnee(d, k)) return k; return 5; };
+  function tirerCeinture(k) { // 10 types de questions différents, jamais plus de deux du même thème
+    const L = shuffle(Object.entries(CEINTURES[k].q).flatMap(([id, g]) => g.map(n => [id, n]))), nb = {}, R = [];
+    for (const [id, n] of L) if (R.length < 10 && (nb[id] || 0) < 2) { const q = generer(id, n); if (q) { R.push(q); nb[id] = (nb[id] || 0) + 1; } }
+    return R;
+  }
+  const dessinCeinture = (c, w = 96) => `<svg viewBox="0 0 120 52" width="${w}" aria-hidden="true"><g fill="${c}" stroke="#1b2233" stroke-width="3" stroke-linejoin="round"><path d="M4 12h112v15H4z"/><path d="M54 26L34 48h15l15-20zM66 26L86 48H71L56 28z"/><rect x="48" y="7" width="24" height="25" rx="6"/></g></svg>`;
+  // le hibou du dojo porte la plus haute ceinture gagnée
+  const hibouDojo = (c, w = 120) => `<svg viewBox="0 0 140 150" width="${w}" class="au-hib" aria-hidden="true"><g stroke="#5a3e1b" stroke-width="4" stroke-linejoin="round"><ellipse cx="70" cy="86" rx="50" ry="58" fill="#f4e3c4"/><path d="M36 46L28 10L56 32M104 46L112 10L84 32" fill="#f4e3c4"/><path d="M22 92Q70 74 118 92Q122 130 96 142H44Q18 130 22 92z" fill="#fff"/><path d="M40 86L74 118M100 86L62 122" fill="none" stroke-width="3"/><circle cx="52" cy="60" r="17" fill="#fff"/><circle cx="88" cy="60" r="17" fill="#fff"/><path d="M63 74L70 86L77 74z" fill="#e8a33a" stroke-width="2"/></g><circle cx="55" cy="62" r="7" fill="#1b2233"/><circle cx="85" cy="62" r="7" fill="#1b2233"/><circle cx="57" cy="59" r="2.2" fill="#fff"/><circle cx="87" cy="59" r="2.2" fill="#fff"/><g fill="${c}" stroke="#1b2233" stroke-width="2.5" stroke-linejoin="round"><path d="M21 113Q70 124 119 113L118 125Q70 136 22 125z"/><path d="M64 128L52 147h11l9-16zM76 128L88 147H77L68 131z"/><rect x="60" y="114" width="20" height="18" rx="5"/></g></svg>`;
+
+  // les étoiles d'un thème : +1 par bonne réponse, −1 par erreur (jamais sous 0)
+  const SEUILS = [5, 12, 25];
   const points = (d, id) => { const v = (d.th || {})[id] || [0, 0]; return (d.pt || {})[id] ?? Math.max(0, v[0] - v[1]); };
-  const ceinture = n => CEINT.filter(c => n >= c[0]).pop();
-  function noter(id, ok) { const d = ST.lire(); d.pt = d.pt || {}; const av = points(d, id); d.pt[id] = Math.max(0, av + (ok ? 1 : -1)); if (P && ok && ceinture(d.pt[id])[0] > ceinture(av)[0]) P.gagne = [ceinture(d.pt[id])[1], TH[id].nom]; d.th = d.th || {}; const v = d.th[id] || [0, 0]; v[ok ? 0 : 1]++; d.th[id] = v; ST.ecrire(d); }
+  const etoiles = n => SEUILS.filter(x => n >= x).length;
+  const jourLocal = (dec = 0) => { const j = new Date(); j.setDate(j.getDate() - dec); return `${j.getFullYear()}-${deux(j.getMonth() + 1)}-${deux(j.getDate())}`; };
+  const suite = d => d.fl && (d.fl.j === jourLocal() || d.fl.j === jourLocal(1)) ? d.fl.n : 0;
+  function noter(id, ok) {
+    const d = ST.lire(); d.pt = d.pt || {}; d.th = d.th || {};
+    const av = points(d, id); d.pt[id] = Math.max(0, av + (ok ? 1 : -1));
+    if (P && etoiles(d.pt[id]) > etoiles(av)) P.gagne = [etoiles(d.pt[id]), TH[id].nom];
+    const v = d.th[id] || [0, 0]; v[ok ? 0 : 1]++; d.th[id] = v;
+    if (!d.fl || d.fl.j !== jourLocal()) d.fl = { j: jourLocal(), n: suite(d) + 1 };
+    ST.ecrire(d);
+  }
   // les thèmes ratés reviennent plus souvent
   function poidsTheme(id) { const v = ((ST.lire().th || {})[id]) || [0, 0]; return 1 + 2 * v[1] / (v[0] + v[1] + 1); }
   function tirerTheme(ids) { const P = ids.map(poidsTheme), t = P.reduce((s, x) => s + x, 0); let x = Math.random() * t; for (let i = 0; i < ids.length; i++) { x -= P[i]; if (x <= 0) return ids[i]; } return ids[0]; }
   // les grands nombres des énoncés et corrections sont écrits avec des espaces (3 960, 12 500…)
   const espaces = t => String(t).replace(/(^|[^\d,.])(\d{4,})(?![\d,.]\d)/g, (m, a, n) => a + F(+n));
-  function generer(id) { for (let k = 0; k < 20; k++) { try { const q = pick(TH[id].g)(); if (q && (q.c || Number.isFinite(q.a))) return { ...q, e: espaces(q.e), x: espaces(q.x), th: id }; } catch (e) { console.warn(e); } } return null; }
+  function generer(id, n) { for (let k = 0; k < 20; k++) { try { const q = (n === undefined ? pick(TH[id].g) : TH[id].g[n])(); if (q && (q.c || Number.isFinite(q.a))) return { ...q, e: espaces(q.e), x: espaces(q.x), th: id }; } catch (e) { console.warn(e); } } return null; }
   // générateur pseudo-aléatoire « graine » (même défi du jour pour toute la classe)
   function graine(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function avecGraine(seed, f) { const old = Math.random; Math.random = graine(seed); try { return f(); } finally { Math.random = old; } }
@@ -233,39 +271,59 @@ const Auto = (() => {
   function stop() { clearInterval(chrono); chrono = null; const b = document.getElementById('au-temps'); if (b) { const w = getComputedStyle(b).width; b.style.transition = 'none'; b.style.width = w; } }
   function page() {
     stop(); document.title = 'Automatismes – Maths 6e';
-    const d = ST.lire(), th = d.th || {}, today = new Date().toISOString().slice(0, 10), dj = (d.jour || {})[today], choisis = d.v === 2 && d.sel ? d.sel : THEMES.map(x => x.id);
+    const d = ST.lire(), dj = (d.jour || {})[new Date().toISOString().slice(0, 10)], choisis = d.v === 3 && d.sel ? d.sel : [];
+    const haut = plusHaute(d), cons = conseillee(d), fl = suite(d);
+    let k = Number.isInteger(d.cs) && !gagnee(d, d.cs) ? d.cs : cons;
     $('#app').innerHTML = `${fil([['Accueil', '#/'], ['Automatismes']])}
-      <div class="ch-head"><span class="ch-ico au-ico" aria-hidden="true">⚡</span><h1>Automatismes<br><span class="sous">Des questions flash pour devenir rapide et sûr de toi</span></h1></div>
+      <section class="au-dojo">${hibouDojo(haut < 0 ? '#ffffff' : CEINTURES[haut].col)}
+        <div><h1>Le dojo des automatismes</h1>
+        <p>${haut < 0 ? 'Choisis ta ceinture et réponds à 10 questions. <b>Avec 8 bonnes réponses, elle est à toi !</b>' : haut === 5 && cons === 5 && gagnee(d, 5) ? 'Tu as gagné toutes les ceintures, bravo ! Garde la forme avec le défi du jour.' : `Ta plus haute ceinture : <b>${CEINTURES[haut].nom}</b>. Prochain objectif : la <b>${CEINTURES[cons].nom}</b> !`}</p>
+        ${fl > 1 ? `<p class="au-flamme">🔥 ${fl} jours de suite</p>` : ''}</div></section>
+      <h2 id="au-h-c">Choisis ta ceinture</h2>
+      <div class="au-ceintures" role="radiogroup" aria-labelledby="au-h-c">${CEINTURES.map((c, i) => { const b = (d.cb || {})[i]; return `<button class="au-cb" role="radio" data-k="${i}">${dessinCeinture(c.col)}<b>${c.nom[0].toUpperCase() + c.nom.slice(1)}</b><span>${gagnee(d, i) ? `✔ gagnée (${b}/10)` : b !== undefined ? `meilleur : ${b}/10` : i === cons ? 'commence ici' : `niveau ${i + 1}`}</span></button>`; }).join('')}</div>
+      <div class="au-choisie" id="au-choisie" aria-live="polite"></div>
+      <h2>Ou joue autrement</h2>
       <div class="au-modes">
-        <button class="au-mode au-course" data-m="course"><span class="au-m-ico">🏃</span><b>Course aux nombres</b><span>10 questions variées, chacune avec un temps limité. En cas d’erreur, la correction s’affiche tout de suite.</span></button>
-        <button class="au-mode au-jour" data-m="jour"><span class="au-m-ico">📅</span><b>Le défi du jour</b><span>${dj ? `Fait aujourd’hui : <b>${dj} / 10</b>. Reviens demain !` : 'Les mêmes 10 questions pour toute la classe aujourd’hui. Compare ton score !'}</span></button>
-        <button class="au-mode au-libre" data-m="libre"><span class="au-m-ico">🎯</span><b>Entraînement par thème</b><span>Choisis tes thèmes ci-dessous : sans chrono, avec la correction expliquée après chaque question.</span></button>
+        <button class="au-mode au-jour" data-m="jour"><span class="au-m-ico">📅</span><b>Le défi du jour</b><span>${dj !== undefined ? `Fait aujourd’hui : <b>${dj} / 10</b>. Reviens demain !` : 'Les mêmes 10 questions pour toute la classe. Compare ton score !'}</span></button>
+        <button class="au-mode au-course" data-m="course"><span class="au-m-ico">🏃</span><b>La course aux nombres</b><span>10 questions surprises contre la montre.${d.record ? ` Ton record : <b>${d.record} / 10</b>.` : ''}</span></button>
       </div>
-      <h2>Les thèmes</h2>
-      <p class="note">Ouvre une partie et coche ce que tu veux travailler. Chaque bonne réponse te rapproche de la ceinture suivante : <b>blanche, jaune, orange, verte, bleue, noire</b>. Une erreur enlève un point.</p>
-      <label class="au-tout"><input type="checkbox" id="au-tout"><b id="au-tout-t">Tout cocher</b><span id="au-nb"></span></label>
-      ${FAMILLES.map(([nom, ids], f) => `<details class="au-fam" ${innerWidth > 720 ? 'open' : ''}><summary>${nom} <span>${ids.length} thème${ids.length > 1 ? 's' : ''}</span></summary><button class="btn ghost au-seul" data-f="${f}">🎯 S’entraîner sur cette partie</button>${ids.length > 1 ? `<label class="au-tout au-tf"><input type="checkbox" data-f="${f}"><span>Toute la partie</span></label>` : ''}<div class="au-themes">${ids.map(id => { const t = TH[id], n = points(d, id), c = ceinture(n), sv = CEINT[CEINT.indexOf(c) + 1], p = sv ? Math.round(100 * (n - c[0]) / (sv[0] - c[0])) : 100; return `<label class="au-th"><input type="checkbox" value="${id}" ${choisis.includes(id) ? 'checked' : ''}><span class="au-th-ico">${t.ico}</span><span class="au-th-t">${t.nom}<span class="au-ceint"><i class="au-c" style="background:${c[2]}"></i>ceinture ${c[1]}${sv ? ` · encore ${sv[0] - n}` : ' 🏆'}</span><span class="au-jauge"><i style="width:${p}%"></i></span></span></label>`; }).join('')}</div></details>`).join('')}
+      <details class="au-perso" ${d.pv ? 'open' : ''}><summary>🎛️ Je choisis mes thèmes <span>sans chrono, à mon rythme</span></summary>
+        <label class="au-tout"><input type="checkbox" id="au-tout"><b id="au-tout-t">Tout cocher</b><span id="au-nb"></span></label>
+        ${FAMILLES.map(([nom, ids], f) => `<div class="au-fam"><label class="au-tout au-tf"><input type="checkbox" data-f="${f}"><b>${nom}</b></label><div class="au-themes">${ids.map(id => { const e = etoiles(points(d, id)); return `<label class="au-th"><input type="checkbox" value="${id}" ${choisis.includes(id) ? 'checked' : ''}><span class="au-th-ico">${TH[id].ico}</span><span class="au-th-t">${TH[id].nom}</span><span class="au-et" title="${e} étoile${e > 1 ? 's' : ''} sur 3" aria-label="${e} étoile${e > 1 ? 's' : ''} sur 3">${'★'.repeat(e)}<i>${'☆'.repeat(3 - e)}</i></span></label>`; }).join('')}</div></div>`).join('')}
+        <p class="note">Les étoiles se gagnent avec les bonnes réponses : ${SEUILS.join(', ')} points. Une erreur enlève un point.</p>
+        <div class="au-go"><button class="btn" id="au-libre">C’est parti !</button></div>
+      </details>
       <p><button class="lien" id="au-raz">Effacer mes résultats</button></p>
-      <p class="note">Ces thèmes s’appuient sur la liste officielle des automatismes de 6e. Pour en faire encore plus (diaporamas, fiches, duels) : <a href="https://mathsmentales.net/automatismes-6e.html" target="_blank" rel="noopener">MathsMentales, automatismes de 6e</a>.</p>
-      <p><a href="#/">← Retour au menu principal</a></p>`;
-    const sel = () => [...$('#app').querySelectorAll('.au-th input:checked')].map(i => i.value);
-    const save = () => { const d2 = ST.lire(); d2.sel = sel(); d2.v = 2; ST.ecrire(d2); };
-    $('#app').querySelectorAll('.au-seul').forEach(b => b.onclick = () => { const ids = FAMILLES[+b.dataset.f][1]; $('#app').querySelectorAll('.au-th input').forEach(i => i.checked = ids.includes(i.value)); save(); lancer('libre', ids); });
-    // cases « tout » : cochée = tout, tiret = une partie, vide = rien
-    const cases = f => [...$('#app').querySelectorAll('.au-th input')].filter(i => f === null || FAMILLES[f][1].includes(i.value));
-    const maj = () => {
-      $('#app').querySelectorAll('.au-tout input').forEach(m => { const L = cases(m.dataset.f ? +m.dataset.f : null), n = L.filter(i => i.checked).length; m.checked = n === L.length; m.indeterminate = n > 0 && n < L.length; });
-      const n = sel().length; $('#au-tout-t').textContent = n === THEMES.length ? 'Tout décocher' : 'Tout cocher'; $('#au-nb').textContent = `${n} thème${n > 1 ? 's' : ''} sur ${THEMES.length}`;
+      <p class="note">Ces thèmes s’appuient sur la liste officielle des automatismes de 6e. Pour en faire encore plus : <a href="https://mathsmentales.net/automatismes-6e.html" target="_blank" rel="noopener">MathsMentales, automatismes de 6e</a>.</p>`;
+    const app = $('#app');
+    // la ceinture choisie
+    const choisir = i => {
+      k = i; const c = CEINTURES[i];
+      app.querySelectorAll('.au-cb').forEach((b, j) => { b.setAttribute('aria-checked', j === i); b.tabIndex = j === i ? 0 : -1; });
+      $('#au-choisie').innerHTML = `<div><b>Ceinture ${c.nom} : ${c.titre}</b><span>${c.txt[0].toUpperCase() + c.txt.slice(1)}.</span><span>${c.t === 0 ? '🐢 Sans chrono' : c.t > 1 ? '⏱️ Chrono tranquille' : '⏱️ Chrono rapide'} · 10 questions · ${REUSSI} bonnes réponses pour gagner</span></div><button class="btn" id="au-partir">C’est parti !</button>`;
+      $('#au-partir').onclick = () => { const d2 = ST.lire(); d2.cs = k; ST.ecrire(d2); lancer('ceinture', k); };
     };
-    $('#app').querySelectorAll('.au-th input').forEach(i => i.onchange = () => { save(); maj(); });
-    $('#app').querySelectorAll('.au-tout input').forEach(m => m.onchange = () => { cases(m.dataset.f ? +m.dataset.f : null).forEach(i => i.checked = m.checked); save(); maj(); });
-    maj();
-    $('#au-raz').onclick = () => { if (confirm('Effacer tes résultats des automatismes ?')) { ST.ecrire({}); page(); } };
-    $('#app').querySelectorAll('.au-mode').forEach(b => b.onclick = () => {
-      const ids = sel(); if (!ids.length && b.dataset.m !== 'jour') { alert('Coche au moins un thème !'); return; }
-      if (b.dataset.m === 'jour') return lancer('jour', THEMES.map(t => t.id));
-      lancer(b.dataset.m, ids);
+    app.querySelectorAll('.au-cb').forEach((b, i) => {
+      b.onclick = () => { choisir(i); $('#au-choisie').scrollIntoView({ block: 'nearest' }); };
+      b.onkeydown = e => { const m = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (m) { e.preventDefault(); const j = (i + m + 6) % 6; choisir(j); app.querySelectorAll('.au-cb')[j].focus(); } };
     });
+    choisir(k);
+    app.querySelectorAll('.au-mode').forEach(b => b.onclick = () => lancer(b.dataset.m, THEMES.map(t => t.id)));
+    // les thèmes ; cases « tout » : cochée = tout, tiret = une partie, vide = rien
+    const sel = () => [...app.querySelectorAll('.au-th input:checked')].map(i => i.value);
+    const save = () => { const d2 = ST.lire(); d2.sel = sel(); d2.v = 3; ST.ecrire(d2); };
+    const cases = f => [...app.querySelectorAll('.au-th input')].filter(i => f === null || FAMILLES[f][1].includes(i.value));
+    const maj = () => {
+      app.querySelectorAll('.au-tout input').forEach(m => { const L = cases(m.dataset.f ? +m.dataset.f : null), n = L.filter(i => i.checked).length; m.checked = n === L.length; m.indeterminate = n > 0 && n < L.length; });
+      const n = sel().length; $('#au-tout-t').textContent = n === THEMES.length ? 'Tout décocher' : 'Tout cocher'; $('#au-nb').textContent = `${n} thème${n > 1 ? 's' : ''} sur ${THEMES.length}`;
+      $('#au-libre').disabled = !n; $('#au-libre').textContent = n ? `C’est parti ! (${n} thème${n > 1 ? 's' : ''})` : 'Coche au moins un thème';
+    };
+    app.querySelectorAll('.au-th input').forEach(i => i.onchange = () => { save(); maj(); });
+    app.querySelectorAll('.au-tout input').forEach(m => m.onchange = () => { cases(m.dataset.f ? +m.dataset.f : null).forEach(i => i.checked = m.checked); save(); maj(); });
+    maj();
+    app.querySelector('.au-perso').ontoggle = e => { const d2 = ST.lire(); d2.pv = e.target.open ? 1 : 0; ST.ecrire(d2); };
+    $('#au-libre').onclick = () => lancer('libre', sel());
+    $('#au-raz').onclick = () => { if (confirm('Effacer toutes tes ceintures, tes étoiles et tes records ?')) { ST.ecrire({}); page(); } };
   }
 
   // ---------- une partie
@@ -274,13 +332,15 @@ const Auto = (() => {
     let L;
     if (mode === 'jour') { const j = new Date(), s = j.getFullYear() * 10000 + (j.getMonth() + 1) * 100 + j.getDate(); L = avecGraine(s, () => shuffle(THEMES.map(t => t.id)).slice(0, 10).map(generer)); }
     else if (mode === 'course') { const vus = []; L = []; for (let i = 0; i < 10; i++) { let id = tirerTheme(ids); if (vus.slice(-2).includes(id) && ids.length > 2) id = tirerTheme(ids.filter(x => !vus.slice(-2).includes(x))); vus.push(id); L.push(generer(id)); } }
+    else if (mode === 'ceinture') L = tirerCeinture(ids);
     else L = null; // libre : questions tirées au fil de l'eau
     P = { mode, ids, L, i: 0, res: [], serie: 0, max: mode === 'libre' ? Infinity : 10 };
-    $('#app').innerHTML = `${fil([['Accueil', '#/'], ['Automatismes', '#/automatismes'], [{ course: 'Course aux nombres', jour: 'Défi du jour', libre: 'Entraînement' }[mode]]])}
+    $('#app').innerHTML = `${fil([['Accueil', '#/'], ['Automatismes', '#/automatismes'], [{ course: 'Course aux nombres', jour: 'Défi du jour', libre: 'Entraînement', ceinture: 'Ceinture ' + (CEINTURES[ids] || {}).nom }[mode]]])}
       <div class="au-jeu">
+        ${mode === 'ceinture' ? `<div class="au-bandeau">${dessinCeinture(CEINTURES[ids].col, 70)}<b>Ceinture ${CEINTURES[ids].nom}</b></div>` : ''}
         <div class="au-haut"><span id="au-info"></span><span id="au-serie" class="au-serie"></span><button class="lien" id="au-stop">✖ ${mode === 'libre' ? 'Terminer' : 'Arrêter'}</button></div>
         <div class="au-points" id="au-points">${mode === 'libre' ? '' : Array.from({ length: 10 }, (_, k) => `<span data-k="${k}"></span>`).join('')}</div>
-        ${mode === 'libre' ? '' : '<div class="tb-barre"><div id="au-temps"></div></div>'}
+        ${mode === 'libre' || (mode === 'ceinture' && !CEINTURES[ids].t) ? '' : '<div class="tb-barre"><div id="au-temps"></div></div>'}
         <div class="au-carte" id="au-carte"></div>
       </div>`;
     $('#au-stop').onclick = () => fin(true);
@@ -298,11 +358,14 @@ const Auto = (() => {
     $('#au-info').innerHTML = P.mode === 'libre' ? `${t.ico} ${t.nom} · question ${P.i + 1}` : `Question <b>${P.i + 1}</b> / 10 · ${t.ico} ${t.nom}`;
     $('#au-carte').innerHTML = `<div class="au-q">${q.e}</div>${q.fig ? `<div class="au-fig">${q.fig}</div>` : ''}
       ${q.c ? `<div class="au-choix">${q.c.map((c, k) => `<button data-k="${k}">${c}</button>`).join('')}</div>` : `<form class="au-form"><input id="au-rep" inputmode="${q.t ? 'text' : 'decimal'}" autocomplete="off" aria-label="Ta réponse" placeholder="${q.t === 'heure' ? '__ h __' : q.t === 'hm' ? '_ h __ min' : '?'}">${q.u ? `<span class="au-u">${q.u}</span>` : ''}<button class="btn">Valider</button></form><p class="small">${q.t === 'heure' ? 'Écris l’heure ainsi : 17 h 05 (ou 17h05).' : q.t === 'hm' ? 'Écris la durée ainsi : 1 h 30 min.' : 'Écris les nombres décimaux avec une virgule (exemple : 2,5).'}</p>`}
+      <button class="lien au-passe" id="au-passe">Je ne sais pas, montre-moi</button>
       <div class="au-retour" id="au-retour" aria-live="assertive"></div>`;
     if (q.c) $('#au-carte').querySelectorAll('.au-choix button').forEach(b => b.onclick = () => repondre(q.c[+b.dataset.k], b));
     else { $('#au-carte').querySelector('form').onsubmit = e => { e.preventDefault(); const v = $('#au-rep').value.trim(); if (v) repondre(v); }; setTimeout(() => $('#au-rep') && $('#au-rep').focus(), 30); }
-    if (P.mode !== 'libre') {
-      const T = tempsPour(q); let reste = T; const bar = $('#au-temps'); bar.style.transition = 'none'; bar.style.width = '100%'; void bar.offsetWidth; bar.style.transition = `width ${T}s linear`; bar.style.width = '0%';
+    $('#au-passe').onclick = () => { if (P && P.q) { P.passe = true; repondre(null); } };
+    const coef = P.mode === 'libre' ? 0 : P.mode === 'ceinture' ? CEINTURES[P.ids].t : 1;
+    if (coef) {
+      const T = Math.round(tempsPour(q) * coef); let reste = T; const bar = $('#au-temps'); bar.style.transition = 'none'; bar.style.width = '100%'; void bar.offsetWidth; bar.style.transition = `width ${T}s linear`; bar.style.width = '0%';
       chrono = setInterval(() => { reste--; if (reste <= 0) { stop(); repondre(null); } }, 1000);
     }
   }
@@ -339,7 +402,7 @@ const Auto = (() => {
   }
   function corrige(q, v, ok) {
     const bonne = affiche(q), d = ok || q.t ? '' : diag(q, v);
-    return `${ok ? `<span class="ok">✅ ${U.pick(['Bravo !', 'Exact !', 'Parfait !', 'Bien joué !'])}</span>` : `<span class="ko">${v === null ? '⏰ Temps écoulé !' : '❌ Ce n’est pas ça.'}</span>`}
+    return `${ok ? `<span class="ok">✅ ${U.pick(['Bravo !', 'Exact !', 'Parfait !', 'Bien joué !'])}</span>` : `<span class="ko">${v === null ? (P && P.passe ? '👀 Regarde bien la méthode.' : '⏰ Temps écoulé !') : '❌ Ce n’est pas ça.'}</span>`}
       <div class="au-expl">${ok ? '' : `<div class="au-rep">La bonne réponse est <b>${bonne}</b>${v === null ? '' : ` (tu as répondu ${q.c ? v : esc(v)})`}.</div>`}${d ? `<div class="au-diag">🔎 ${d}</div>` : ''}<div><b>💡 Méthode :</b> ${q.x}</div></div>`;
   }
   function repondre(v, bouton) {
@@ -348,7 +411,7 @@ const Auto = (() => {
     if (ok === null) { $('#au-retour').innerHTML = `<span class="ko">${q.t === 'heure' ? 'Écris l’heure ainsi : 17 h 05.' : q.t === 'hm' ? 'Écris la durée ainsi : 1 h 30 min.' : 'Écris un nombre (avec une virgule pour les décimaux).'}</span>`; return; }
     stop(); P.q = null;
     noter(q.th, ok);
-    P.res.push({ q, v, ok }); P.serie = ok ? P.serie + 1 : 0; serieAff();
+    P.res.push({ q, v, ok, passe: P.passe }); P.serie = ok ? P.serie + 1 : 0; serieAff();
     const pt = $('#au-points').querySelector(`[data-k="${P.i}"]`); if (pt) pt.className = ok ? 'ok' : 'ko';
     $('#au-carte').querySelectorAll('button, input').forEach(b => b.disabled = true);
     if (bouton) bouton.classList.add(ok ? 'choisi-ok' : 'choisi-ko');
@@ -356,27 +419,36 @@ const Auto = (() => {
     // bonne réponse en course : on enchaîne vite ; sinon (ou en entraînement) : correction tout de suite, et l'élève passe quand il a lu
     if (ok && P.mode !== 'libre') { $('#au-retour').innerHTML = corrige(q, v, true).replace(/<div class="au-expl">[\s\S]*$/, ''); setTimeout(() => { if (P && document.getElementById('au-retour')) { P.i++; suivante(); } }, 700); return; }
     $('#au-retour').innerHTML = corrige(q, v, ok) + `<button class="btn" id="au-suiv">${P.i + 1 >= P.max ? 'Voir mon résultat →' : 'Question suivante →'}</button>`;
+    P.passe = false; $('#au-passe').hidden = true;
     $('#au-suiv').onclick = () => { P.i++; suivante(); }; $('#au-suiv').focus();
   }
-  function serieAff() { const s = $('#au-serie'); if (s) s.innerHTML = P.gagne && P.gagne[2] !== 1 ? (P.gagne[2] = 1, `🥋 Ceinture ${P.gagne[0]} !`) : P.serie >= 3 ? `🔥 ${P.serie} d’affilée` : ''; }
+  function serieAff() { const s = $('#au-serie'); if (s) s.innerHTML = P.mode === 'libre' && P.gagne && P.gagne[2] !== 1 ? (P.gagne[2] = 1, `${'★'.repeat(P.gagne[0])} gagnée${P.gagne[0] > 1 ? 's' : ''} !`) : P.serie >= 3 ? `🔥 ${P.serie} d’affilée` : ''; }
   function fin(arret) {
     stop(); if (!P) return; const p = P; P = null;
     const ok = p.res.filter(x => x.ok).length, n = p.res.length;
     if (p.mode === 'jour' && !arret) { const d = ST.lire(); d.jour = d.jour || {}; const k = new Date().toISOString().slice(0, 10); d.jour[k] = Math.max(d.jour[k] || 0, ok); ST.ecrire(d); }
     if (p.mode === 'course' && !arret) { const d = ST.lire(); d.record = Math.max(d.record || 0, ok); ST.ecrire(d); }
-    const rec = ST.lire().record || 0;
-    const msg = !n ? 'Tu n’as répondu à aucune question.' : ok === n ? '🏆 Parfait ! Sans faute !' : ok / n >= 0.7 ? '👍 Très bien ! Regarde la correction de tes erreurs.' : ok / n >= 0.4 ? '💪 C’est un bon début. Lis bien les corrections, puis rejoue.' : '🌱 Pas facile ! Entraîne-toi par thème, avec la correction après chaque question.';
-    const faibles = [...new Set(p.res.filter(x => !x.ok).map(x => x.q.th))];
+    const C = p.mode === 'ceinture' ? CEINTURES[p.ids] : null; let nouvelle = false;
+    if (C && !arret) { const d = ST.lire(); d.cb = d.cb || {}; nouvelle = ok >= REUSSI && !gagnee(d, p.ids); d.cb[p.ids] = Math.max(d.cb[p.ids] || 0, ok); ST.ecrire(d); }
+    const rec = ST.lire().record || 0, reussi = C && !arret && ok >= REUSSI, suiv = C && p.ids < 5 ? CEINTURES[p.ids + 1] : null;
+    const msg = !n ? 'Tu n’as répondu à aucune question.' : reussi ? (nouvelle ? 'Elle est à toi ! Le hibou la porte déjà.' : 'Tu confirmes ta ceinture, bravo !') : C && !arret ? `Il te manque ${REUSSI - ok} bonne${REUSSI - ok > 1 ? 's' : ''} réponse${REUSSI - ok > 1 ? 's' : ''}. Lis les corrections, puis réessaie.` : ok === n ? '🏆 Parfait ! Sans faute !' : ok / n >= 0.7 ? '👍 Très bien ! Regarde la correction de tes erreurs.' : ok / n >= 0.4 ? '💪 C’est un bon début. Lis bien les corrections, puis rejoue.' : '🌱 Pas facile ! Entraîne-toi sans chrono, avec la correction après chaque question.';
+    const ko = p.res.filter(x => !x.ok), bons = p.res.filter(x => x.ok), faibles = [...new Set(ko.map(x => x.q.th))];
+    const ligne = x => `<li class="${x.ok ? 'ok' : 'ko'}"><div class="au-c-q">${x.q.e}</div>${x.q.fig ? `<div class="au-fig petit">${x.q.fig}</div>` : ''}<div>Bonne réponse : <b>${affiche(x.q)}</b>${x.ok ? '' : ` · ta réponse : ${x.v === null ? `<i>${x.passe ? 'passée' : 'temps écoulé'}</i>` : x.q.c ? x.v : esc(x.v)}`}</div><div class="au-expl">${!x.ok && !x.q.t && diag(x.q, x.v) ? `🔎 ${diag(x.q, x.v)}<br>` : ''}💡 ${x.q.x}</div></li>`;
     $('#app').innerHTML = `${fil([['Accueil', '#/'], ['Automatismes', '#/automatismes'], ['Résultat']])}
-      <div class="au-fin"><h1>${p.mode === 'jour' ? '📅 Défi du jour' : p.mode === 'course' ? '🏃 Course aux nombres' : '🎯 Entraînement'} : <span class="score">${ok} / ${n}</span></h1>
-      <p class="big">${msg}${p.mode === 'course' ? ` <span class="small">(record : ${rec} / 10)</span>` : ''}</p>${p.gagne ? `<p class="big">🥋 Tu as gagné la <b>ceinture ${p.gagne[0]}</b> du thème « ${p.gagne[1]} ».</p>` : ''}
-      ${n ? `<h2>La correction</h2><ol class="au-corr">${p.res.map(x => `<li class="${x.ok ? 'ok' : 'ko'}"><div class="au-c-q">${x.ok ? '✅' : '❌'} ${x.q.e}</div>${x.q.fig ? `<div class="au-fig petit">${x.q.fig}</div>` : ''}<div>Réponse attendue : <b>${affiche(x.q)}</b>${x.ok ? '' : ` · ta réponse : ${x.v === null ? '<i>temps écoulé</i>' : x.q.c ? x.v : esc(x.v)}`}</div><div class="au-expl">${!x.ok && !x.q.t && diag(x.q, x.v) ? `<div class="au-diag">🔎 ${diag(x.q, x.v)}</div>` : ''}<b>💡 Méthode :</b> ${x.q.x}</div></li>`).join('')}</ol>` : ''}
-      <p class="tb-boutons"><button class="btn" id="au-rejouer">🔁 ${p.mode === 'jour' ? 'Refaire le défi' : 'Rejouer'}</button>${faibles.length ? ` <button class="btn" id="au-faibles">🎯 M’entraîner sur mes erreurs</button>` : ''} <button class="btn ghost" id="au-menu">Changer de jeu</button></p></div>`;
+      <div class="au-fin ${reussi ? 'au-gagne' : ''}">
+      ${nouvelle ? `<div class="au-confettis" aria-hidden="true">${Array.from({ length: 24 }, (_, i) => `<i style="left:${(i * 41) % 100}%;background:${['#f8dc4a', '#f39237', '#3f9d5a', '#2f62b8', '#c2417c'][i % 5]};animation-delay:${(i % 8) * 0.12}s"></i>`).join('')}</div>` : ''}
+      ${C ? `<div class="au-fin-h">${reussi ? hibouDojo(C.col, 130) : dessinCeinture(C.col, 120)}</div>` : ''}
+      <h1>${C ? (reussi ? `Ceinture ${C.nom} ${nouvelle ? 'gagnée' : 'confirmée'} !` : `Ceinture ${C.nom}`) : p.mode === 'jour' ? '📅 Défi du jour' : p.mode === 'course' ? '🏃 Course aux nombres' : '🎯 Entraînement'} <span class="score">${ok} / ${n}</span></h1>
+      <p class="big">${msg}${p.mode === 'course' ? ` <span class="small">(record : ${rec} / 10)</span>` : ''}</p>${p.mode === 'libre' && p.gagne ? `<p class="big">${'★'.repeat(p.gagne[0])} pour le thème « ${p.gagne[1]} » !</p>` : ''}
+      <p class="tb-boutons">${reussi && suiv ? `<button class="btn" id="au-suivante">Ceinture ${suiv.nom} →</button> ` : ''}<button class="btn ${reussi && suiv ? 'ghost' : ''}" id="au-rejouer">🔁 ${p.mode === 'jour' ? 'Refaire le défi' : C ? 'Réessayer' : 'Rejouer'}</button>${faibles.length ? ` <button class="btn ghost" id="au-faibles">🎯 M’entraîner sur mes erreurs</button>` : ''} <button class="btn ghost" id="au-menu">🏯 Retour au dojo</button></p>
+      ${ko.length ? `<h2>À revoir (${ko.length})</h2><ul class="au-corr">${ko.map(ligne).join('')}</ul>` : ''}
+      ${bons.length ? `<details class="au-bons"><summary>✅ Mes bonnes réponses (${bons.length})</summary><ul class="au-corr">${bons.map(ligne).join('')}</ul></details>` : ''}</div>`;
+    if ($('#au-suivante')) $('#au-suivante').onclick = () => lancer('ceinture', p.ids + 1);
     $('#au-rejouer').onclick = () => lancer(p.mode, p.ids);
     if ($('#au-faibles')) $('#au-faibles').onclick = () => lancer('libre', faibles);
     $('#au-menu').onclick = () => page();
     window.scrollTo(0, 0);
   }
   const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-  return { page, stop, THEMES, TH, generer, juste: (q, v) => juste(q, v), affiche, _lancer: lancer };
+  return { page, stop, THEMES, TH, generer, juste: (q, v) => juste(q, v), affiche, _lancer: lancer, _q: () => P && P.q, CEINTURES, tirerCeinture };
 })();
