@@ -154,7 +154,8 @@ Choisis ton chapitre :
 6. [🔟 Chapitre 6 : Fractions décimales et nombres décimaux](Chapitre 6)
 7. [⭕ Chapitre 7 : Cercle, polygones et triangles](Chapitre 7)
 8. [🧮 Chapitre 8 : Opérations sur les nombres décimaux](Chapitre 8)
-9. [🏠 Menu](Menu principal)
+9. [🧭 Chapitre 9 : Propriétés des droites, médiatrice, distance](Chapitre 9)
+10. [🏠 Menu](Menu principal)
 
 ## Entraînement
 - entraîner
@@ -178,7 +179,8 @@ Quel chapitre ?
 6. [🔟 Chapitre 6 : Fractions décimales et nombres décimaux](Entraînement 6)
 7. [⭕ Chapitre 7 : Cercle, polygones et triangles](Entraînement 7)
 8. [🧮 Chapitre 8 : Opérations sur les nombres décimaux](Entraînement 8)
-9. [🏠 Menu](Menu principal)
+9. [🧭 Chapitre 9 : Propriétés des droites, médiatrice, distance](Entraînement 9)
+10. [🏠 Menu](Menu principal)
 
 ## Défis
 - défi
@@ -198,7 +200,8 @@ Des énigmes pour faire chauffer tes neurones ! Prends ton brouillon. Tu peux de
 6. [🔟 Combien de décimaux ? (chapitre 6)](Défi 6)
 7. [⭕ Le triangle isocèle (chapitre 7)](Défi 7)
 8. [🧮 Les stylos (chapitre 8)](Défi 8)
-9. [🏠 Menu](Menu principal)
+9. [🧭 La chaîne de droites (chapitre 9)](Défi 9)
+10. [🏠 Menu](Menu principal)
 
 ## Chapitre 1
 - chapitre 1
@@ -5775,6 +5778,797 @@ Tu as répondu **13**. 13 stylos coûtent 17,55 € : il reste assez pour un 14e
 1. [🔁 Je réessaie](Défi 8)
 2. [💡 Un indice](Défi 8 indice)
 
+## Chapitre 9
+- chapitre 9
+- propriétés des droites, médiatrice, distance
+
+### 🧭 Chapitre 9 : Propriétés des droites, médiatrice, distance
+Quelle notion veux-tu comprendre ?
+
+1. [Démontrer en trois étapes](n9-1)
+2. [La médiatrice d’un segment](n9-2)
+3. [À égale distance de deux points](n9-3)
+4. [Construire une médiatrice](n9-4)
+5. [Le cercle circonscrit à un triangle](n9-5)
+6. [La distance d’un point à une droite](n9-6)
+7. [🎯 Je teste tout le chapitre 9](Entraînement 9)
+8. [📚 Autre chapitre](Comprendre)
+
+## n9-1
+- démontrer
+- démonstration
+- je sais que
+- conclusion
+- prouver
+- justifier
+
+### 🧭 Démontrer en trois étapes
+Une **démonstration** s’écrit en trois étapes :  
+**Je sais que** : ce que donnent l’énoncé et les codages.  
+**Propriété** : la phrase du cours « Si… alors… ».  
+**Conclusion** : la réponse à la question.
+
+:::info Exemple
+Je sais que : (a) ⊥ (c) et (b) ⊥ (c).  
+Propriété : si deux droites sont perpendiculaires à une même troisième, alors elles sont parallèles entre elles.  
+Conclusion : (a) // (b).
+:::
+
+:::warning Le piège
+« On voit que » et « j’ai mesuré » ne sont pas des preuves. Sans codage ni information dans l’énoncé, on ne peut rien démontrer.
+:::
+
+1. [✅ J’ai compris : teste-moi !](n9-1 question)
+2. [🤔 Explique-moi autrement](n9-1 autrement)
+3. [📚 Les autres notions du chapitre 9](Chapitre 9)
+
+## n9-1 autrement
+
+### 🤔 Autrement dit…
+C’est comme une enquête : les indices sûrs (je sais que), la règle qui les relie (la propriété), puis la solution (la conclusion).
+
+1. [✅ Teste-moi !](n9-1 question)
+2. [↩️ Revoir l’explication](n9-1)
+3. [📚 Chapitre 9](Chapitre 9)
+
+## n9-1 question
+
+### ❓ À toi de jouer !
+On sait que (a) // (b) et (c) ⊥ (a). Quelle conclusion peut-on écrire ?
+
+1) [(c) ⊥ (b)](n9-1 q-ok)
+2) [(c) // (b)](n9-1 q-1)
+3) [(a) ⊥ (b)](n9-1 q-2)
+
+## n9-1 q-ok
+
+### ✅ Bravo, c’est juste !
+Si deux droites sont parallèles, alors toute droite perpendiculaire à l’une est perpendiculaire à l’autre.
+
+1. [➡️ Notion suivante : La médiatrice d’un segment](n9-2)
+2. [📚 Chapitre 9](Chapitre 9)
+3. [🏠 Menu](Menu principal)
+
+## n9-1 q-1
+
+### ❌ Pas tout à fait…
+Tu as répondu **(c) // (b)**.
+
+(c) coupe (a) à angle droit, et (b) a la même direction que (a) : (c) coupe aussi (b) à angle droit.
+
+1. [🔁 Je réessaie](n9-1 question)
+2. [↩️ Revoir l’explication](n9-1)
+3. [🤔 Explique-moi autrement](n9-1 autrement)
+
+## n9-1 q-2
+
+### ❌ Pas tout à fait…
+Tu as répondu **(a) ⊥ (b)**.
+
+On sait que (a) // (b) : elles ne peuvent pas être perpendiculaires.
+
+1. [🔁 Je réessaie](n9-1 question)
+2. [↩️ Revoir l’explication](n9-1)
+3. [🤔 Explique-moi autrement](n9-1 autrement)
+
+## n9-2
+- médiatrice
+- médiatrice segment
+- définition médiatrice
+
+### 🧭 La médiatrice d’un segment
+La **médiatrice** d’un segment est la droite **perpendiculaire** à ce segment et passant par son **milieu**.
+
+<div class="fig"><svg viewBox="0 0 150 84" width="150"><line x1="15" y1="52" x2="135" y2="52" stroke="#222" stroke-width="2"/><line x1="75" y1="4" x2="75" y2="80" stroke="#1d4f91" stroke-width="2"/><polyline points="75,42 85,42 85,52" fill="none" stroke="#222" stroke-width="1.6"/><g stroke="#222" stroke-width="1.8"><path d="M42 58 l6 -12 M102 58 l6 -12"/><path d="M11 48 l8 8 M19 48 l-8 8 M131 48 l8 8 M139 48 l-8 8"/></g><g font-size="12" text-anchor="middle"><text x="15" y="70">A</text><text x="135" y="70">B</text><text x="67" y="66">I</text><text x="88" y="14" fill="#1d4f91">(d)</text></g></svg></div>
+
+:::info Exemple
+I est le milieu de [AB] et (d) ⊥ (AB) en I : (d) est la médiatrice de [AB]. On code l’angle droit et IA = IB.
+:::
+
+:::warning Le piège
+Il faut les **deux** conditions à la fois : perpendiculaire ET milieu. Et la médiatrice est une droite, pas un segment.
+:::
+
+1. [✅ J’ai compris : teste-moi !](n9-2 question)
+2. [🤔 Explique-moi autrement](n9-2 autrement)
+3. [📚 Les autres notions du chapitre 9](Chapitre 9)
+
+## n9-2 autrement
+
+### 🤔 Autrement dit…
+Plie ta feuille pour amener A sur B : le pli est la médiatrice de [AB]. C’est l’axe de symétrie du segment.
+
+1. [✅ Teste-moi !](n9-2 question)
+2. [↩️ Revoir l’explication](n9-2)
+3. [📚 Chapitre 9](Chapitre 9)
+
+## n9-2 question
+
+### ❓ À toi de jouer !
+(d) passe par le milieu de [AB], mais elle n’est pas perpendiculaire à [AB]. Est-ce sa médiatrice ?
+
+1) [non](n9-2 q-ok)
+2) [oui](n9-2 q-1)
+3) [oui, si (d) est assez longue](n9-2 q-2)
+
+## n9-2 q-ok
+
+### ✅ Bravo, c’est juste !
+Il manque une condition : la médiatrice doit aussi être perpendiculaire au segment.
+
+1. [➡️ Notion suivante : À égale distance de deux points](n9-3)
+2. [📚 Chapitre 9](Chapitre 9)
+3. [🏠 Menu](Menu principal)
+
+## n9-2 q-1
+
+### ❌ Pas tout à fait…
+Tu as répondu **oui**.
+
+Passer par le milieu ne suffit pas : il faut aussi être perpendiculaire au segment.
+
+1. [🔁 Je réessaie](n9-2 question)
+2. [↩️ Revoir l’explication](n9-2)
+3. [🤔 Explique-moi autrement](n9-2 autrement)
+
+## n9-2 q-2
+
+### ❌ Pas tout à fait…
+Tu as répondu **oui, si (d) est assez longue**.
+
+Une droite est illimitée. Ce qui manque ici, c’est l’angle droit.
+
+1. [🔁 Je réessaie](n9-2 question)
+2. [↩️ Revoir l’explication](n9-2)
+3. [🤔 Explique-moi autrement](n9-2 autrement)
+
+## n9-3
+- égale distance
+- équidistant
+- propriété médiatrice
+- même distance
+
+### 🧭 À égale distance de deux points
+Si un point est sur la médiatrice d’un segment, alors il est à **égale distance** des extrémités de ce segment.  
+Et dans l’autre sens : si un point est à égale distance des extrémités d’un segment, alors il est sur la médiatrice de ce segment.
+
+<div class="fig"><svg viewBox="0 0 150 96" width="150"><line x1="20" y1="70" x2="130" y2="70" stroke="#222" stroke-width="2"/><line x1="75" y1="2" x2="75" y2="92" stroke="#1d4f91" stroke-width="2"/><path d="M75 20 L20 70 M75 20 L130 70" stroke="#222" stroke-width="1.6" fill="none"/><g stroke="#222" stroke-width="1.6"><path d="M43 39 l8 9 M47 36 l8 9 M107 39 l-8 9 M103 36 l-8 9"/></g><g font-size="12" text-anchor="middle"><text x="12" y="75">A</text><text x="139" y="75">B</text><text x="87" y="20">M</text></g></svg></div>
+
+:::info Exemple
+M est sur la médiatrice de [AB] et MA = 4 cm. Donc MB = 4 cm.
+:::
+
+:::warning Le piège
+MA = MB ne veut pas dire que M est le milieu de [AB] ! M peut être n’importe où sur la médiatrice.
+:::
+
+1. [✅ J’ai compris : teste-moi !](n9-3 question)
+2. [🤔 Explique-moi autrement](n9-3 autrement)
+3. [📚 Les autres notions du chapitre 9](Chapitre 9)
+
+## n9-3 autrement
+
+### 🤔 Autrement dit…
+La médiatrice sépare la feuille en deux zones : d’un côté on est plus près de A, de l’autre on est plus près de B. Dessus, c’est pareil.
+
+1. [✅ Teste-moi !](n9-3 question)
+2. [↩️ Revoir l’explication](n9-3)
+3. [📚 Chapitre 9](Chapitre 9)
+
+## n9-3 question
+
+### ❓ À toi de jouer !
+M est un point tel que MA = MB. Que peut-on affirmer à coup sûr ?
+
+1) [M est sur la médiatrice de &#91;AB&#93;](n9-3 q-ok)
+2) [M est le milieu de &#91;AB&#93;](n9-3 q-1)
+3) [MAB est équilatéral](n9-3 q-2)
+
+## n9-3 q-ok
+
+### ✅ Bravo, c’est juste !
+Un point à égale distance des extrémités d’un segment est sur sa médiatrice.
+
+1. [➡️ Notion suivante : Construire une médiatrice](n9-4)
+2. [📚 Chapitre 9](Chapitre 9)
+3. [🏠 Menu](Menu principal)
+
+## n9-3 q-1
+
+### ❌ Pas tout à fait…
+Tu as répondu **M est le milieu de [AB]**.
+
+Pas forcément : M peut être en dehors de [AB], par exemple au sommet d’un triangle isocèle.
+
+1. [🔁 Je réessaie](n9-3 question)
+2. [↩️ Revoir l’explication](n9-3)
+3. [🤔 Explique-moi autrement](n9-3 autrement)
+
+## n9-3 q-2
+
+### ❌ Pas tout à fait…
+Tu as répondu **MAB est équilatéral**.
+
+On sait seulement que deux côtés sont égaux : MAB peut être isocèle sans être équilatéral.
+
+1. [🔁 Je réessaie](n9-3 question)
+2. [↩️ Revoir l’explication](n9-3)
+3. [🤔 Explique-moi autrement](n9-3 autrement)
+
+## n9-4
+- construire médiatrice
+- tracer médiatrice
+- médiatrice compas
+- médiatrice équerre
+
+### 🧭 Construire une médiatrice
+**Au compas** : j’ouvre à plus de la moitié du segment, je trace un arc depuis chaque extrémité **sans changer l’écartement**, des deux côtés, puis je trace la droite passant par les deux points obtenus.  
+**À l’équerre** : je place le milieu, puis je trace la perpendiculaire passant par ce milieu.
+
+<div class="fig"><svg viewBox="0 0 150 84" width="150"><line x1="15" y1="52" x2="135" y2="52" stroke="#222" stroke-width="2"/><line x1="75" y1="4" x2="75" y2="80" stroke="#1d4f91" stroke-width="2"/><polyline points="75,42 85,42 85,52" fill="none" stroke="#222" stroke-width="1.6"/><g stroke="#222" stroke-width="1.8"><path d="M42 58 l6 -12 M102 58 l6 -12"/><path d="M11 48 l8 8 M19 48 l-8 8 M131 48 l8 8 M139 48 l-8 8"/></g><g font-size="12" text-anchor="middle"><text x="15" y="70">A</text><text x="135" y="70">B</text><text x="67" y="66">I</text><text x="88" y="14" fill="#1d4f91">(d)</text></g></svg></div>
+
+:::info Exemple
+Pour [RS] de 6 cm, je peux ouvrir le compas à 4 cm. Les deux points obtenus sont à 4 cm de R et à 4 cm de S.
+:::
+
+:::warning Le piège
+Si l’écartement est plus petit que la moitié du segment, les arcs ne se coupent pas.
+:::
+
+1. [✅ J’ai compris : teste-moi !](n9-4 question)
+2. [🤔 Explique-moi autrement](n9-4 autrement)
+3. [📚 Les autres notions du chapitre 9](Chapitre 9)
+
+## n9-4 autrement
+
+### 🤔 Autrement dit…
+Le compas fabrique deux points à égale distance de R et de S. Ils sont donc tous les deux sur la médiatrice : il reste à les relier.
+
+1. [✅ Teste-moi !](n9-4 question)
+2. [↩️ Revoir l’explication](n9-4)
+3. [📚 Chapitre 9](Chapitre 9)
+
+## n9-4 question
+
+### ❓ À toi de jouer !
+Au compas, pourquoi garde-t-on le même écartement pour les deux arcs ?
+
+1) [pour obtenir des points à égale distance des deux extrémités](n9-4 q-ok)
+2) [pour aller plus vite](n9-4 q-1)
+3) [pour que les arcs soient jolis](n9-4 q-2)
+
+## n9-4 q-ok
+
+### ✅ Bravo, c’est juste !
+Même écartement, donc même distance : les points obtenus sont sur la médiatrice.
+
+1. [➡️ Notion suivante : Le cercle circonscrit à un triangle](n9-5)
+2. [📚 Chapitre 9](Chapitre 9)
+3. [🏠 Menu](Menu principal)
+
+## n9-4 q-1
+
+### ❌ Pas tout à fait…
+Tu as répondu **pour aller plus vite**.
+
+C’est surtout pour que les points obtenus soient à égale distance des deux extrémités.
+
+1. [🔁 Je réessaie](n9-4 question)
+2. [↩️ Revoir l’explication](n9-4)
+3. [🤔 Explique-moi autrement](n9-4 autrement)
+
+## n9-4 q-2
+
+### ❌ Pas tout à fait…
+Tu as répondu **pour que les arcs soient jolis**.
+
+L’important est la distance : elle doit être la même depuis chaque extrémité.
+
+1. [🔁 Je réessaie](n9-4 question)
+2. [↩️ Revoir l’explication](n9-4)
+3. [🤔 Explique-moi autrement](n9-4 autrement)
+
+## n9-5
+- cercle circonscrit
+- circonscrit
+- concourantes
+- médiatrices triangle
+- trois médiatrices
+
+### 🧭 Le cercle circonscrit à un triangle
+Les trois médiatrices d’un triangle passent par un même point O : elles sont **concourantes**.  
+O est le centre du **cercle circonscrit**, le cercle qui passe par les trois sommets.
+
+<div class="fig"><svg viewBox="0 0 120 108" width="120"><circle cx="60" cy="54" r="46" fill="none" stroke="#1d4f91" stroke-width="2"/><polygon points="45,10.500 19,75 103,70" fill="none" stroke="#222" stroke-width="2"/><g stroke="#1d4f91" stroke-width="1.2" stroke-dasharray="4 3"><path d="M60 54 L45 10.500 M60 54 L19 75 M60 54 L103 70"/></g><path d="M56 50 l8 8 M64 50 l-8 8" stroke="#222" stroke-width="1.8"/><g font-size="12" text-anchor="middle"><text x="38" y="11">A</text><text x="9" y="84">B</text><text x="113" y="78">C</text><text x="66" y="46">O</text></g></svg></div>
+
+:::info Exemple
+O est sur la médiatrice de [AB], donc OA = OB. O est sur la médiatrice de [BC], donc OB = OC. Donc OA = OC : O est aussi sur la médiatrice de [AC].
+:::
+
+:::warning Le piège
+Le centre n’est pas toujours dans le triangle ! Il peut être à l’extérieur. Dans un triangle rectangle, il semble être au milieu de l’hypoténuse.
+:::
+
+1. [✅ J’ai compris : teste-moi !](n9-5 question)
+2. [🤔 Explique-moi autrement](n9-5 autrement)
+3. [📚 Les autres notions du chapitre 9](Chapitre 9)
+
+## n9-5 autrement
+
+### 🤔 Autrement dit…
+Trois maisons A, B et C veulent un puits à la même distance de chacune : il faut le creuser en O.
+
+1. [✅ Teste-moi !](n9-5 question)
+2. [↩️ Revoir l’explication](n9-5)
+3. [📚 Chapitre 9](Chapitre 9)
+
+## n9-5 question
+
+### ❓ À toi de jouer !
+Combien de médiatrices faut-il tracer, au minimum, pour trouver le centre du cercle circonscrit ?
+
+1) [2](n9-5 q-ok)
+2) [1](n9-5 q-1)
+3) [3](n9-5 q-2)
+
+## n9-5 q-ok
+
+### ✅ Bravo, c’est juste !
+Deux médiatrices se coupent en O. La troisième passe forcément par O : elle sert à vérifier.
+
+1. [➡️ Notion suivante : La distance d’un point à une droite](n9-6)
+2. [📚 Chapitre 9](Chapitre 9)
+3. [🏠 Menu](Menu principal)
+
+## n9-5 q-1
+
+### ❌ Pas tout à fait…
+Tu as répondu **1**.
+
+Une seule médiatrice donne une infinité de points possibles. Il en faut deux pour obtenir le point O.
+
+1. [🔁 Je réessaie](n9-5 question)
+2. [↩️ Revoir l’explication](n9-5)
+3. [🤔 Explique-moi autrement](n9-5 autrement)
+
+## n9-5 q-2
+
+### ❌ Pas tout à fait…
+Tu as répondu **3**.
+
+La troisième passe forcément par O : elle sert seulement à vérifier. Deux suffisent.
+
+1. [🔁 Je réessaie](n9-5 question)
+2. [↩️ Revoir l’explication](n9-5)
+3. [🤔 Explique-moi autrement](n9-5 autrement)
+
+## n9-6
+- distance point droite
+- distance d’un point à une droite
+- plus court chemin
+- distance à une droite
+
+### 🧭 La distance d’un point à une droite
+La **distance** d’un point A à une droite (d) est la longueur du **plus court chemin** entre A et (d).  
+On trace la perpendiculaire à (d) passant par A : elle coupe (d) en H. La distance est la longueur AH.
+
+<div class="fig"><svg viewBox="0 0 150 84" width="150"><line x1="5" y1="62" x2="145" y2="62" stroke="#222" stroke-width="2"/><line x1="70" y1="10" x2="70" y2="62" stroke="#c0392b" stroke-width="3"/><path d="M70 10 L30 62 M70 10 L115 62" stroke="#777" stroke-width="1.4" stroke-dasharray="4 3" fill="none"/><polyline points="70,52 80,52 80,62" fill="none" stroke="#222" stroke-width="1.6"/><path d="M66 6 l8 8 M74 6 l-8 8" stroke="#222" stroke-width="1.8"/><g font-size="12" text-anchor="middle"><text x="57" y="14">A</text><text x="70" y="77">H</text><text x="136" y="56">(d)</text></g></svg></div>
+
+:::info Exemple
+Pour traverser une route le plus vite possible, on marche perpendiculairement au trottoir.
+:::
+
+:::warning Le piège
+On ne mesure pas en biais : tous les autres segments qui vont de A à (d) sont plus longs que [AH].
+:::
+
+1. [✅ J’ai compris : teste-moi !](n9-6 question)
+2. [🤔 Explique-moi autrement](n9-6 autrement)
+3. [📚 Les autres notions du chapitre 9](Chapitre 9)
+
+## n9-6 autrement
+
+### 🤔 Autrement dit…
+Laisse tomber une balle : elle rejoint le sol par le chemin le plus court, bien d’équerre avec le sol.
+
+1. [✅ Teste-moi !](n9-6 question)
+2. [↩️ Revoir l’explication](n9-6)
+3. [📚 Chapitre 9](Chapitre 9)
+
+## n9-6 question
+
+### ❓ À toi de jouer !
+AM = 5 cm, AH = 3 cm et AN = 4 cm, où M, H et N sont sur (d) et (AH) ⊥ (d). Quelle est la distance de A à (d) ?
+
+1) [3 cm](n9-6 q-ok)
+2) [5 cm](n9-6 q-1)
+3) [4 cm](n9-6 q-2)
+
+## n9-6 q-ok
+
+### ✅ Bravo, c’est juste !
+(AH) est perpendiculaire à (d) : la distance est AH = 3 cm.
+
+1. [🎯 Je teste tout le chapitre 9](Entraînement 9)
+2. [📚 Chapitre 9](Chapitre 9)
+3. [🏠 Menu](Menu principal)
+
+## n9-6 q-1
+
+### ❌ Pas tout à fait…
+Tu as répondu **5 cm**.
+
+AM est mesuré en biais. La distance se mesure sur la perpendiculaire : AH = 3 cm.
+
+1. [🔁 Je réessaie](n9-6 question)
+2. [↩️ Revoir l’explication](n9-6)
+3. [🤔 Explique-moi autrement](n9-6 autrement)
+
+## n9-6 q-2
+
+### ❌ Pas tout à fait…
+Tu as répondu **4 cm**.
+
+AN est mesuré en biais. La distance se mesure sur la perpendiculaire : AH = 3 cm.
+
+1. [🔁 Je réessaie](n9-6 question)
+2. [↩️ Revoir l’explication](n9-6)
+3. [🤔 Explique-moi autrement](n9-6 autrement)
+
+## Entraînement 9
+
+### 🎯 Entraînement : chapitre 9
+Propriétés des droites, médiatrice, distance
+
+6 questions, une par notion. Un point par bonne réponse au premier essai. Prends ton brouillon !
+
+`@score = 0`
+
+1. [🚀 C’est parti !](e9-1)
+2. [📘 Revoir le cours d’abord](Chapitre 9)
+
+## e9-1
+
+### Question 1 / 6 · Démontrer en trois étapes
+On sait que (a) // (b) et (c) ⊥ (a). Quelle conclusion peut-on écrire ?
+
+1) [(c) ⊥ (b)](e9-1 ok)
+2) [(c) // (b)](e9-1 ko1)
+3) [(a) ⊥ (b)](e9-1 ko2)
+
+## e9-1 ok
+
+`@score = calc(@score+1)`
+### ✅ Juste !
+Si deux droites sont parallèles, alors toute droite perpendiculaire à l’une est perpendiculaire à l’autre.
+
+<span class="score">Score : `@score` / 1</span>
+
+1. [➡️ Question 2](e9-2)
+
+## e9-1 ko1
+
+### ❌ Ce n’est pas ça.
+Tu as répondu **(c) // (b)**. La bonne réponse était **(c) ⊥ (b)**.
+
+(c) coupe (a) à angle droit, et (b) a la même direction que (a) : (c) coupe aussi (b) à angle droit.
+
+<span class="score">Score : `@score` / 1</span>
+
+1. [➡️ Question 2](e9-2)
+2. [📘 Revoir cette notion](n9-1)
+
+## e9-1 ko2
+
+### ❌ Ce n’est pas ça.
+Tu as répondu **(a) ⊥ (b)**. La bonne réponse était **(c) ⊥ (b)**.
+
+On sait que (a) // (b) : elles ne peuvent pas être perpendiculaires.
+
+<span class="score">Score : `@score` / 1</span>
+
+1. [➡️ Question 2](e9-2)
+2. [📘 Revoir cette notion](n9-1)
+
+## e9-2
+
+### Question 2 / 6 · La médiatrice d’un segment
+(d) passe par le milieu de [AB], mais elle n’est pas perpendiculaire à [AB]. Est-ce sa médiatrice ?
+
+1) [non](e9-2 ok)
+2) [oui](e9-2 ko1)
+3) [oui, si (d) est assez longue](e9-2 ko2)
+
+## e9-2 ok
+
+`@score = calc(@score+1)`
+### ✅ Juste !
+Il manque une condition : la médiatrice doit aussi être perpendiculaire au segment.
+
+<span class="score">Score : `@score` / 2</span>
+
+1. [➡️ Question 3](e9-3)
+
+## e9-2 ko1
+
+### ❌ Ce n’est pas ça.
+Tu as répondu **oui**. La bonne réponse était **non**.
+
+Passer par le milieu ne suffit pas : il faut aussi être perpendiculaire au segment.
+
+<span class="score">Score : `@score` / 2</span>
+
+1. [➡️ Question 3](e9-3)
+2. [📘 Revoir cette notion](n9-2)
+
+## e9-2 ko2
+
+### ❌ Ce n’est pas ça.
+Tu as répondu **oui, si (d) est assez longue**. La bonne réponse était **non**.
+
+Une droite est illimitée. Ce qui manque ici, c’est l’angle droit.
+
+<span class="score">Score : `@score` / 2</span>
+
+1. [➡️ Question 3](e9-3)
+2. [📘 Revoir cette notion](n9-2)
+
+## e9-3
+
+### Question 3 / 6 · À égale distance de deux points
+M est un point tel que MA = MB. Que peut-on affirmer à coup sûr ?
+
+1) [M est sur la médiatrice de &#91;AB&#93;](e9-3 ok)
+2) [M est le milieu de &#91;AB&#93;](e9-3 ko1)
+3) [MAB est équilatéral](e9-3 ko2)
+
+## e9-3 ok
+
+`@score = calc(@score+1)`
+### ✅ Juste !
+Un point à égale distance des extrémités d’un segment est sur sa médiatrice.
+
+<span class="score">Score : `@score` / 3</span>
+
+1. [➡️ Question 4](e9-4)
+
+## e9-3 ko1
+
+### ❌ Ce n’est pas ça.
+Tu as répondu **M est le milieu de [AB]**. La bonne réponse était **M est sur la médiatrice de [AB]**.
+
+Pas forcément : M peut être en dehors de [AB], par exemple au sommet d’un triangle isocèle.
+
+<span class="score">Score : `@score` / 3</span>
+
+1. [➡️ Question 4](e9-4)
+2. [📘 Revoir cette notion](n9-3)
+
+## e9-3 ko2
+
+### ❌ Ce n’est pas ça.
+Tu as répondu **MAB est équilatéral**. La bonne réponse était **M est sur la médiatrice de [AB]**.
+
+On sait seulement que deux côtés sont égaux : MAB peut être isocèle sans être équilatéral.
+
+<span class="score">Score : `@score` / 3</span>
+
+1. [➡️ Question 4](e9-4)
+2. [📘 Revoir cette notion](n9-3)
+
+## e9-4
+
+### Question 4 / 6 · Construire une médiatrice
+Au compas, pourquoi garde-t-on le même écartement pour les deux arcs ?
+
+1) [pour obtenir des points à égale distance des deux extrémités](e9-4 ok)
+2) [pour aller plus vite](e9-4 ko1)
+3) [pour que les arcs soient jolis](e9-4 ko2)
+
+## e9-4 ok
+
+`@score = calc(@score+1)`
+### ✅ Juste !
+Même écartement, donc même distance : les points obtenus sont sur la médiatrice.
+
+<span class="score">Score : `@score` / 4</span>
+
+1. [➡️ Question 5](e9-5)
+
+## e9-4 ko1
+
+### ❌ Ce n’est pas ça.
+Tu as répondu **pour aller plus vite**. La bonne réponse était **pour obtenir des points à égale distance des deux extrémités**.
+
+C’est surtout pour que les points obtenus soient à égale distance des deux extrémités.
+
+<span class="score">Score : `@score` / 4</span>
+
+1. [➡️ Question 5](e9-5)
+2. [📘 Revoir cette notion](n9-4)
+
+## e9-4 ko2
+
+### ❌ Ce n’est pas ça.
+Tu as répondu **pour que les arcs soient jolis**. La bonne réponse était **pour obtenir des points à égale distance des deux extrémités**.
+
+L’important est la distance : elle doit être la même depuis chaque extrémité.
+
+<span class="score">Score : `@score` / 4</span>
+
+1. [➡️ Question 5](e9-5)
+2. [📘 Revoir cette notion](n9-4)
+
+## e9-5
+
+### Question 5 / 6 · Le cercle circonscrit à un triangle
+Combien de médiatrices faut-il tracer, au minimum, pour trouver le centre du cercle circonscrit ?
+
+1) [2](e9-5 ok)
+2) [1](e9-5 ko1)
+3) [3](e9-5 ko2)
+
+## e9-5 ok
+
+`@score = calc(@score+1)`
+### ✅ Juste !
+Deux médiatrices se coupent en O. La troisième passe forcément par O : elle sert à vérifier.
+
+<span class="score">Score : `@score` / 5</span>
+
+1. [➡️ Question 6](e9-6)
+
+## e9-5 ko1
+
+### ❌ Ce n’est pas ça.
+Tu as répondu **1**. La bonne réponse était **2**.
+
+Une seule médiatrice donne une infinité de points possibles. Il en faut deux pour obtenir le point O.
+
+<span class="score">Score : `@score` / 5</span>
+
+1. [➡️ Question 6](e9-6)
+2. [📘 Revoir cette notion](n9-5)
+
+## e9-5 ko2
+
+### ❌ Ce n’est pas ça.
+Tu as répondu **3**. La bonne réponse était **2**.
+
+La troisième passe forcément par O : elle sert seulement à vérifier. Deux suffisent.
+
+<span class="score">Score : `@score` / 5</span>
+
+1. [➡️ Question 6](e9-6)
+2. [📘 Revoir cette notion](n9-5)
+
+## e9-6
+
+### Question 6 / 6 · La distance d’un point à une droite
+AM = 5 cm, AH = 3 cm et AN = 4 cm, où M, H et N sont sur (d) et (AH) ⊥ (d). Quelle est la distance de A à (d) ?
+
+1) [3 cm](e9-6 ok)
+2) [5 cm](e9-6 ko1)
+3) [4 cm](e9-6 ko2)
+
+## e9-6 ok
+
+`@score = calc(@score+1)`
+### ✅ Juste !
+(AH) est perpendiculaire à (d) : la distance est AH = 3 cm.
+
+<span class="score">Score : `@score` / 6</span>
+
+1. [🏁 Voir mon score](e9 bilan)
+
+## e9-6 ko1
+
+### ❌ Ce n’est pas ça.
+Tu as répondu **5 cm**. La bonne réponse était **3 cm**.
+
+AM est mesuré en biais. La distance se mesure sur la perpendiculaire : AH = 3 cm.
+
+<span class="score">Score : `@score` / 6</span>
+
+1. [🏁 Voir mon score](e9 bilan)
+2. [📘 Revoir cette notion](n9-6)
+
+## e9-6 ko2
+
+### ❌ Ce n’est pas ça.
+Tu as répondu **4 cm**. La bonne réponse était **3 cm**.
+
+AN est mesuré en biais. La distance se mesure sur la perpendiculaire : AH = 3 cm.
+
+<span class="score">Score : `@score` / 6</span>
+
+1. [🏁 Voir mon score](e9 bilan)
+2. [📘 Revoir cette notion](n9-6)
+
+## e9 bilan
+
+### 🏁 Résultat : <span class="score">`@score` / 6</span>
+
+`if @score==6`
+🏆 **Parfait !** Tu maîtrises le chapitre 9. Essaie le défi pour aller plus loin !
+`endif`
+
+`if @score>=3 && @score<6`
+👍 **Bien joué !** Revois les notions où tu t’es trompé, puis recommence pour faire un sans-faute.
+`endif`
+
+`if @score<3`
+💪 **Courage !** Reprends les notions une par une avec mes explications, puis refais l’entraînement : tu vas progresser.
+`endif`
+
+1. [🔁 Recommencer](Entraînement 9)
+2. [📘 Revoir les notions](Chapitre 9)
+3. [🧩 Le défi du chapitre 9](Défi 9)
+4. [📝 Plus d’exercices sur le site](link:https://mchautard2-hash.github.io/maths-6e/#/ch/9)
+5. [🏠 Menu](Menu principal)
+
+## Défi 9
+
+### 🧩 Défi : La chaîne de droites
+On sait que (d1) ⊥ (d2), (d2) // (d3) et (d3) ⊥ (d4).  
+**Que peut-on dire des droites (d1) et (d4) ?**
+
+1) [(d1) // (d4)](Défi 9 ok)
+2) [(d1) ⊥ (d4)](Défi 9 ko1)
+3) [On ne peut rien dire](Défi 9 ko2)
+4. [💡 Un indice, s’il te plaît](Défi 9 indice)
+
+## Défi 9 indice
+
+### 💡 Indice
+Commence par (d1) et (d3). Tu sais que (d2) // (d3), et que (d1) est perpendiculaire à (d2).
+
+1. [🧩 Je reprends le défi](Défi 9)
+
+## Défi 9 ok
+
+### 🏆 Défi réussi !
+Étape 1 : (d2) // (d3) et (d1) ⊥ (d2), donc (d1) ⊥ (d3). Étape 2 : (d1) et (d4) sont perpendiculaires à (d3), donc (d1) // (d4).
+
+1. [🧩 Un autre défi](Défis)
+2. [🏠 Menu](Menu principal)
+
+## Défi 9 ko1
+
+### 🤔 Pas encore…
+Tu as répondu **(d1) ⊥ (d4)**. On a (d1) ⊥ (d3) et (d4) ⊥ (d3). Deux droites perpendiculaires à une même troisième sont parallèles.
+
+1. [🔁 Je réessaie](Défi 9)
+2. [💡 Un indice](Défi 9 indice)
+
+## Défi 9 ko2
+
+### 🤔 Pas encore…
+Tu as répondu **On ne peut rien dire**. Si, en deux étapes ! D’abord (d1) ⊥ (d3), puis (d1) // (d4).
+
+1. [🔁 Je réessaie](Défi 9)
+2. [💡 Un indice](Défi 9 indice)
+
 ## Enquêtes
 - enquête
 - tâche complexe
@@ -5791,7 +6585,8 @@ Une situation de la vie réelle, résolue étape par étape. À chaque étape, c
 5. [🕵️ Les crêpes de la classe](Enquête 5)
 6. [🕵️ L’arroseur du jardin](Enquête 6)
 7. [🕵️ Le nombre mystère](Enquête 7)
-8. [🏠 Menu](Menu principal)
+8. [🕵️ La guirlande du chapiteau](Enquête 8)
+9. [🏠 Menu](Menu principal)
 
 ## Enquête 1
 
@@ -6687,6 +7482,156 @@ Voici la solution complète, comme on la rédige :
 1. [🕵️ Une autre enquête](Enquêtes)
 2. [🏠 Menu](Menu principal)
 
+## Enquête 8
+
+### 🕵️ La guirlande du chapiteau
+Un mât est planté au milieu de la piste [AB] d’un cirque, perpendiculairement au sol : il est sur la **médiatrice de [AB]**. Une guirlande part de A, monte au sommet M du mât et redescend en B. On sait que **MA = 7,5 m** et **AB = 9 m**. La guirlande coûte **4 €** le mètre.
+
+On résout ça en 5 étapes. Prends ton brouillon !
+
+1. [🔍 Étape 1](Enquête 8 étape 1)
+2. [↩️ Autre enquête](Enquêtes)
+
+## Enquête 8 étape 1
+
+### 🔍 Étape 1 / 5
+Combien mesure MB (en m) ?
+
+1) [7,5 m](Enquête 8 étape 1 ok)
+2) [75 m](Enquête 8 étape 1 indice)
+3) [0,75 m](Enquête 8 étape 1 indice)
+
+## Enquête 8 étape 1 ok
+
+### ✅ Exact !
+M est sur la médiatrice de [AB], donc il est à égale distance de A et de B : MB = MA = 7,5 m.
+
+1. [➡️ Étape 2](Enquête 8 étape 2)
+
+## Enquête 8 étape 1 indice
+
+### 🤔 Pas tout à fait…
+💡 M est sur la médiatrice de [AB] : que sais-tu de MA et de MB ?
+
+1. [🔁 Je réessaie](Enquête 8 étape 1)
+
+## Enquête 8 étape 2
+
+### 🔍 Étape 2 / 5
+Quelle est la longueur de la guirlande (en m) ?
+
+1) [15 m](Enquête 8 étape 2 ok)
+2) [16 m](Enquête 8 étape 2 indice)
+3) [14 m](Enquête 8 étape 2 indice)
+
+## Enquête 8 étape 2 ok
+
+### ✅ Exact !
+MA + MB = 7,5 + 7,5 = 15 m.
+
+1. [➡️ Étape 3](Enquête 8 étape 3)
+
+## Enquête 8 étape 2 indice
+
+### 🤔 Pas tout à fait…
+💡 Elle va de A à M, puis de M à B.
+
+1. [🔁 Je réessaie](Enquête 8 étape 2)
+
+## Enquête 8 étape 3
+
+### 🔍 Étape 3 / 5
+Combien coûte la guirlande (en €) ?
+
+1) [60 €](Enquête 8 étape 3 ok)
+2) [61 €](Enquête 8 étape 3 indice)
+3) [59 €](Enquête 8 étape 3 indice)
+
+## Enquête 8 étape 3 ok
+
+### ✅ Exact !
+15 × 4 = 60 €.
+
+1. [➡️ Étape 4](Enquête 8 étape 4)
+
+## Enquête 8 étape 3 indice
+
+### 🤔 Pas tout à fait…
+💡 4 € pour chaque mètre.
+
+1. [🔁 Je réessaie](Enquête 8 étape 3)
+
+## Enquête 8 étape 4
+
+### 🔍 Étape 4 / 5
+À quelle distance de A se trouve le pied du mât (en m) ?
+
+1) [4,5 m](Enquête 8 étape 4 ok)
+2) [45 m](Enquête 8 étape 4 indice)
+3) [0,45 m](Enquête 8 étape 4 indice)
+
+## Enquête 8 étape 4 ok
+
+### ✅ Exact !
+Le pied du mât est le milieu de [AB] : 9 ÷ 2 = 4,5 m.
+
+1. [➡️ Étape 5](Enquête 8 étape 5)
+
+## Enquête 8 étape 4 indice
+
+### 🤔 Pas tout à fait…
+💡 La médiatrice coupe [AB] en son milieu.
+
+1. [🔁 Je réessaie](Enquête 8 étape 4)
+
+## Enquête 8 étape 5
+
+### 🔍 Étape 5 / 5
+On ajoute un ruban au sol, de A à B, pour fermer le triangle. Quel est le périmètre du triangle MAB (en m) ?
+
+1) [24 m](Enquête 8 étape 5 ok)
+2) [25 m](Enquête 8 étape 5 indice)
+3) [23 m](Enquête 8 étape 5 indice)
+
+## Enquête 8 étape 5 ok
+
+### ✅ Exact !
+15 + 9 = 24 m.
+
+1. [🏆 Voir la solution complète](Enquête 8 fin)
+
+## Enquête 8 étape 5 indice
+
+### 🤔 Pas tout à fait…
+💡 La guirlande, plus la piste.
+
+1. [🔁 Je réessaie](Enquête 8 étape 5)
+
+## Enquête 8 fin
+
+### 🏆 Enquête résolue !
+Voici la solution complète, comme on la rédige :
+
+1) Combien mesure MB (en m) ?  
+→ M est sur la médiatrice de [AB], donc il est à égale distance de A et de B : MB = MA = 7,5 m.
+
+2) Quelle est la longueur de la guirlande (en m) ?  
+→ MA + MB = 7,5 + 7,5 = 15 m.
+
+3) Combien coûte la guirlande (en €) ?  
+→ 15 × 4 = 60 €.
+
+4) À quelle distance de A se trouve le pied du mât (en m) ?  
+→ Le pied du mât est le milieu de [AB] : 9 ÷ 2 = 4,5 m.
+
+5) On ajoute un ruban au sol, de A à B, pour fermer le triangle. Quel est le périmètre du triangle MAB (en m) ?  
+→ 15 + 9 = 24 m.
+
+**La guirlande mesure **15 m** et coûte **60 €**.**
+
+1. [🕵️ Une autre enquête](Enquêtes)
+2. [🏠 Menu](Menu principal)
+
 ## Lexique
 - lexique
 - vocabulaire
@@ -6705,7 +7650,8 @@ Voici la solution complète, comme on la rédige :
 6. [🔟 Chapitre 6 : Fractions décimales et nombres décimaux](Lexique 6)
 7. [⭕ Chapitre 7 : Cercle, polygones et triangles](Lexique 7)
 8. [🧮 Chapitre 8 : Opérations sur les nombres décimaux](Lexique 8)
-9. [🏠 Menu](Menu principal)
+9. [🧭 Chapitre 9 : Propriétés des droites, médiatrice, distance](Lexique 9)
+10. [🏠 Menu](Menu principal)
 
 ## Lexique 1
 
@@ -7723,4 +8669,97 @@ Nombre proche du résultat exact, donné à l’unité, au dixième, au centièm
 
 1. [📘 Comprendre le chapitre 8](Chapitre 8)
 2. [🔎 Les autres mots du chapitre 8](Lexique 8)
+3. [🏠 Menu](Menu principal)
+
+## Lexique 9
+
+### 🔎 Les mots du chapitre 9
+
+1. [Démonstration](Mot Démonstration)
+2. [Médiatrice d’un segment](Mot Médiatrice d’un segment)
+3. [Milieu](Mot Milieu)
+4. [Équidistant](Mot Équidistant)
+5. [Droites concourantes](Mot Droites concourantes)
+6. [Cercle circonscrit à un triangle](Mot Cercle circonscrit à un triangle)
+7. [Distance d’un point à une droite](Mot Distance d’un point à une droite)
+8. [↩️ Autre chapitre](Lexique)
+
+## Mot Démonstration
+- démonstration
+
+### 🔎 Démonstration
+Texte qui prouve un résultat à partir de ce que l’on sait et des propriétés du cours, sans s’appuyer sur « ce que l’on voit ».
+
+*Chapitre 9 : Propriétés des droites, médiatrice, distance*
+
+1. [📘 Comprendre le chapitre 9](Chapitre 9)
+2. [🔎 Les autres mots du chapitre 9](Lexique 9)
+3. [🏠 Menu](Menu principal)
+
+## Mot Médiatrice d’un segment
+- médiatrice d’un segment
+
+### 🔎 Médiatrice d’un segment
+Droite perpendiculaire à ce segment et passant par son milieu.
+
+<div class="fig"><svg viewBox="0 0 150 84" width="150"><line x1="15" y1="52" x2="135" y2="52" stroke="#222" stroke-width="2"/><line x1="75" y1="4" x2="75" y2="80" stroke="#1d4f91" stroke-width="2"/><polyline points="75,42 85,42 85,52" fill="none" stroke="#222" stroke-width="1.6"/><g stroke="#222" stroke-width="1.8"><path d="M42 58 l6 -12 M102 58 l6 -12"/><path d="M11 48 l8 8 M19 48 l-8 8 M131 48 l8 8 M139 48 l-8 8"/></g><g font-size="12" text-anchor="middle"><text x="15" y="70">A</text><text x="135" y="70">B</text><text x="67" y="66">I</text><text x="88" y="14" fill="#1d4f91">(d)</text></g></svg></div>
+
+*Chapitre 9 : Propriétés des droites, médiatrice, distance*
+
+1. [📘 Comprendre le chapitre 9](Chapitre 9)
+2. [🔎 Les autres mots du chapitre 9](Lexique 9)
+3. [🏠 Menu](Menu principal)
+
+## Mot Équidistant
+- équidistant
+
+### 🔎 Équidistant
+À égale distance. M est équidistant de A et de B quand MA = MB.
+
+<div class="fig"><svg viewBox="0 0 150 96" width="150"><line x1="20" y1="70" x2="130" y2="70" stroke="#222" stroke-width="2"/><line x1="75" y1="2" x2="75" y2="92" stroke="#1d4f91" stroke-width="2"/><path d="M75 20 L20 70 M75 20 L130 70" stroke="#222" stroke-width="1.6" fill="none"/><g stroke="#222" stroke-width="1.6"><path d="M43 39 l8 9 M47 36 l8 9 M107 39 l-8 9 M103 36 l-8 9"/></g><g font-size="12" text-anchor="middle"><text x="12" y="75">A</text><text x="139" y="75">B</text><text x="87" y="20">M</text></g></svg></div>
+
+*Chapitre 9 : Propriétés des droites, médiatrice, distance*
+
+1. [📘 Comprendre le chapitre 9](Chapitre 9)
+2. [🔎 Les autres mots du chapitre 9](Lexique 9)
+3. [🏠 Menu](Menu principal)
+
+## Mot Droites concourantes
+- droites concourantes
+
+### 🔎 Droites concourantes
+Droites qui passent toutes par un même point.
+
+*Chapitre 9 : Propriétés des droites, médiatrice, distance*
+
+1. [📘 Comprendre le chapitre 9](Chapitre 9)
+2. [🔎 Les autres mots du chapitre 9](Lexique 9)
+3. [🏠 Menu](Menu principal)
+
+## Mot Cercle circonscrit à un triangle
+- cercle circonscrit à un triangle
+
+### 🔎 Cercle circonscrit à un triangle
+Cercle qui passe par les trois sommets du triangle. Son centre est le point commun aux trois médiatrices.
+
+<div class="fig"><svg viewBox="0 0 120 108" width="120"><circle cx="60" cy="54" r="46" fill="none" stroke="#1d4f91" stroke-width="2"/><polygon points="45,10.500 19,75 103,70" fill="none" stroke="#222" stroke-width="2"/><g stroke="#1d4f91" stroke-width="1.2" stroke-dasharray="4 3"><path d="M60 54 L45 10.500 M60 54 L19 75 M60 54 L103 70"/></g><path d="M56 50 l8 8 M64 50 l-8 8" stroke="#222" stroke-width="1.8"/><g font-size="12" text-anchor="middle"><text x="38" y="11">A</text><text x="9" y="84">B</text><text x="113" y="78">C</text><text x="66" y="46">O</text></g></svg></div>
+
+*Chapitre 9 : Propriétés des droites, médiatrice, distance*
+
+1. [📘 Comprendre le chapitre 9](Chapitre 9)
+2. [🔎 Les autres mots du chapitre 9](Lexique 9)
+3. [🏠 Menu](Menu principal)
+
+## Mot Distance d’un point à une droite
+- distance d’un point à une droite
+
+### 🔎 Distance d’un point à une droite
+Longueur du plus court chemin entre le point et la droite. On la mesure sur la perpendiculaire à la droite passant par le point.
+
+<div class="fig"><svg viewBox="0 0 150 84" width="150"><line x1="5" y1="62" x2="145" y2="62" stroke="#222" stroke-width="2"/><line x1="70" y1="10" x2="70" y2="62" stroke="#c0392b" stroke-width="3"/><path d="M70 10 L30 62 M70 10 L115 62" stroke="#777" stroke-width="1.4" stroke-dasharray="4 3" fill="none"/><polyline points="70,52 80,52 80,62" fill="none" stroke="#222" stroke-width="1.6"/><path d="M66 6 l8 8 M74 6 l-8 8" stroke="#222" stroke-width="1.8"/><g font-size="12" text-anchor="middle"><text x="57" y="14">A</text><text x="70" y="77">H</text><text x="136" y="56">(d)</text></g></svg></div>
+
+*Chapitre 9 : Propriétés des droites, médiatrice, distance*
+
+1. [📘 Comprendre le chapitre 9](Chapitre 9)
+2. [🔎 Les autres mots du chapitre 9](Lexique 9)
 3. [🏠 Menu](Menu principal)

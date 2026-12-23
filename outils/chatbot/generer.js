@@ -7,7 +7,7 @@ const ctx = { window: {}, document: { addEventListener() {}, querySelector() { r
 const load = f => vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/^const (\w+)\s*=/gm, 'var $1 ='), ctx, { filename: f });
 ['js/util.js', 'js/svg.js', 'js/poser.js', 'js/config.js', 'js/icones.js', 'js/carte.js'].forEach(load);
 vm.runInContext('var CARTES = {};', ctx);
-for (let n = 1; n <= 8; n++) load(`js/cartes/ch${n}.js`);
+for (let n = 1; n <= 9; n++) load(`js/cartes/ch${n}.js`);
 load('js/taches.js'); load('js/hibou-contenu.js');
 const { HIBOU, CARTES, TACHES, CHAPITRES } = ctx;
 

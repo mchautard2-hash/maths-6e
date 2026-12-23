@@ -232,6 +232,12 @@ const Hibou = (() => {
     'Multiplier par 10, 100, 0,1…': ['multiplier par 10', 'multiplier par 100', 'multiplier par 1000', 'multiplier par 0,1', 'decaler virgule'],
     'Convertir des longueurs': ['convertir', 'conversion', 'tableau de conversion', 'metre centimetre', 'unite longueur'],
     'Multiplier deux décimaux': ['virgule multiplication', 'multiplication decimal', 'multiplier decimal', 'virgule produit'],
+    'Démontrer en trois étapes': ['faire une demonstration', 'rediger demonstration', 'trois etapes', 'etapes demonstration', 'comment prouver'],
+    'La médiatrice d’un segment': ['mediatrice', 'mediatrices', 'definition mediatrice'],
+    'À égale distance de deux points': ['egale distance', 'equidistant', 'propriete mediatrice', 'meme distance deux points'],
+    'Construire une médiatrice': ['tracer mediatrice', 'construire mediatrice', 'mediatrice compas', 'faire mediatrice'],
+    'Le cercle circonscrit à un triangle': ['cercle circonscrit', 'circonscrit', 'concourante', 'mediatrices triangle', 'centre cercle circonscrit'],
+    'La distance d’un point à une droite': ['distance point droite', 'distance droite', 'plus court chemin'],
     'Diviser un décimal par un entier': ['diviser decimal', 'division decimal', 'virgule quotient', 'division virgule'],
   };
   function notionsNotees(t) {
@@ -349,6 +355,8 @@ const Hibou = (() => {
     '7.triangles': ['triangle', 'isocele', 'equilateral', 'triangle rectangle', 'hypotenuse'], '7.construire': ['construire triangle', 'constructible'],
     '8.addsous': ['addition decimal', 'soustraction decimal', 'aligner virgule', 'operation decimal', 'calcul decimal'], '8.x10': ['multiplier par 10', 'multiplier par 100', 'multiplier par 1000', 'multiplier par 0,1', 'decaler virgule', 'par 10'],
     '8.conv': ['conversion', 'convertir', 'unite', 'metre', 'gramme', 'litre', 'cm', 'km'], '8.mult': ['multiplication decimal', 'multiplier decimal', 'calcul decimal'], '8.div': ['division decimal', 'diviser decimal', 'quotient decimal'], '8.problemes': ['probleme decimal', 'prix', 'monnaie', 'argent'],
+    '9.proprietes': ['propriete droite', 'trois proprietes', 'proprietes des droites'], '9.demo': ['demonstration trois etapes', 'rediger demonstration', 'je sais que'], '9.mediatrice': ['mediatrice', 'reconnaitre mediatrice'], '9.equidistance': ['egale distance', 'equidistant'], '9.construire': ['construire mediatrice', 'tracer mediatrice', 'mediatrice compas'],
+    '9.circonscrit': ['cercle circonscrit', 'circonscrit', 'mediatrices triangle', 'concourante'], '9.distance': ['distance point droite', 'distance droite', 'plus court chemin'],
   };
   function themeExercice(t, n0, strict) {
     const dec = /decima|virgule|\d,\d/.test(N(t)), ent = /entier/.test(N(t));

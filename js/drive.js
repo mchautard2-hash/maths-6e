@@ -5,6 +5,8 @@
 const DRIVE_SYNC_URL = 'https://script.google.com/macros/s/AKfycbzi3AuxRvMu0Y4i1bO7jDaLs0biveklpcmOfh8BICZqc74T4qDZRpi9stNsf73QHspE/exec';
 const Drive = {
   num(name) { const m = name.match(/(?:chapitre|ch)\s*(\d+)/i); return m ? +m[1] : null; },
+  // titre lisible : « Exercices_6e_symetrie_eleve.pdf » → « Fiche d’exercices »
+  titre(nom) { const t = nom.replace(/\.pdf$/i, '').replace(/_/g, ' ').replace(/\b(6e|6[eè]me|[eé]l[eè]ves?|imprimer)\b/gi, '').replace(/\s+/g, ' ').trim(); return /^(fiche (d['’ ]?)?)?exercices?\b/i.test(t) ? 'Fiche d’exercices' : t; },
   interdit: /corrig|correction|complet|professeur|prof\b|solution|reponse|réponse/i,
   analyse(dossiers) {
     for (const d of dossiers) {
@@ -17,7 +19,7 @@ const Drive = {
       c.fiches = c.fiches || [];
       for (const f of fiches) {
         const url = `https://drive.google.com/file/d/${f.id}/view`;
-        if (!c.fiches.some(x => x[1] === url)) c.fiches.push([f.name.replace(/\.pdf$/i, '').replace(/_/g, ' '), url]);
+        if (!c.fiches.some(x => x[1] === url)) c.fiches.push([this.titre(f.name), url]);
       }
     }
   },
@@ -27,7 +29,7 @@ const Drive = {
     try { data = JSON.parse(localStorage.getItem('drive6e') || 'null'); } catch (e) {}
     if (data) this.analyse(data.dossiers);
     try {
-      const ctl = new AbortController(); setTimeout(() => ctl.abort(), 6000);
+      const ctl = new AbortController(); setTimeout(() => ctl.abort(), 25000);
       const r = await fetch(DRIVE_SYNC_URL, { signal: ctl.signal });
       data = await r.json(); this.analyse(data.dossiers);
       try { localStorage.setItem('drive6e', JSON.stringify(data)); } catch (e) {}

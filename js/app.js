@@ -151,7 +151,7 @@ function chapitre(n) {
     </section>
     ${c.evaluation ? `<section class="partie p-test"><h2><span class="p-num">${++num}</span> Prêt pour le contrôle ?</h2>
       <a class="tuile large" href="${c.evaluation}" target="_blank" rel="noopener"><span class="t-ico">${ICO.note}</span><span><span class="t-tit">Contrôle blanc sur 10</span><span class="t-txt">40 minutes, comme en classe : cours, QCM, exercices, raisonnement et tâche complexe. Le corrigé détaillé et le barème sont à la fin.</span></span><span class="t-go">Ouvrir le PDF →</span></a>
-      <ol class="etapes"><li><b>Imprime les pages 1 et 2</b>${[3, 5, 7].includes(n) ? ' <b>à 100 %</b> (sinon les longueurs seront fausses)' : ', ou réponds sur une feuille'}.</li><li><b>Cherche sans aide</b> : pas de cours, pas de calculatrice.</li><li><b>Corrige-toi</b> avec les pages 3 et 4, compte tes points et remplis ton bilan.</li></ol>
+      <ol class="etapes"><li><b>Imprime les pages 1 et 2</b>${[3, 5, 7, 9].includes(n) ? ' <b>à 100 %</b> (sinon les longueurs seront fausses)' : ', ou réponds sur une feuille'}.</li><li><b>Cherche sans aide</b> : pas de cours, pas de calculatrice.</li><li><b>Corrige-toi</b> avec les pages 3 et 4, compte tes points et remplis ton bilan.</li></ol>
     </section>` : ''}
     ${MATHIX[n] ? `<section class="partie p-jeux"><h2><span class="p-num">${++num}</span> S’entraîner en jouant</h2>
       <p class="p-intro">Touche un bouton : le jeu ou l’exercice s’ouvre dans un nouvel onglet.</p><div class="ronds">

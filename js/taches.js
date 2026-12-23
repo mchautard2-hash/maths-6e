@@ -50,4 +50,12 @@ const TACHES = [
       { q: 'Quel est mon chiffre des centaines ?', r: 6, indice: 'Le double de 3.', expl: '2 × 3 = 6.' },
       { q: 'Qui suis-je ?', r: 4025630, indice: 'Écris 4 025 puis les chiffres des centaines, des dizaines et des unités.', expl: '4 025 630.' },
     ], fin: 'Je suis <b>4 025 630</b> : quatre-millions-vingt-cinq-mille-six-cent-trente.' },
+  { ch: [9, 8], titre: 'La guirlande du chapiteau', intro: 'Un mât est planté au milieu de la piste [AB] d’un cirque, perpendiculairement au sol : il est sur la <b>médiatrice de [AB]</b>. Une guirlande part de A, monte au sommet M du mât et redescend en B. On sait que <b>MA = 7,5 m</b> et <b>AB = 9 m</b>. La guirlande coûte <b>4 €</b> le mètre.',
+    etapes: [
+      { q: 'Combien mesure MB (en m) ?', r: 7.5, unite: 'm', indice: 'M est sur la médiatrice de [AB] : que sais-tu de MA et de MB ?', expl: 'M est sur la médiatrice de [AB], donc il est à égale distance de A et de B : MB = MA = 7,5 m.' },
+      { q: 'Quelle est la longueur de la guirlande (en m) ?', r: 15, unite: 'm', indice: 'Elle va de A à M, puis de M à B.', expl: 'MA + MB = 7,5 + 7,5 = 15 m.' },
+      { q: 'Combien coûte la guirlande (en €) ?', r: 60, unite: '€', indice: '4 € pour chaque mètre.', expl: '15 × 4 = 60 €.' },
+      { q: 'À quelle distance de A se trouve le pied du mât (en m) ?', r: 4.5, unite: 'm', indice: 'La médiatrice coupe [AB] en son milieu.', expl: 'Le pied du mât est le milieu de [AB] : 9 ÷ 2 = 4,5 m.' },
+      { q: 'On ajoute un ruban au sol, de A à B, pour fermer le triangle. Quel est le périmètre du triangle MAB (en m) ?', r: 24, unite: 'm', indice: 'La guirlande, plus la piste.', expl: '15 + 9 = 24 m.' },
+    ], fin: 'La guirlande mesure <b>15 m</b> et coûte <b>60 €</b>.' },
 ];
