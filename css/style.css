@@ -223,3 +223,14 @@ svg.placer .cible { cursor:pointer; } svg.placer .cible:hover { fill:rgba(29,79,
 table.pose sup.mil { left:0; right:0; top:4px; font-size:12px; }
 .bra .def { font-size:13.5px; margin-top:4px; padding-top:3px; border-top:1px dotted var(--bc, #999); }
 @media print { .bra .def { font-size:9.5pt; } }
+
+/* ---- le hibou des maths ---- */
+.hibou-accueil { margin-top:16px; }
+.ch-ico.hib { border-color:#5a3e1b; }
+.chat { border:1.5px solid var(--ligne); border-radius:10px; padding:12px; height:52vh; min-height:300px; overflow-y:auto; background:#fbfaf6; display:flex; flex-direction:column; gap:10px; }
+.msg { display:flex; gap:8px; align-items:flex-start; max-width:88%; } .msg .txt { border-radius:12px; padding:8px 12px; line-height:1.45; }
+.msg.lui .txt { background:#fff; border:1.5px solid #d9cba8; } .msg.moi { align-self:flex-end; } .msg.moi .txt { background:var(--bleu); color:#fff; }
+.msg .txt pre { font-family:'Courier New', monospace; font-size:16px; background:#f3f0e6; color:var(--ink); padding:6px 10px; border-radius:6px; margin:6px 0; overflow-x:auto; }
+.av-h { flex:none; } .attente .txt { font-style:italic; color:var(--mut); }
+.raccourcis { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; } .rac { font-size:14.5px; padding:4px 10px; }
+.saisie { display:flex; gap:8px; } .saisie textarea { flex:1; font:inherit; font-size:16px; padding:8px 10px; border:1.5px solid #888; border-radius:8px; resize:vertical; }

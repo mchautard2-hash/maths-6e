@@ -10,7 +10,8 @@ function menu() {
     : `<div class="chap-item off"><span class="ci-ico">${ICO.chap(c.n)}</span><span class="ci-txt"><span class="ci-n">Chapitre ${c.n}</span><span class="ci-t">${c.titre}</span><span class="ci-th">Pas encore disponible</span></span></div>`;
   $('#app').innerHTML = `<h1>Les chapitres de 6<sup>e</sup></h1>
     <p class="intro">Choisis un chapitre : tu y trouveras le cours et son corrigé, une carte mentale, des exercices corrigés et une révision interactive.</p>
-    <div class="chap-list">${CHAPITRES.map(item).join('')}</div>`;
+    <div class="chap-list">${CHAPITRES.map(item).join('')}</div>
+    <a class="tuile large hibou-accueil" href="#/hibou"><span class="t-ico">${ICO.revision}</span><span><span class="t-tit">Le hibou des maths</span><span class="t-txt">Une question de maths ? Le hibou t’explique, te propose des exercices guidés, des défis et des tâches complexes.</span></span><span class="t-go">Discuter →</span></a>`;
 }
 // Les documents du Drive s'affichent dans le site (aperçu intégré), sans renvoyer vers le Drive.
 const DOCS = {};
@@ -43,6 +44,7 @@ function chapitre(n) {
       ${tuile(c.supp, ICO.imprimer, 'Énoncé à imprimer', 'Les mêmes exercices en PDF', true)}
     </div>` : ''}
     <h2>Réviser</h2>
+    ${tuile(`#/ch/${n}/hibou`, `<svg class="ico" viewBox="0 0 80 90" aria-hidden="true"><ellipse cx="40" cy="55" rx="28" ry="32" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="29" cy="42" r="9" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="51" cy="42" r="9" fill="none" stroke="currentColor" stroke-width="4"/><path d="M16 30 L22 14 L32 26 M64 30 L58 14 L48 26" fill="none" stroke="currentColor" stroke-width="5"/></svg>`, 'Le hibou des maths', 'Pose tes questions, demande une explication, un exercice guidé ou un défi', false)}
     ${BANKS[n] ? `<a class="tuile large" href="#/ch/${n}/quiz"><span class="t-ico">${ICO.revision}</span><span><span class="t-tit">Révision interactive</span><span class="t-txt">Environ 24 questions (40 minutes au plus), corrigées une à une avec une explication. La difficulté s’adapte à tes réponses et un bilan par compétence est donné à la fin.</span></span><span class="t-go">Commencer →</span></a>` : `<p class="nd">La révision interactive de ce chapitre sera bientôt disponible.</p>`}
 `;
 }
@@ -99,7 +101,8 @@ function route() {
   const h = location.hash.replace(/^#\/?/, '').split('/');
   window.scrollTo(0, 0); const tp = document.getElementById('tip'); if (tp) tp.style.display = 'none';
   if (h[0] === 'licence') return licence();
-  if (h[0] === 'ch' && h[1]) { const n = +h[1]; if (h[2] === 'doc' && h[3]) return doc(n, h[3]); const v = { quiz, carte, exercices }[h[2]]; return v ? v(n) : chapitre(n); }
+  if (h[0] === 'hibou') return Hibou.page(null);
+  if (h[0] === 'ch' && h[1]) { const n = +h[1]; if (h[2] === 'doc' && h[3]) return doc(n, h[3]); if (h[2] === 'hibou') return Hibou.page(n); const v = { quiz, carte, exercices }[h[2]]; return v ? v(n) : chapitre(n); }
   menu();
 }
 window.addEventListener('hashchange', route);
