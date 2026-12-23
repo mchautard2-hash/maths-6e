@@ -441,3 +441,6 @@ input, select, textarea { font-size:max(16px, 1em); } /* pas de zoom automatique
   .chat-barre a, .chat-barre button { padding:6px 2px; font-size:13px; }
 }
 @media (max-width:720px) { .chat-barre label { white-space:nowrap; } .chat-barre select { min-width:0; } }
+.p-jeux { --pc:#6a3d9a; --pf:#f4eefa; }
+.p-intro { font-size:14.5px; color:var(--mut); margin:4px 0 8px; }
+@media print { .p-jeux { display:none; } }

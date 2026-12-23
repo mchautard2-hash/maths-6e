@@ -45,12 +45,12 @@ const MATHIX = {
   1: [['https://www.mathix.org/nombre_en_lettres/index.html', '✍️', 'Écrire les nombres en lettres', 'Remplis des chèques : 4 niveaux, ta réponse est vérifiée']],
   2: [['https://mathix.org/mathador', '🎯', 'Mathadorix', 'Atteins un nombre cible avec + − × ÷ : du calcul mental en jeu'],
       ['https://www.mathix.org/course-produit/', '🏎️', 'Course au produit', 'Une course de voitures où il faut connaître ses tables de multiplication']],
-  3: [['https://mathix.org/mots-croises/', '🔤', 'Mots croisés de géométrie', 'Choisis la grille « vocabulaire de géométrie » : segment, droite, milieu…']],
   4: [['https://mathix.org/rullo_produit', '🧩', 'Rullo produit', 'Un casse-tête où les critères de divisibilité sont la clé'],
       ['https://mathix.org/labydiv2', '🌀', 'Labyrinthe de la divisibilité', 'Sors du labyrinthe grâce aux critères de divisibilité par 2, 3, 4, 5 et 9 (sur ordinateur : il se joue avec les flèches du clavier)']],
   5: [['https://mathix.org/permis_equerre/', '📐', 'Passer le permis équerre', 'Tracer des perpendiculaires et des parallèles avec méthode, puis obtenir son permis']],
   6: [['https://www.mathix.org/differentes_ecritures_nombres/', '🔢', 'Différentes écritures d’un nombre', 'Fraction décimale, décomposition, partie entière et partie décimale : à toi de les écrire'],
       ['https://mathix.org/arrondi', '🎯', 'Arrondir un nombre', '10 questions d’arrondi corrigées']],
+  7: [['https://mathix.org/mots-croises/', '🔤', 'Mots croisés de géométrie', 'Grille « vocabulaire de géométrie » : rayon, diamètre, centre, triangles rectangle, isocèle, équilatéral…']],
   8: [['https://www.mathix.org/division_assistee/', '➗', 'Division assistée', 'Pose une division décimale pas à pas : chaque chiffre est vérifié (5 niveaux)'],
       ['https://mathix.org/calcul_mental_nombres_maudits/', '🧙', 'Les nombres maudits', 'Calcul mental sur les décimaux : choisis le niveau « 6e Initiation »']],
   10: [['https://mathix.org/fraction', '🍰', 'Construis les fractions', 'Assemble des parts de disque (demis, tiers, quarts…) pour représenter chaque fraction, niveau après niveau'],
@@ -88,11 +88,14 @@ function chapitre(n) {
     </div></section>
     <section class="partie p-eval"><h2><span class="p-num">2</span> S’évaluer et réviser</h2><div class="tuiles">
       ${EXOS[n] ? tuile(`#/ch/${n}/exercices`, ICO.survol, 'Exercices corrigés', `${EXOS[n]} exercices : touche (ou survole) un exercice pour voir sa correction`, false) : ''}
-      ${(MATHIX[n] || []).map(m => tuile(m[0], `<span aria-hidden="true" style="font-size:28px">${m[1]}</span>`, m[2], m[3] + ' <i>(site Mathix, nouvel onglet)</i>', true)).join('')}
     </div>
     ${BANKS[n] ? `<a class="tuile large" href="#/ch/${n}/quiz"><span class="t-ico">${ICO.revision}</span><span><span class="t-tit">Révision interactive</span><span class="t-txt">Environ 24 questions (40 minutes au plus), corrigées une à une avec une explication. La difficulté s’adapte à tes réponses et un bilan par compétence est donné à la fin.</span></span><span class="t-go">Commencer →</span></a>` : `<p class="nd">La révision interactive de ce chapitre sera bientôt disponible.</p>`}
     </section>
-    <section class="partie p-hibou"><h2><span class="p-num">3</span> Besoin d’aide ? Le hibou des maths</h2><div class="tuiles">
+    ${MATHIX[n] ? `<section class="partie p-jeux"><h2><span class="p-num">3</span> S’entraîner en jouant</h2>
+      <p class="p-intro">Des exercices et des jeux interactifs du site Mathix, choisis pour ce chapitre. Ils s’ouvrent dans un nouvel onglet.</p><div class="tuiles">
+      ${MATHIX[n].map(m => tuile(m[0], `<span aria-hidden="true" style="font-size:28px">${m[1]}</span>`, m[2], m[3], true)).join('')}
+    </div></section>` : ''}
+    <section class="partie p-hibou"><h2><span class="p-num">${MATHIX[n] ? 4 : 3}</span> Besoin d’aide ? Le hibou des maths</h2><div class="tuiles">
       ${tuile(`#/ch/${n}/hibou`, hibIco, 'Le hibou des maths', 'Il t’explique les notions avec des exemples, te pose des questions et corrige tes erreurs', false)}
     </div></section>
 `;
