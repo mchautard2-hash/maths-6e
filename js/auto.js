@@ -575,7 +575,7 @@ const Auto = (() => {
     const g = TH.comparer.g; TH.arrondir.g.push(g[1], g[2], g[8]); TH.encadrer.g.push(g[3], g[4], g[5]); TH.comparer.g = [0, 6, 7, 9].map(i => g[i]);
     TH.comparer.g.push(
       () => { const e = ri(1, 9), a = ri(1, 8), L = shuffle([r(e + a / 10), r(e + a / 100), r(e + (a * 10 + 5) / 100), r(e + (a + 1) / 10)]), T = [...L].sort((x, y) => x - y), g2 = Math.random() < 0.5; return N(`Voici quatre nombres : ${L.map(F).join(' ; ')}. On les range du plus ${g2 ? 'petit au plus grand' : 'grand au plus petit'}. Lequel est en deuxième position ?`, g2 ? T[1] : T[2], `${(g2 ? T : [...T].reverse()).map(F).join(g2 ? ' < ' : ' > ')}.`); },
-      () => { const e = ri(1, 9), a = ri(1, 9), b = ri(1, 9), x = `${e},${a}`, y = `${e},${a === 9 ? 8 : a - 1 || 0}${b}${ri(1, 9)}`; return Q('Qui a le plus grand nombre ?', `Zoé : ${x}`, [`Tom : ${y}`], `On compare les dixièmes : ${a} est plus grand que ${a === 9 ? 8 : a - 1}. Le nombre de chiffres après la virgule ne compte pas.`); });
+      () => { const e = ri(1, 9), a = ri(1, 9), b = ri(1, 9), x = `${e},${a}`, y = `${e},${a === 9 ? 8 : a - 1 || 0}${b}${ri(1, 9)}`; const P2 = shuffle(['Zoé', 'Tom']); return Q('Qui a le plus grand nombre ?', `${P2[0]} : ${x}`, [`${P2[1]} : ${y}`], `On compare les dixièmes : ${a} est plus grand que ${a === 9 ? 8 : a - 1}. Le nombre de chiffres après la virgule ne compte pas.`); });
   }
 
   // ---------- stockage local
