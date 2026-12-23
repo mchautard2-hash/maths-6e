@@ -33,11 +33,11 @@ function chapitre(n) {
       ${tuile(c.corrige, ICO.corrige, 'Cours corrigé', 'PDF à imprimer, réponses en bleu', true)}
       ${CARTES[n] ? tuile(`#/ch/${n}/carte`, ICO.carte, 'Carte mentale', 'L’essentiel du chapitre sur une page', false) : ''}
     </div>
-    <h2>S’entraîner</h2><div class="tuiles">
+    ${(EXOS[n] || fiches) ? `<h2>S’entraîner</h2><div class="tuiles">
       ${EXOS[n] ? tuile(`#/ch/${n}/exercices`, ICO.survol, 'Exercices corrigés', `${EXOS[n]} exercices : la correction apparaît au survol`, false) : ''}
       ${EXOS[n] ? tuile(c.supp, ICO.imprimer, 'Énoncé à imprimer', 'Les mêmes exercices en PDF', true) : ''}
       ${fiches}
-    </div>
+    </div>` : ''}
     <h2>Réviser</h2>
     ${BANKS[n] ? `<a class="tuile large" href="#/ch/${n}/quiz"><span class="t-ico">${ICO.revision}</span><span><span class="t-tit">Révision interactive</span><span class="t-txt">Environ 24 questions (40 minutes au plus), corrigées une à une avec une explication. La difficulté s’adapte à tes réponses et un bilan par compétence est donné à la fin.</span></span><span class="t-go">Commencer →</span></a>` : `<p class="nd">La révision interactive de ce chapitre sera bientôt disponible.</p>`}
     ${c.dossier ? `<p class="note">${ICO.dossier} <a href="${c.dossier}" target="_blank" rel="noopener">Tous les documents du chapitre sur le Drive</a></p>` : ''}`;

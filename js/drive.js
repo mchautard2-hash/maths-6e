@@ -5,7 +5,7 @@
 const DRIVE_SYNC_URL = 'https://script.google.com/macros/s/AKfycbzi3AuxRvMu0Y4i1bO7jDaLs0biveklpcmOfh8BICZqc74T4qDZRpi9stNsf73QHspE/exec';
 const Drive = {
   num(name) { const m = name.match(/(?:chapitre|ch)\s*(\d+)/i); return m ? +m[1] : null; },
-  interdit: /corrig|correction|professeur|prof\b|solution/i,
+  interdit: /corrig|correction|complet|professeur|prof\b|solution|reponse|réponse/i,
   analyse(dossiers) {
     for (const d of dossiers) {
       const n = this.num(d.name); if (!n) continue;
