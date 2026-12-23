@@ -109,7 +109,7 @@ const Hibou = (() => {
   }
   function menu() {
     S.attente = null;
-    boutons([['📘 Comprendre une leçon', choisirLecon], ['✏️ Un exercice', () => exercice()], ['🎯 Tester un chapitre', () => choisirCh(n => entrainement(n))], ['🧩 Un défi', () => defi()], ['🕵️ Une enquête', () => enquete()], ['🧮 Vérifier un calcul', () => { dit('Écris ton calcul, avec ou sans ton résultat. Par exemple : <b>245 × 12 = 2 940</b>, <b>52,3 − 7,86</b> ou <b>853 : 7</b>.'); boutons([['🏠 Menu', menu]]); }], ['⏱️ Séance de 10 min', () => seance()], ['🦉 Que me conseilles-tu ?', conseil], ['📈 Mes progrès', progres]].concat(aRevoir().length ? [['🔁 Revoir mes erreurs', revoirErreurs]] : []));
+    boutons([['📘 Comprendre une leçon', choisirLecon], ['✏️ Un exercice', () => exercice()], ['🎯 Tester un chapitre', () => choisirCh(n => entrainement(n))], ['🧩 Un défi', () => defi()], ['🕵️ Une enquête', () => enquete()], ['🧮 Vérifier un calcul', () => { dit('Écris ton calcul, avec ou sans ton résultat. Par exemple : <b>245 × 12 = 2 940</b>, <b>52,3 − 7,86</b> ou <b>853 : 7</b>.'); boutons([['🏠 Menu', menu]]); }], ['⚡ Questions flash', () => flash(null)], ['⏱️ Séance de 10 min', () => seance()], ['🦉 Que me conseilles-tu ?', conseil], ['📈 Mes progrès', progres]].concat(aRevoir().length ? [['🔁 Revoir mes erreurs', revoirErreurs]] : []));
   }
   function envoyer(t) {
     t = (t || '').trim(); if (!t) return; vider(); $('#msg-h').value = ''; $('#msg-h').style.height = ''; moi(t);
@@ -258,6 +258,45 @@ const Hibou = (() => {
   ];
   function dico(t) { let b = null, bs = 0; for (const d of DICO) { const sc = score(t, d.cles); if (sc > bs) { bs = sc; b = d; } } return bs >= 4 ? { ...b, sc: bs } : null; }
 
+  // ---------- questions flash (automatismes, esprit « course aux nombres »)
+  const AUTO_CLES = { complements: ['complement', 'complement a 100', 'faire 100'], presque: ['ajouter 9', 'ajouter 99', 'enlever 9', 'soustraire 9'], double: ['double', 'moitie', 'triple'], tables: ['table', 'tables', 'tables de multiplication'],
+    x10: ['multiplier par 10', 'diviser par 10', 'par 100', 'par 1000', 'par 0,1'], astuces: ['calcul astucieux', 'astuce', 'calcul malin', 'multiplier par 5', 'multiplier par 25', 'multiplier par 11'], manquant: ['nombre manquant', 'terme manquant', 'a trou', 'trou'],
+    numeration: ['ecriture des nombres', 'numeration', 'recomposer', 'milliers centaines'], fracdec: ['fraction decimale'], fractions: ['fraction', 'fractions', 'fraction d une quantite', 'quart', 'tiers'], decimaux: ['calcul decimal', 'operation decimal', 'addition decimal'],
+    comparer: ['comparer', 'arrondir', 'arrondi', 'encadrer', 'plus grand'], graduee: ['droite graduee', 'graduation', 'abscisse'], division: ['reste', 'division', 'divisible', 'multiple', 'paquet'], durees: ['duree', 'heure', 'minute', 'horaire'],
+    mesures: ['conversion', 'convertir', 'unite', 'perimetre', 'aire', 'longueur', 'masse', 'contenance'], problemes: ['probleme', 'programme de calcul', 'fois plus', 'de plus que', 'nombres qui se suivent'], pourcent: ['pourcentage', 'pourcentages', 'pour cent', 'solde', 'proportionnalite', 'prix'], odg: ['ordre de grandeur', 'estimer'] };
+  function autoTheme(t) { let b = null, bs = 0; for (const k in AUTO_CLES) { const sc = score(t, AUTO_CLES[k]); if (sc > bs) { bs = sc; b = k; } } return bs >= 3 ? b : null; }
+  function flash(id, n = 5) {
+    const th = id && Auto.TH[id];
+    S.attente = { type: 'flash', id, L: [], i: 0, n, score: 0, essai: 0 }; S.ctx = null;
+    dit(`⚡ <b>Questions flash${th ? ` : ${th.nom}` : ''}</b> ! ${n} questions rapides, avec la correction après chacune. Prêt ?`);
+    questionFlash();
+  }
+  function questionFlash() {
+    const a = S.attente;
+    if (a.i >= a.n) {
+      dit(`🏁 <b>${a.score} / ${a.n}</b> du premier coup. ${a.score === a.n ? '🏆 Bravo, sans faute !' : a.score >= a.n * 0.6 ? '👍 Bien joué !' : '💪 Continue à t’entraîner, ça viendra !'}<br>Pour aller plus loin : la <a href="#/automatismes">course aux nombres et le défi du jour</a>.`);
+      S.attente = null; return boutons([['⚡ Encore 5 questions', () => flash(a.id)], ['🔀 Un autre thème', () => flash(null)], ['🏃 La course aux nombres', () => { location.hash = '#/automatismes'; }], ['🏠 Menu', menu]]);
+    }
+    const id = a.id || U.pick(Object.keys(Auto.TH)), q = Auto.generer(id); a.q = q; a.essai = 0;
+    dit(`<span class="small">Question ${a.i + 1} / ${a.n} · ${Auto.TH[q.th].ico} ${Auto.TH[q.th].nom}</span><br><b>${q.e}</b>${q.fig ? `<div class="fig-h">${q.fig}</div>` : ''}${q.c ? '' : '<form class="rep-inline"><label><input inputmode="decimal" autocomplete="off" size="7"></label> <button class="btn petit">Valider</button></form>'}`);
+    boutons((q.c ? q.c.map(c => [c, () => repondreFlash(c)]) : []).concat([['🙋 Je ne sais pas', () => repondreFlash(null)], ['⏹️ Arrêter', menu]]));
+  }
+  function repondreFlash(v) {
+    const a = S.attente, q = a.q; if (!q) return false;
+    if (v !== null && q.c && !q.c.includes(v)) { const c = q.c.find(x => N(x) === N(v)); if (!c) return false; v = c; }
+    const ok = v === null ? false : Auto.juste(q, v);
+    if (ok === null) return false;
+    const bonne = q.c ? q.a : F(q.a);
+    if (!ok && v !== null && a.essai === 0) {
+      a.essai = 1; const f = [...document.querySelectorAll('#chat .rep-inline')].pop(); if (f) f.querySelectorAll('input,button').forEach(i => { i.disabled = false; if (i.tagName === 'INPUT') i.value = ''; });
+      const dg = q.c ? '' : diagnostiquer({ type: 'num', answer: q.a, enonce: q.e }, U.parseNum(v), v);
+      dit(`❌ Pas tout à fait…${dg} Réessaie une fois !`); if (q.c) boutons(q.c.filter(c => c !== v).map(c => [c, () => repondreFlash(c)]).concat([['🙋 Je ne sais pas', () => repondreFlash(null)]])); return true;
+    }
+    if (ok && a.essai === 0) a.score++;
+    dit(`${ok ? `✅ ${a.essai ? 'Oui, c’est bien ' + bonne + '.' : U.pick(['Bravo !', 'Exact !', 'Parfait !'])}` : `La bonne réponse est <b>${bonne}</b>.`}<div class="expl">💡 ${q.x}</div>`);
+    a.i++; questionFlash(); return true;
+  }
+
   // ---------- thèmes d'exercices : formulations d'élèves → générateur de questions
   const THEMES = {
     '1.chiffres': ['ecrire en chiffres', 'nombre en chiffres', 'dictee de nombres'], '1.lettres': ['en lettres', 'ecrire lettres', 'orthographe nombres', 'nombres en lettres'],
@@ -304,6 +343,7 @@ const Hibou = (() => {
       if (reponse(t, nt)) return;
     }
     if (A(nt, /\b(mes progres|progression|mon niveau|mes resultats|mes scores|mon score)\b/)) return progres();
+    if (A(nt, /\b(calcul mental|calculs mentaux|automatismes?|questions? flash|flash|course aux nombres|can|questions rapides|calcul rapide)\b/)) return flash(autoTheme(t.replace(/calcul mental|automatismes?|flash|course aux nombres/gi, '')));
     if (A(nt, /\b(seance|sceance|session|10 minutes|dix minutes|programme de revision|plan de travail)\b/)) return seance((nt.match(/chapitre (\d)/) || [])[1] ? +(nt.match(/chapitre (\d)/))[1] : null);
     if (A(nt, /\b(conseil\w*|par quoi (je )?commence|je fais quoi|que dois je faire|quoi faire|on fait quoi|que me proposes)\b/)) return conseil();
     if (A(nt, /^(au revoir|bye|salut a plus|a plus|a\+|bonne nuit|a demain|je dois y aller|je m en vais|ciao|tchao)\b/)) return bilanSession();
@@ -334,6 +374,7 @@ const Hibou = (() => {
     if (A(nt, /\b(teste moi|test|quiz|interro|evaluation|score|controle blanc)\b/) && chNum) return entrainement(chNum);
     if (demandeExo) {
       if (A(nt, /\b(controle|interro|evaluation)\b/) && !themeExercice(t) && !chNum) { dit('Un contrôle bientôt ? 💪 Dis-moi sur quel chapitre, et je te fais réviser : d’abord la leçon, puis des questions.'); return choisirCh(n => entrainement(n)); }
+      if (!chNum && !themeExercice(t) && autoTheme(t)) return flash(autoTheme(t));
       if (/\b(facile|simple|pas trop dur)\b/.test(nt)) S.niv = 1; if (/\b(dur|difficile|complique)\b/.test(nt)) S.niv = 3;
       return exercice(chNum, t);
     }
@@ -375,7 +416,7 @@ const Hibou = (() => {
     incompris(t);
   }
   function incompris(t) {
-    if (S.attente && ['choix', 'defi', 'exo'].includes(S.attente.type)) { dit('Je n’ai pas reconnu ta réponse 🤔. Clique sur une des réponses proposées (ou écris-la), ou demande-moi un <b>indice</b>. Tu peux aussi écrire « menu » pour faire autre chose.'); return; }
+    if (S.attente && ['choix', 'defi', 'exo', 'flash', 'table', 'guide'].includes(S.attente.type)) { dit('Je n’ai pas reconnu ta réponse 🤔. Clique sur une des réponses proposées (ou écris-la), ou demande-moi un <b>indice</b>. Tu peux aussi écrire « menu » pour faire autre chose.'); return; }
     const proches = NOTIONS().map(x => [x, mots(t).reduce((s, w) => s + [x.titre, ...x.motsCles].join(' ').split(/\s+/).map(N).filter(c => c.length > 3 && (c.startsWith(w.slice(0, 4)) || lev(c, w) <= 2)).length, 0)]).filter(a => a[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map(a => a[0]);
     dit(`Hmm 🤔, je n’ai pas bien compris${proches.length ? '. Tu parles peut-être de :' : '.'}${proches.length ? '' : '<br>Tu peux m’écrire par exemple :<br>• <i>c’est quoi un multiple ?</i><br>• <i>comment on pose une division ?</i><br>• <i>est-ce que 2 345 est divisible par 3 ?</i><br>• <i>arrondis 8,725 au dixième</i><br>• <i>donne-moi un exercice sur les fractions décimales</i>'}`);
     boutons(proches.map(x => [`📘 ${x.titre}`, () => notion(x)]).concat([['📘 Choisir une leçon', choisirLecon], ['🏠 Menu', menu]]));
@@ -525,13 +566,15 @@ const Hibou = (() => {
   function reponse(t, nt) {
     const a = S.attente; if (!a) return false;
     const court = t.trim().split(/\s+/).length <= 4 && !/[+×*÷:\/=]|\d\s*[x−-]\s*\d/.test(t);
-    if (!court && a.type !== 'choix' && a.type !== 'defi') return false;
+    if (!court && a.type !== 'choix' && a.type !== 'defi' && !(a.type === 'flash' && a.q && a.q.c)) return false;
     if ((a.type === 'guide' || a.type === 'table') && !/\d/.test(t)) return false;
+    if (a.type === 'flash' && !a.q.c && !/\d/.test(t)) return false;
     if (a.type === 'choix') return repondreChoix(t);
     if (a.type === 'defi') return repondreDefi(t);
     if (a.type === 'enquete') return repondreEnquete(t);
     if (a.type === 'guide') return repondreGuide(t);
     if (a.type === 'table') return repondreTable(t);
+    if (a.type === 'flash') return repondreFlash(t);
     const q = a.q; let ok;
     if (q.type === 'qcm') { const c = q.choices.find(x => N(x) === nt || N(x).replace(/\s/g, '') === nt.replace(/\s/g, '')); if (!c) { const i = '123456'.indexOf(nt) >= 0 ? +nt - 1 : 'abcdef'.indexOf(nt); if (i >= 0 && q.choices[i]) return reponse(q.choices[i], N(q.choices[i])); return false; } ok = c === q.answer; }
     else if (q.type === 'num') { const x = U.parseNum((t.match(/-?\d[\d\s\u202f]*(?:[.,]\d+)?/) || [''])[0]); if (isNaN(x)) return false; ok = [].concat(q.answer).some(v => Math.abs(v - x) < 1e-9); a.val = x; }

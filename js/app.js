@@ -8,16 +8,34 @@ function menu() {
   const item = c => dispo(c)
     ? `<a class="chap-item th-${c.theme}" href="#/ch/${c.n}"><span class="ci-ico">${ICO.chap(c.n)}</span><span class="ci-txt"><span class="ci-n">Chapitre ${c.n}</span><span class="ci-t">${c.titre}</span><span class="ci-th">${THEMES[c.theme]}</span></span></a>`
     : `<div class="chap-item off th-${c.theme}"><span class="ci-ico">${ICO.chap(c.n)}</span><span class="ci-txt"><span class="ci-n">Chapitre ${c.n}</span><span class="ci-t">${c.titre}</span><span class="ci-th">Pas encore disponible</span></span></div>`;
-  $('#app').innerHTML = `<h1>Les chapitres de 6<sup>e</sup></h1>
-    <p class="intro">Choisis un chapitre : tu y trouveras le cours et son corrigé, une carte mentale, des exercices corrigés et une révision interactive.</p>
-    <div class="chap-list">${CHAPITRES.map(item).join('')}</div>
-    <h2>Pour s’entraîner aussi</h2>
-    <a class="tuile large" href="#/tables"><span class="t-ico tb-ico" aria-hidden="true">×</span><span><span class="t-tit">Tables de multiplication</span><span class="t-txt">Révise tes tables en jouant : apprendre, course contre le robot, chrono, et tes calculs pièges.</span></span><span class="t-go">Jouer →</span></a>
+  let dj = null; try { const d = JSON.parse(localStorage.getItem('auto6e') || '{}'); dj = (d.jour || {})[new Date().toISOString().slice(0, 10)]; } catch (e) {}
+  const nb = CHAPITRES.filter(dispo).length;
+  const groupe = (th, titre, ico) => { const L = CHAPITRES.filter(c => c.theme === th); return L.length ? `<div class="groupe"><h3><span aria-hidden="true">${ico}</span> ${titre}</h3><div class="chap-list">${L.map(item).join('')}</div></div>` : ''; };
+  $('#app').innerHTML = `<section class="hero">
+      <div class="hero-txt"><p class="hero-hello">Bienvenue en 6<sup>e</sup> ! 👋</p>
+        <h1>Les maths, pas à pas</h1>
+        <p>Le site de la classe de M. C. : les <b>cours</b> et leurs corrigés, des <b>exercices corrigés</b>, des <b>révisions en jeu</b>… et un hibou pour t’aider.</p>
+        <p class="hero-btns"><a class="btn" href="#chapitres">📚 Mes chapitres</a> <a class="btn ghost" href="#/automatismes">⚡ ${dj != null ? `Défi du jour : ${dj} / 10 ✔` : 'Le défi du jour'}</a></p></div>
+      ${'<svg viewBox="0 0 220 200" class="hero-hibou" aria-hidden="true"><g font-weight="700" font-size="26" fill="#9db7df"><text x="8" y="40">+</text><text x="180" y="52">×</text><text x="12" y="170">÷</text><text x="186" y="168">=</text><text x="40" y="104" font-size="18">3,5</text><text x="160" y="110" font-size="18">½</text></g><ellipse cx="110" cy="118" rx="58" ry="66" fill="#f4e3c4" stroke="#5a3e1b" stroke-width="5"/><path d="M70 74 L60 34 L94 62 M150 74 L160 34 L126 62" fill="#f4e3c4" stroke="#5a3e1b" stroke-width="5" stroke-linejoin="round"/><circle cx="88" cy="98" r="20" fill="#fff" stroke="#5a3e1b" stroke-width="4"/><circle cx="132" cy="98" r="20" fill="#fff" stroke="#5a3e1b" stroke-width="4"/><circle cx="92" cy="100" r="8" fill="#1b2233"/><circle cx="128" cy="100" r="8" fill="#1b2233"/><circle cx="95" cy="97" r="2.5" fill="#fff"/><circle cx="131" cy="97" r="2.5" fill="#fff"/><path d="M102 116 L110 130 L118 116 Z" fill="#e8a33a" stroke="#5a3e1b" stroke-width="2"/><path d="M80 150 q30 18 60 0" fill="none" stroke="#e3cfa6" stroke-width="5" stroke-linecap="round"/><path d="M66 60 h88 l-44 -22 z" fill="#1d4f91"/><rect x="104" y="38" width="12" height="6" fill="#1d4f91"/><path d="M154 60 v22" stroke="#e8a33a" stroke-width="3"/><circle cx="154" cy="84" r="4" fill="#e8a33a"/></svg>'}
+    </section>
+    <section class="raccourcis-accueil" aria-label="Accès rapides">
+      <a class="rac-carte rc-auto" href="#/automatismes"><span class="rc-ico">⚡</span><b>Automatismes</b><span>Questions flash corrigées : course aux nombres, défi du jour</span></a>
+      <a class="rac-carte rc-tables" href="#/tables"><span class="rc-ico">✖️</span><b>Tables de multiplication</b><span>Course contre le robot, chrono, tes pièges</span></a>
+      <a class="rac-carte rc-hibou" href="#/hibou"><span class="rc-ico">🦉</span><b>Le hibou des maths</b><span>Une question ? Il explique, corrige et te fait progresser</span></a>
+    </section>
+    <h2 id="chapitres">📚 Les chapitres <span class="h2-info">${nb} disponible${nb > 1 ? 's' : ''} sur ${CHAPITRES.length}, les autres arrivent au fil de l’année</span></h2>
+    <p class="intro">Dans chaque chapitre : le cours et son corrigé, la fiche d’exercices, une carte mentale, des exercices corrigés et une révision interactive.</p>
+    ${groupe('nombres', 'Nombres et calculs', '🔢')}${groupe('geo', 'Espace et géométrie', '📐')}${groupe('grandeurs', 'Grandeurs et mesures', '📏')}${groupe('donnees', 'Organisation et gestion de données', '📊')}
+    <h2>🧰 Pour s’entraîner aussi</h2>
     <div class="tuiles">
-      <a class="tuile" href="https://mathix.org/permis_equerre/" target="_blank" rel="noopener"><span class="t-ico" aria-hidden="true">📐</span><span><span class="t-tit">Passer le permis équerre</span><span class="t-txt">S’entraîner à reconnaître et tracer des angles droits (site Mathix, s’ouvre dans un nouvel onglet)</span></span></a>
-      <a class="tuile" href="https://mathix.org/permis_rapporteur/" target="_blank" rel="noopener"><span class="t-ico" aria-hidden="true">🧭</span><span><span class="t-tit">Passer le permis rapporteur</span><span class="t-txt">S’entraîner à mesurer des angles (site Mathix, s’ouvre dans un nouvel onglet)</span></span></a>
+      <a class="tuile" href="https://mathix.org/permis_equerre/" target="_blank" rel="noopener"><span class="t-ico" aria-hidden="true">📐</span><span><span class="t-tit">Passer le permis équerre</span><span class="t-txt">Reconnaître et tracer des angles droits (site Mathix, nouvel onglet)</span></span></a>
+      <a class="tuile" href="https://mathix.org/permis_rapporteur/" target="_blank" rel="noopener"><span class="t-ico" aria-hidden="true">🧭</span><span><span class="t-tit">Passer le permis rapporteur</span><span class="t-txt">Mesurer des angles (site Mathix, nouvel onglet)</span></span></a>
     </div>
-    <a class="tuile large hibou-accueil" href="#/hibou"><span class="t-ico">${ICO.revision}</span><span><span class="t-tit">Le hibou des maths</span><span class="t-txt">Une question de maths ? Le hibou t’explique, te propose des exercices guidés, des défis et des tâches complexes.</span></span><span class="t-go">Discuter →</span></a>`;
+    <details class="parents"><summary>👨‍👩‍👧 Pour les parents : comment utiliser ce site ?</summary>
+      <ul><li><b>Le cours</b> : votre enfant le complète en classe ; le <b>cours corrigé</b> permet de vérifier et de réviser.</li>
+      <li><b>Un peu chaque jour</b> vaut mieux que beaucoup la veille : 10 minutes d’automatismes ou de tables suffisent.</li>
+      <li>Avant un contrôle : la <b>carte mentale</b>, puis les <b>exercices corrigés</b> (correction au survol) et la <b>révision interactive</b>.</li>
+      <li>Aucun compte, aucune donnée personnelle collectée : les résultats restent sur votre appareil.</li></ul></details>`;
 }
 // Les documents du Drive s'affichent dans le site (aperçu intégré), sans renvoyer vers le Drive.
 const DOCS = {};
@@ -110,12 +128,15 @@ function licence() {
 // un lien vers la page déjà affichée (même adresse) doit quand même la recharger
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash && !e.ctrlKey && !e.metaKey) { e.preventDefault(); route(); } });
 function route() {
+  if (location.hash === '#chapitres') { const e = document.getElementById('chapitres'); if (e) { e.scrollIntoView({ behavior: 'smooth' }); return; } location.hash = '#/'; return; }
   const h = location.hash.replace(/^#\/?/, '').split('/');
   const ph = h[0] === 'hibou' || h[2] === 'hibou' ? 'hibou' : h[2] === 'carte' ? 'cours' : ['exercices', 'quiz'].includes(h[2]) ? 'eval' : '';
   document.body.dataset.p = ph;
   window.scrollTo(0, 0); const tp = document.getElementById('tip'); if (tp) tp.style.display = 'none';
   if (typeof Tables !== 'undefined') Tables.stop();
+  if (typeof Auto !== 'undefined') Auto.stop();
   if (h[0] === 'tables') return Tables.page();
+  if (h[0] === 'automatismes') return Auto.page();
   if (h[0] === 'licence') return licence();
   if (h[0] === 'hibou') return Hibou.page(null);
   if (h[0] === 'ch' && h[1]) { const n = +h[1]; if (h[2] === 'doc' && h[3]) return doc(n, h[3]); if (h[2] === 'hibou') return Hibou.page(n); const v = { quiz, carte, exercices }[h[2]]; return v ? v(n) : chapitre(n); }
