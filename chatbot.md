@@ -94,6 +94,44 @@ Essaie un mot du cours (*multiple*, *demi-droite*, *arrondir*, *corde*…) ou ch
 2. [🔎 Chercher un mot du cours](Lexique)
 3. [🏠 Menu](Menu principal)
 
+## Hors sujet
+- fortnite
+- minecraft
+- roblox
+- jeu vidéo
+- jeux vidéo
+- youtube
+- tiktok
+- football
+- foot
+- musique
+- chanson
+- film
+- série
+- dessin animé
+- manga
+- pokémon
+- météo
+- blague
+- tu aimes
+- qui es-tu
+- ton âge
+- quel âge
+- ta couleur préférée
+- histoire
+- anglais
+- français
+- géographie
+- sciences
+
+🦉 Ça a l’air chouette, mais moi je suis un hibou des **mathématiques** : je ne sais parler que de maths !
+
+On s’y remet ?
+
+1. [📘 Comprendre une leçon](Comprendre)
+2. [🧩 Relever un défi](Défis)
+3. [🏠 Menu](Menu principal)
+
 ## Comprendre
 - comprendre
 - leçon
