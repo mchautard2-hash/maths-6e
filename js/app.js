@@ -251,5 +251,6 @@ window.addEventListener('resize', () => Carte.liens());
 window.addEventListener('beforeprint', () => setTimeout(() => Carte.liens(), 0));
 window.addEventListener('DOMContentLoaded', () => {
   Carte.init(); route();
-  Drive.charger().then(() => { if (!/quiz/.test(location.hash)) route(); });
+  const avant = JSON.stringify(CHAPITRES);   // on ne réaffiche que l'accueil ou une page de chapitre, et seulement si le Drive apporte du nouveau
+  Drive.charger().then(() => { if (/^(#\/?)?$|^#\/ch\/\d+$/.test(location.hash) && JSON.stringify(CHAPITRES) !== avant) { const y = scrollY; route(); scrollTo(0, y); } });
 });
