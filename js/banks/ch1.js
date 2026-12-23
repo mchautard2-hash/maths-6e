@@ -18,7 +18,7 @@ function fautes(n) {
   if (/vingts/.test(s)) out.push(s.replace('vingts', 'vingt'));
   if (/vingt-/.test(s)) out.push(s.replace('vingt-', 'vingts-'));
   if (/millions/.test(s)) out.push(s.replace('millions', 'million'));
-  out.push(s.replace(/-/g, ' ').replace(/ et /g, ' et '));
+  if ((s.match(/-/g) || []).length >= 2) out.push(s.replace('-', ' '));   // faux dans les deux orthographes
   return out.filter(x => x !== s);
 }
 window.BANKS = window.BANKS || {};
@@ -38,7 +38,7 @@ BANKS[1] = [
         () => pick([ri(2, 9) * 100 * 1e6, ri(2, 9) * 1e6 + 80 * 1000 + ri(1, 999), ri(200, 999) * 1000 + ri(200, 980), ri(2, 9) * 1e9 + ri(2, 9) * 1e5])];
       let n, f; for (let t = 0; t < 20; t++) { n = pools[l - 1](); f = fautes(n); if (f.length >= 2) break; }
       return qcm(`Quelle est l'écriture correcte de <b>${fr(n)}</b> ?`, L(n), shuffle(f),
-        `Règles : on met des traits d'union entre tous les mots ; « mille » est invariable ; « cent » et « vingt » prennent un s seulement s'ils sont multipliés et ne sont pas suivis d'un autre nombre ; « million » et « milliard » prennent un s au pluriel.`);
+        `Règles du cours (orthographe de 1990) : on met des traits d'union entre tous les mots ; « mille » est invariable ; « cent » et « vingt » prennent un s seulement s'ils sont multipliés et ne sont pas suivis d'un autre nombre ; « million » et « milliard » prennent un s au pluriel.`);
     } },
   { id: 'chiffrede', nom: '« Chiffre des… » et « nombre de… »', partie: '③ Chiffre de / Nombre de',
     gen(l) {
