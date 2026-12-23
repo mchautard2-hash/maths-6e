@@ -1,0 +1,151 @@
+c'est quoi un chiffre|Chiffre
+cest koi la difference entre chiffre et nombre|Chiffre ou nombre
+je comprend pas les classes|classes
+comment on ecrit les nombres en lettre|Écrire un nombre en lettres
+est ce que cent prend un s|Écrire un nombre en lettres
+quand est ce que vingt prend un s|Écrire un nombre en lettres
+ecris 1 280 000 en lettres|un-million-deux-cent-quatre-vingt-mille
+comment on écrit 80 en lettres|quatre-vingts
+comment comparer deux nombres|Comparer
+c'est quoi l'ordre croissant|croissant
+range dans l'ordre décroissant 45 ; 54 ; 405|405 > 54 > 45
+c'est quoi encadrer|Encadrer
+c'est quoi intercaler|Intercaler
+c'est quoi une abscisse|Abscisse
+comment on lit une demi droite graduée|demi-droite graduée
+comment trouver la valeur d'une graduation|demi-droite graduée
+le chiffre des centaines de 45 712|7
+quel est le nombre de dizaines dans 3 482|348
+c'est quoi une somme|Somme
+c'est quoi un produit|Produit
+la différence c'est quoi|Différence
+c'est quoi un terme|Termes
+c'est quoi un facteur|Facteurs
+comment on pose une addition|Poser une addition
+comment on fait les retenues|retenue
+comment on pose une multiplication|Poser une multiplication
+pourquoi on met un zéro dans la multiplication|Poser une multiplication
+c'est quoi un ordre de grandeur|ordre de grandeur
+comment faire un ordre de grandeur|ordre de grandeur
+comment résoudre un problème|Résoudre un problème
+je sais pas quelle opération choisir|Résoudre un problème
+combien font 25 fois 4|100
+combien fait 1250 + 750|2 000
+calcule 9 x 8|72
+36 divisé par 4|9
+3 x 7 = 22|21
+c'est quoi un segment|Segment
+c'est quoi une droite|Droite
+c'est quoi une demi-droite|Demi-droite
+différence entre segment et droite|Segment, droite
+comment on note une demi droite|Segment, droite, demi-droite
+que veut dire le symbole appartient|Appartient
+que veut dire ∈|Appartient
+c'est quoi des points alignés|alignés
+c'est quoi des droites sécantes|sécantes
+c'est quoi le point d'intersection|intersection
+c'est quoi le milieu d'un segment|Milieu
+comment trouver le milieu|milieu
+c'est quoi un codage|Codage
+a quoi servent les petits traits sur une figure|Codage
+c'est quoi la division euclidienne|division euclidienne
+c'est quoi le quotient|Quotient
+c'est quoi le reste|Reste
+c'est quoi le dividende|Dividende
+c'est quoi un diviseur|Diviseur
+comment on pose une division|Poser une division
+je comprends pas la potence|Poser une division
+c'est quoi un multiple|Multiple
+c'est quoi divisible|Divisible
+comment savoir si un nombre est divisible par 3|Les critères de divisibilité
+critère de divisibilité par 9|critères de divisibilité
+comment savoir si un nombre est divisible par 4|critères de divisibilité
+est ce que 126 est divisible par 9|126 est divisible par 9
+135 est il divisible par 5|135 est divisible par 5
+48 est-il un multiple de 6|48 est un multiple de 6
+7 est-il un diviseur de 50|7 n’est pas un diviseur de 50
+les diviseurs de 24|1 ; 2 ; 3 ; 4 ; 6 ; 8 ; 12 ; 24
+liste des multiples de 7|Les premiers multiples de 7
+division euclidienne de 125 par 6|125 = 6 × 20 + 5
+que faire du reste dans un problème|que faire du reste
+c'est quoi des droites perpendiculaires|perpendiculaires
+c'est quoi des droites parallèles|parallèles
+comment tracer une perpendiculaire|Tracer avec l’équerre
+comment tracer une parallèle|Tracer avec l’équerre
+comment on utilise l'équerre|équerre
+c'est quoi les propriétés des droites|trois propriétés
+comment on rédige une démonstration|trois propriétés
+c'est quoi un angle droit|angle droit
+c'est quoi une fraction décimale|Fraction décimale
+c'est quoi un dixième|dixième
+c'est quoi la partie entière|Partie entière
+c'est quoi la partie décimale|Partie décimale
+c'est quoi les zéros inutiles|Zéros inutiles
+comment comparer des nombres décimaux|Comparer des nombres décimaux
+comment ranger des décimaux|Comparer des nombres décimaux
+comment on arrondit|Arrondi
+c'est quoi arrondir au dixième|Arrondi
+arrondi de 3,14159 au centième|3,14
+arrondis 7,5 à l'unité|8
+encadre 4,56 au dixième|4,5 < 4,56 < 4,6
+lequel est le plus grand 2,5 ou 2,45|2,5 > 2,45
+écris 3/10 en décimal|0,3
+37/100|0,37
+le chiffre des centièmes de 4,567|6
+c'est quoi un cercle|Cercle
+c'est quoi le rayon|Rayon
+c'est quoi le diamètre|Diamètre
+c'est quoi une corde|Corde
+c'est quoi un disque|Disque
+différence entre cercle et disque|disque
+c'est quoi un arc de cercle|Arc
+c'est quoi un polygone|Polygone
+c'est quoi un sommet|Sommet
+c'est quoi une diagonale|Diagonale
+c'est quoi un triangle isocèle|isocèle
+c'est quoi un triangle équilatéral|équilatéral
+c'est quoi un triangle rectangle|rectangle
+comment construire un triangle|Construire un triangle
+comment on trace un cercle|Cercle
+le rayon fait 5 cm quel est le diamètre|10
+diamètre de 9 cm rayon|4,5
+comment additionner des décimaux|Additionner et soustraire des décimaux
+comment multiplier par 10|Multiplier par 10
+multiplier par 0,1|Multiplier par 10, 100, 0,1
+comment convertir des mètres en centimètres|Convertir
+combien de cm dans 1 m|100
+3 m en cm|300
+1500 g en kg|1,5
+2 L en cL|200
+comment multiplier deux nombres décimaux|Multiplier deux décimaux
+où mettre la virgule dans une multiplication|Multiplier deux décimaux
+comment diviser un nombre décimal|Diviser un décimal
+c'est quoi une valeur approchée|Valeur approchée
+12,5 x 4|50
+15,6 : 3|5,2
+4,5 + 3,75|8,25
+10 - 2,5|7,5
+donne moi un exercice|Exercice
+je veux m'entraîner sur les décimaux|Exercice
+un exercice sur la division|Exercice
+fais moi réviser le chapitre 7|Exercice
+un exo sur les droites parallèles|Exercice
+teste moi sur le chapitre 4|Entraînement
+je veux un défi|Défi
+une énigme stp|Défi
+un problème|Enquête
+bonjour|Salut|Bonjour
+merci|plaisir|De rien|Avec plaisir|Content
+tu es qui|Hibou
+aide moi|Que veux-tu faire|menu|Menu|Comprendre
+j'ai un contrôle demain sur les fractions décimales|Fraction
+j'ai rien compris en maths aujourd'hui|Dis-moi ce que tu n’as pas compris|Choisis|Quel chapitre
+je déteste les maths|maths
+mon prof a dit que 0,5 c'est pareil que 0,50|Zéros inutiles
+pourquoi on peut pas diviser par 0|diviser par 0|0
+c'est quoi la table de 7|multiples de 7
+combien de côtés a un hexagone|6|hexagone
+combien de côtés a un pentagone|5|pentagone
+c'est quoi un quadrilatère|quadrilatère
+quelle est la moitié de 15|7,5
+le double de 2,4|4,8
