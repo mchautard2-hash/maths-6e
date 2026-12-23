@@ -34,7 +34,7 @@ function menu() {
       <ul><li><b>Le cours</b> : votre enfant le complète en classe ; le <b>cours corrigé</b> permet de vérifier et de réviser.</li>
       <li><b>Un peu chaque jour</b> vaut mieux que beaucoup la veille : 10 minutes d’automatismes ou de tables suffisent.</li>
       <li>Avant un contrôle : la <b>carte mentale</b>, puis les <b>exercices corrigés</b> (correction en touchant ou en survolant l’exercice) et la <b>révision interactive</b>.</li>
-      <li>Aucun compte, aucune donnée personnelle collectée : les résultats restent sur votre appareil.</li></ul></details>`;
+      <li>Aucun compte : les résultats restent sur votre appareil. Le site compte seulement le nombre de visites, sans savoir qui vient (<a href="#/licence">en savoir plus</a>).</li></ul></details>`;
 }
 // Les documents du Drive s'affichent dans le site (aperçu intégré), sans renvoyer vers le Drive.
 const DOCS = {};
@@ -42,30 +42,39 @@ const driveId = u => (String(u).match(/drive\.google\.com\/file\/d\/([\w-]+)/) |
 // Exercices interactifs de Mathix (mathix.org, A. Durand) retenus chapitre par chapitre :
 // uniquement des exerciseurs ou jeux pour élèves, au niveau 6e, en lien direct avec les notions du chapitre.
 const MATHIX = {
-  3: [['https://view.genial.ly/5f4ba947033a890d1cc221c9', '🧩', 'Éléments de géométrie', 'Activité interactive sur les points, droites, segments, demi-droites et leurs notations <i>(Genially de Juliette Hernando)</i>']],
-  9: [['https://view.genial.ly/605443027296780d847170cf', '📏', 'Propriétés des parallèles et perpendiculaires', 'Activité interactive pour apprendre à utiliser les propriétés des droites <i>(Genially de Juliette Hernando)</i>']],
-  12: [['https://view.genially.com/682d96607a6d3a29fe0c7c78', '🔎', 'Mener une enquête', 'Recueillir des données, les ranger dans un tableau et les représenter <i>(Genially de Juliette Hernando)</i>'], ['https://view.genial.ly/60b9dafe630d2a0d5a4fe0e5', '📊', 'Tableaux, diagrammes et graphiques', 'Lire et construire des tableaux, des diagrammes et des graphiques <i>(Genially de Juliette Hernando)</i>']],
-  14: [['https://view.genial.ly/5f4b6060e784e30d71863612', '⚖️', 'Proportionnalité', 'Activité interactive pour reconnaître et résoudre des situations de proportionnalité <i>(Genially de Juliette Hernando)</i>']],
-  16: [['https://view.genial.ly/6464a035197c0600131a5506', '💯', 'Pourcentage et proportion', 'Comprendre ce qu’est un pourcentage et l’utiliser <i>(Genially de Juliette Hernando)</i>'], ['https://view.genial.ly/60819e29632b090d940c2441', '🍰', 'Fraction d’une quantité et pourcentages', 'Calculer une fraction ou un pourcentage d’une quantité <i>(Genially de Juliette Hernando)</i>']],
-  19: [['https://view.genially.com/682f23bf5f475cd22f63b1fe', '🎲', 'Probabilités', 'Activité interactive pour découvrir le hasard et les premières probabilités <i>(Genially de Juliette Hernando)</i>']],
+  3: [['https://view.genial.ly/5f4ba947033a890d1cc221c9', '🧩', 'Éléments de géométrie', 'Associe figures et notations, complète des consignes de tracé : points, droites, segments, demi-droites <i>(Genially de Juliette Hernando)</i>']],
+  9: [['https://view.genially.com/5f6f4270be23070d182df8ba', '✂️', 'Médiatrice d’un segment', 'La leçon interactive sur la médiatrice <i>(Genially de Juliette Hernando)</i>'],
+      ['https://view.genial.ly/605443027296780d847170cf', '📏', 'Propriétés des parallèles et perpendiculaires', 'Les 3 propriétés, puis tes premières démonstrations <i>(Genially de Juliette Hernando)</i>']],
+  12: [['https://view.genially.com/682d96607a6d3a29fe0c7c78', '🔎', 'Mener une enquête', 'Enquête ou relevé ? Trouve la population et le caractère étudiés <i>(Genially de Juliette Hernando)</i>'], ['https://view.genial.ly/60b9dafe630d2a0d5a4fe0e5', '📊', 'Tableaux, diagrammes et graphiques', 'Lire et construire des tableaux, des diagrammes et des graphiques <i>(Genially de Juliette Hernando)</i>']],
+  14: [['https://view.genial.ly/5f4b6060e784e30d71863612', '⚖️', 'Proportionnalité', 'Vrai ou faux, questions flash et petits problèmes avec des tableaux <i>(Genially de Juliette Hernando)</i>']],
+  16: [['https://view.genial.ly/6464a035197c0600131a5506', '💯', 'Pourcentage et proportion', '10 calculs rapides (10 %, 25 %, 50 %…), puis des proportions à calculer <i>(Genially de Juliette Hernando)</i>'], ['https://view.genial.ly/60819e29632b090d940c2441', '🍰', 'Fraction d’une quantité et pourcentages', 'Calculer une fraction ou un pourcentage d’une quantité <i>(Genially de Juliette Hernando)</i>']],
+  19: [['https://view.genially.com/682f23bf5f475cd22f63b1fe', '🎲', 'Probabilités', 'Boules, cartes et dés : exprime une probabilité en fraction, en décimal et en pourcentage <i>(Genially de Juliette Hernando)</i>']],
   1: [['https://www.mathix.org/nombre_en_lettres/index.html', '✍️', 'Écrire les nombres en lettres', 'Remplis des chèques : 4 niveaux, ta réponse est vérifiée']],
   2: [['https://mathix.org/mathador', '🎯', 'Mathadorix', 'Atteins un nombre cible avec + − × ÷ : du calcul mental en jeu'],
       ['https://www.mathix.org/course-produit/', '🏎️', 'Course au produit', 'Une course de voitures où il faut connaître ses tables de multiplication']],
   4: [['https://mathix.org/rullo_produit', '🧩', 'Rullo produit', 'Un casse-tête où les critères de divisibilité sont la clé'],
-      ['https://mathix.org/labydiv2', '🌀', 'Labyrinthe de la divisibilité', 'Sors du labyrinthe grâce aux critères de divisibilité par 2, 3, 4, 5 et 9 (sur ordinateur : il se joue avec les flèches du clavier)']],
+      ['https://mathix.org/labydiv2', '🌀', 'Labyrinthe de la divisibilité', 'Sors du labyrinthe grâce aux critères de divisibilité par 2, 3, 4, 5 et 9 (sur ordinateur : il se joue avec les flèches du clavier)'],
+      ['https://view.genially.com/603793f022f12e0dabcdd8b3', '🍬', 'Divisions euclidiennes', 'Vocabulaire, égalités à compléter, questions flash et problèmes de partage <i>(Genially de Juliette Hernando)</i>']],
   5: [['https://mathix.org/permis_equerre/', '📐', 'Passer le permis équerre', 'Tracer des perpendiculaires et des parallèles avec méthode, puis obtenir son permis']],
   6: [['https://www.mathix.org/differentes_ecritures_nombres/', '🔢', 'Différentes écritures d’un nombre', 'Fraction décimale, décomposition, partie entière et partie décimale : à toi de les écrire'],
-      ['https://mathix.org/arrondi', '🎯', 'Arrondir un nombre', '10 questions d’arrondi corrigées']],
+      ['https://mathix.org/arrondi', '🎯', 'Arrondir un nombre', '10 questions d’arrondi corrigées'],
+      ['https://view.genially.com/60632642bfdb130d23f3803c', '↔️', 'Repérer, comparer, ranger, encadrer', 'Compare des décimaux avec &lt;, &gt; ou =, range-les et repère-les <i>(Genially de Juliette Hernando)</i>']],
   7: [['https://mathix.org/mots-croises/', '🔤', 'Mots croisés de géométrie', 'Grille « vocabulaire de géométrie » : rayon, diamètre, centre, triangles rectangle, isocèle, équilatéral…']],
   8: [['https://www.mathix.org/division_assistee/', '➗', 'Division assistée', 'Pose une division décimale pas à pas : chaque chiffre est vérifié (5 niveaux)'],
-      ['https://mathix.org/calcul_mental_nombres_maudits/', '🧙', 'Les nombres maudits', 'Calcul mental sur les décimaux : choisis le niveau « 6e Initiation »']],
+      ['https://mathix.org/calcul_mental_nombres_maudits/', '🧙', 'Les nombres maudits', 'Calcul mental sur les décimaux : choisis le niveau « 6e Initiation »'],
+      ['https://view.genially.com/5f3fd2c9c529860d7914ce78', '➕', 'Additions et soustractions de décimaux', 'Retrouve les opérations bien posées, puis entraîne-toi aux compléments <i>(Genially de Juliette Hernando)</i>']],
   10: [['https://mathix.org/fraction', '🍰', 'Construis les fractions', 'Assemble des parts de disque (demis, tiers, quarts…) pour représenter chaque fraction, niveau après niveau'],
-       ['https://mathix.org/regle_fraction', '📏', 'Mesurer avec une règle en fractions', 'Mesure des segments avec des règles graduées en demis, tiers, quarts…']],
-  11: [['https://mathix.org/permis_rapporteur/', '📐', 'Passer le permis rapporteur', 'Mesurer et construire des angles avec précision, puis obtenir son permis']],
-  13: [['https://mathix.org/transformation', '🦋', 'Construire le symétrique', 'Choisis « Symétrie axiale » dans le menu, trace le symétrique sur papier quadrillé, puis clique sur « Dessiner la solution » pour vérifier']],
-  15: [['https://mathix.org/conversion/', '📊', 'Le tableau de conversion', 'Place une longueur dans le tableau et vois où va la virgule']],
+       ['https://mathix.org/regle_fraction', '📏', 'Mesurer avec une règle en fractions', 'Mesure des segments avec des règles graduées en demis, tiers, quarts…'],
+      ['https://view.genially.com/5f48f021ab36c80d598909e1', '🧁', 'Fractions et partages', 'Aide à préparer un anniversaire en calculant des parts de gâteaux et de donuts <i>(Genially de Juliette Hernando)</i>']],
+  11: [['https://mathix.org/permis_rapporteur/', '📐', 'Passer le permis rapporteur', 'Mesurer et construire des angles avec précision, puis obtenir son permis'],
+      ['https://view.genially.com/5fb17d13adefec0d0e85ac68', '👀', 'Angles : vocabulaire et mesures', 'Reconnais les angles, estime des mesures à vue d’œil, utilise le rapporteur <i>(Genially de Juliette Hernando)</i>']],
+  13: [['https://mathix.org/transformation', '🦋', 'Construire le symétrique', 'Choisis « Symétrie axiale » dans le menu, trace le symétrique sur papier quadrillé, puis clique sur « Dessiner la solution » pour vérifier'],
+      ['https://view.genially.com/5f3fd323c529860d7914ce7c', '🗡️', 'Symétrie axiale', 'Place le symétrique d’un point ou d’une figure, avec et sans quadrillage <i>(Genially de Juliette Hernando)</i>']],
+  15: [['https://mathix.org/conversion/', '📊', 'Le tableau de conversion', 'Place une longueur dans le tableau et vois où va la virgule'],
+      ['https://view.genially.com/60c629a3e948810d27bf94f1', '🔁', 'Conversions', 'Longueurs et masses : cours, jeux et questions flash <i>(Genially de Juliette Hernando)</i>']],
   17: [['https://mathix.org/puzzle-zukei', '🔷', 'Zukei : trouve les quadrilatères', 'Retrouve carrés, rectangles, losanges… cachés dans une grille de points (43 niveaux)']],
-  18: [['https://mathix.org/perimaire', '🃏', 'Périmaire', 'Un jeu de cartes (IREM de Basse-Normandie) contre l’ordinateur pour ne plus confondre aire et périmètre']],
+  18: [['https://mathix.org/perimaire', '🃏', 'Périmaire', 'Un jeu de cartes (IREM de Basse-Normandie) contre l’ordinateur pour ne plus confondre aire et périmètre'],
+      ['https://view.genially.com/5f48fdc8098e410d71fc9107', '🟦', 'Aire ou périmètre ?', 'Comparer sans mesurer, vrai ou faux, compter les carreaux, dessiner en pixel art <i>(Genially de Juliette Hernando)</i>']],
   20: [['https://mathix.org/cube', '🧊', 'Empilements de cubes', 'Construis des empilements de cubes et fais-les tourner pour les voir sous tous les angles']],
 };
 function tuile(href, ico, titre, texte, ext) {
@@ -153,7 +162,9 @@ function licence() {
     <p>Ils sont diffusés sous licence <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr" target="_blank" rel="noopener license">Creative Commons Attribution – Pas d’utilisation commerciale – Pas de modification 4.0 International (CC BY-NC-ND 4.0)</a>.</p>
     <h2>Ce qui est autorisé</h2><ul class="liens"><li>Consulter, télécharger, imprimer et partager les documents, par exemple avec un camarade ou en classe.</li></ul>
     <h2>À condition de</h2><ul class="liens"><li><b>citer l’auteur</b> (« M. C., collège Jean Moulin ») et la licence ;</li><li><b>ne pas en faire un usage commercial</b> (vente, site payant…) ;</li><li><b>ne pas diffuser de version modifiée</b>.</li></ul>
-    <p class="note">Pour toute autre utilisation, demander l’autorisation à l’auteur par l’intermédiaire du collège.</p>`;
+    <p class="note">Pour toute autre utilisation, demander l’autorisation à l’auteur par l’intermédiaire du collège.</p>
+    <h2>Le compteur de visites</h2><p>Le professeur connaît seulement le nombre de visites et d’appareils par jour. Ni nom, ni réponse, ni page consultée ne sont transmis au compteur. Pour ne pas compter deux fois la même visite, l’appareil garde l’heure de sa dernière page. L’envoi passe par un script Google : comme pour tout site, Google reçoit alors l’adresse IP de l’appareil, qui n’apparaît pas dans le compteur.</p>
+    <p><label><input type="checkbox" onchange="Visites.exclure(this.checked)" ${Visites.exclu() ? 'checked' : ''}> Ne pas compter cet appareil</label></p>`;
 }
 // un lien vers la page déjà affichée (même adresse) doit quand même la recharger
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash && !e.ctrlKey && !e.metaKey) { e.preventDefault(); route(); } });
@@ -163,12 +174,13 @@ function route() {
   const ph = h[0] === 'hibou' || h[2] === 'hibou' ? 'hibou' : h[2] === 'carte' ? 'cours' : ['exercices', 'quiz'].includes(h[2]) ? 'eval' : '';
   document.body.dataset.p = ph;
   document.querySelectorAll('.nav-bas a').forEach(a => a.classList.toggle('actif', a.dataset.r === (h[0] === 'ch' && h[2] === 'hibou' ? 'hibou' : h[0] === 'ch' ? 'chapitres' : h[0] || 'accueil')));
-  window.scrollTo(0, 0); const tp = document.getElementById('tip'); if (tp) tp.style.display = 'none';
+  Visites.signaler(); window.scrollTo(0, 0); const tp = document.getElementById('tip'); if (tp) tp.style.display = 'none';
   if (typeof Tables !== 'undefined') Tables.stop();
   if (typeof Auto !== 'undefined') Auto.stop();
   if (h[0] === 'tables') return Tables.page();
   if (h[0] === 'automatismes') return Auto.page();
   if (h[0] === 'licence') return licence();
+  if (h[0] === 'prof') return Visites.page();
   if (h[0] === 'hibou') return Hibou.page(null);
   if (h[0] === 'ch' && h[1]) { const n = +h[1]; if (h[2] === 'doc' && h[3]) return doc(n, h[3]); if (h[2] === 'hibou') return Hibou.page(n); const v = { quiz, carte, exercices }[h[2]]; return v ? v(n) : chapitre(n); }
   menu();
