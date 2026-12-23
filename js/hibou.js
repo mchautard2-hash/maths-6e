@@ -31,7 +31,8 @@ const Hibou = (() => {
       <div class="chat" id="chat" aria-live="polite"></div>
       <div class="raccourcis" id="rac"></div>
       <form class="saisie" id="saisie"><textarea id="msg-h" rows="2" maxlength="300" placeholder="Écris ta question ou ta réponse… (exemples : c’est quoi un diviseur ? · 245 × 12 · arrondis 12,46 au dixième)" aria-label="Ton message"></textarea><button class="btn">Envoyer</button></form>
-      <p class="note">Le hibou fonctionne dans ton navigateur, sans intelligence artificielle : rien n’est envoyé ni enregistré. Version pour l’ENT : <a href="${CHATMD}" target="_blank" rel="noopener">le hibou sur ChatMD</a>.</p>`;
+      <p class="note">Le hibou fonctionne dans ton navigateur, sans intelligence artificielle : rien n’est envoyé ni enregistré. Version pour l’ENT : <a href="${CHATMD}" target="_blank" rel="noopener">le hibou sur ChatMD</a>.</p>
+      <p>${S.n ? `<a href="#/ch/${S.n}">← Retour au chapitre ${S.n}</a> · ` : ''}<a href="#/">← Retour au menu principal</a></p>`;
     $('#saisie').onsubmit = e => { e.preventDefault(); envoyer($('#msg-h').value); };
     $('#msg-h').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); envoyer($('#msg-h').value); } };
     dit(`Salut ! Je suis <b>Hibou</b> 🦉. Écris-moi ta question comme tu veux : je t’explique les leçons, je fais et je vérifie les calculs avec toi, je te pose des questions et je t’aide quand tu te trompes.${S.n ? `<br>On travaille le <b>chapitre ${S.n}</b> : ${titreCh(S.n)}.` : ''}`);
