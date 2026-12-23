@@ -33,7 +33,7 @@ function menu() {
     <details class="parents"><summary>👨‍👩‍👧 Pour les parents : comment utiliser ce site ?</summary>
       <ul><li><b>Le cours</b> : votre enfant le complète en classe ; le <b>cours corrigé</b> permet de vérifier et de réviser.</li>
       <li><b>Un peu chaque jour</b> vaut mieux que beaucoup la veille : 10 minutes d’automatismes ou de tables suffisent.</li>
-      <li>Avant un contrôle : la <b>carte mentale</b>, puis les <b>exercices corrigés</b> (correction au survol) et la <b>révision interactive</b>.</li>
+      <li>Avant un contrôle : la <b>carte mentale</b>, puis les <b>exercices corrigés</b> (correction en touchant ou en survolant l’exercice) et la <b>révision interactive</b>.</li>
       <li>Aucun compte, aucune donnée personnelle collectée : les résultats restent sur votre appareil.</li></ul></details>`;
 }
 // Les documents du Drive s'affichent dans le site (aperçu intégré), sans renvoyer vers le Drive.
@@ -47,7 +47,7 @@ const MATHIX = {
       ['https://www.mathix.org/course-produit/', '🏎️', 'Course au produit', 'Une course de voitures où il faut connaître ses tables de multiplication']],
   3: [['https://mathix.org/mots-croises/', '🔤', 'Mots croisés de géométrie', 'Choisis la grille « vocabulaire de géométrie » : segment, droite, milieu…']],
   4: [['https://mathix.org/rullo_produit', '🧩', 'Rullo produit', 'Un casse-tête où les critères de divisibilité sont la clé'],
-      ['https://mathix.org/labydiv2', '🌀', 'Labyrinthe de la divisibilité', 'Sors du labyrinthe en marchant sur les nombres divisibles par 2, 3, 4, 5 ou 9 (flèches du clavier)']],
+      ['https://mathix.org/labydiv2', '🌀', 'Labyrinthe de la divisibilité', 'Sors du labyrinthe grâce aux critères de divisibilité par 2, 3, 4, 5 et 9 (sur ordinateur : il se joue avec les flèches du clavier)']],
   5: [['https://mathix.org/permis_equerre/', '📐', 'Passer le permis équerre', 'Tracer des perpendiculaires et des parallèles avec méthode, puis obtenir son permis']],
   6: [['https://www.mathix.org/differentes_ecritures_nombres/', '🔢', 'Différentes écritures d’un nombre', 'Fraction décimale, décomposition, partie entière et partie décimale : à toi de les écrire'],
       ['https://mathix.org/arrondi', '🎯', 'Arrondir un nombre', '10 questions d’arrondi corrigées']],
@@ -69,7 +69,7 @@ function tuile(href, ico, titre, texte, ext) {
 }
 function motsCles(n) {
   const C = CARTES[n]; if (!C) return '';
-  return `<div class="mots"><span class="mots-tit">${ICO.cle} Mots clés du chapitre <span class="mots-aide">(passe la souris ou touche un mot pour voir sa définition)</span></span>
+  return `<div class="mots"><span class="mots-tit">${ICO.cle} Mots clés du chapitre <span class="mots-aide">(touche un mot, ou passe la souris dessus, pour voir sa définition)</span></span>
     <div class="mots-liste">${C.glossaire.map(e => `<span class="term chip" tabindex="0" data-k="${e.cle}">${e.mot}</span>`).join('')}</div></div>`;
 }
 function chapitre(n) {
@@ -87,7 +87,7 @@ function chapitre(n) {
       ${CARTES[n] ? tuile(`#/ch/${n}/carte`, ICO.carte, 'Carte mentale', 'L’essentiel du chapitre sur une page', false) : ''}
     </div></section>
     <section class="partie p-eval"><h2><span class="p-num">2</span> S’évaluer et réviser</h2><div class="tuiles">
-      ${EXOS[n] ? tuile(`#/ch/${n}/exercices`, ICO.survol, 'Exercices corrigés', `${EXOS[n]} exercices : la correction apparaît au survol`, false) : ''}
+      ${EXOS[n] ? tuile(`#/ch/${n}/exercices`, ICO.survol, 'Exercices corrigés', `${EXOS[n]} exercices : touche (ou survole) un exercice pour voir sa correction`, false) : ''}
       ${(MATHIX[n] || []).map(m => tuile(m[0], `<span aria-hidden="true" style="font-size:28px">${m[1]}</span>`, m[2], m[3] + ' <i>(site Mathix, nouvel onglet)</i>', true)).join('')}
     </div>
     ${BANKS[n] ? `<a class="tuile large" href="#/ch/${n}/quiz"><span class="t-ico">${ICO.revision}</span><span><span class="t-tit">Révision interactive</span><span class="t-txt">Environ 24 questions (40 minutes au plus), corrigées une à une avec une explication. La difficulté s’adapte à tes réponses et un bilan par compétence est donné à la fin.</span></span><span class="t-go">Commencer →</span></a>` : `<p class="nd">La révision interactive de ce chapitre sera bientôt disponible.</p>`}
@@ -102,7 +102,7 @@ function exercices(n) {
   document.title = `Exercices corrigés – ${c.titre}`;
   let h = `${fil([['Accueil', '#/'], [`Chapitre ${n}`, `#/ch/${n}`], ['Exercices corrigés']])}
     <div class="ch-head"><span class="ch-ico">${ICO.survol}</span><h1>Exercices corrigés<br><span class="sous">${c.titre}</span></h1></div>
-    <p class="consigne">Cherche d’abord l’exercice sur ta feuille ou ton cahier, puis <b>passe la souris sur l’exercice</b> pour afficher la correction (sur tablette ou téléphone : <b>touche l’exercice</b>).</p>
+    <p class="consigne">Cherche d’abord l’exercice sur ta feuille ou ton cahier, puis <b>touche l’exercice</b> (ou passe la souris dessus) pour afficher sa correction.</p>
     <p><a class="btn ghost" href="${c.supp}" target="_blank" rel="noopener">${ICO.imprimer} Télécharger l’énoncé à imprimer (PDF)</a></p>`;
   for (let k = 1; k <= EXOS[n]; k++)
     h += `<figure class="exo"><img src="exos/ch${n}/e${k}.png" data-e="exos/ch${n}/e${k}.png" data-c="exos/ch${n}/e${k}_c.png" alt="Exercice ${k}" loading="lazy"><figcaption>Exercice ${k} – <span class="etat">énoncé</span></figcaption></figure>`;
@@ -149,10 +149,11 @@ function licence() {
 // un lien vers la page déjà affichée (même adresse) doit quand même la recharger
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash && !e.ctrlKey && !e.metaKey) { e.preventDefault(); route(); } });
 function route() {
-  if (location.hash === '#chapitres') { const e = document.getElementById('chapitres'); if (e) { e.scrollIntoView({ behavior: 'smooth' }); return; } location.hash = '#/'; return; }
+  if (location.hash === '#chapitres') { const e = document.getElementById('chapitres'); if (e) { e.scrollIntoView({ behavior: 'smooth' }); return; } history.replaceState(null, '', '#/'); route(); const c = document.getElementById('chapitres'); if (c) c.scrollIntoView(); document.querySelectorAll('.nav-bas a').forEach(a => a.classList.toggle('actif', a.dataset.r === 'chapitres')); return; }
   const h = location.hash.replace(/^#\/?/, '').split('/');
   const ph = h[0] === 'hibou' || h[2] === 'hibou' ? 'hibou' : h[2] === 'carte' ? 'cours' : ['exercices', 'quiz'].includes(h[2]) ? 'eval' : '';
   document.body.dataset.p = ph;
+  document.querySelectorAll('.nav-bas a').forEach(a => a.classList.toggle('actif', a.dataset.r === (h[0] === 'ch' && h[2] === 'hibou' ? 'hibou' : h[0] === 'ch' ? 'chapitres' : h[0] || 'accueil')));
   window.scrollTo(0, 0); const tp = document.getElementById('tip'); if (tp) tp.style.display = 'none';
   if (typeof Tables !== 'undefined') Tables.stop();
   if (typeof Auto !== 'undefined') Auto.stop();
@@ -164,6 +165,9 @@ function route() {
   menu();
 }
 window.addEventListener('hashchange', route);
+// téléphone : quand le clavier est ouvert, on masque la barre de navigation du bas
+document.addEventListener('focusin', e => { if (e.target.matches('input:not([type=checkbox]):not([readonly]), textarea')) document.body.classList.add('clavier'); });
+document.addEventListener('focusout', () => setTimeout(() => { if (!document.activeElement || !document.activeElement.matches('input:not([type=checkbox]):not([readonly]), textarea')) document.body.classList.remove('clavier'); }, 100));
 window.addEventListener('resize', () => Carte.liens());
 window.addEventListener('beforeprint', () => setTimeout(() => Carte.liens(), 0));
 window.addEventListener('DOMContentLoaded', () => {

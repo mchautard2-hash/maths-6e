@@ -267,7 +267,7 @@ const Auto = (() => {
     if (bouton) bouton.classList.add(ok ? 'choisi-ok' : 'choisi-ko');
     if (q.c && !ok) $('#au-carte').querySelectorAll('.au-choix button').forEach(b => { if (b.textContent === q.a) b.classList.add('choisi-ok'); });
     // bonne réponse en course : on enchaîne vite ; sinon (ou en entraînement) : correction tout de suite, et l'élève passe quand il a lu
-    if (ok && P.mode !== 'libre') { $('#au-retour').innerHTML = corrige(q, v, true).replace(/<div class="au-expl">[\s\S]*$/, ''); setTimeout(() => { if (P) { P.i++; suivante(); } }, 700); return; }
+    if (ok && P.mode !== 'libre') { $('#au-retour').innerHTML = corrige(q, v, true).replace(/<div class="au-expl">[\s\S]*$/, ''); setTimeout(() => { if (P && document.getElementById('au-retour')) { P.i++; suivante(); } }, 700); return; }
     $('#au-retour').innerHTML = corrige(q, v, ok) + `<button class="btn" id="au-suiv">${P.i + 1 >= P.max ? 'Voir mon résultat →' : 'Question suivante →'}</button>`;
     $('#au-suiv').onclick = () => { P.i++; suivante(); }; $('#au-suiv').focus();
   }

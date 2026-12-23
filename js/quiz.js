@@ -76,10 +76,12 @@ const Quiz = {
       <div class="qcard"><div class="enonce">${q.enonce.replace(/ ([?!;:])/g, '\u00a0$1')}</div>${q.svg || ''}${inp}<div id="msg"></div></div>
       <div class="qfoot"><button class="btn ghost" id="stop">Terminer et voir mon bilan</button></div>`;
     R.querySelectorAll('.choice').forEach(b => b.onclick = () => this.answer(q.choices[+b.dataset.i]));
+    { const qc = R.querySelector('.qcard'), qh = R.querySelector('.qhead'), t = qc.getBoundingClientRect().top; // la question doit être visible (téléphone)
+      if (t < 60 || t > innerHeight * 0.55) window.scrollTo({ top: Math.max(0, scrollY + qh.getBoundingClientRect().top - 64) }); }
     const f = R.querySelector('.ansform');
     if (f) {
       f.onsubmit = e => { e.preventDefault(); this.answer(q.type === 'multi' ? [...R.querySelectorAll('.m')].map(x => x.value) : R.querySelector('#ans').value); };
-      const first = R.querySelector('input'); if (first) setTimeout(() => first.focus(), 50);
+      const first = R.querySelector('input'); if (first) setTimeout(() => first.focus({ preventScroll: true }), 50);
     }
     if (Formats[q.type]) Formats[q.type].init(q, R, v => this.answer(v));
     R.querySelector('#stop').onclick = () => this.end();

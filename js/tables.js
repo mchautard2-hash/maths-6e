@@ -2,6 +2,7 @@
 // Modes : Apprendre (dans l'ordre puis dans le désordre), La course (contre un robot, médailles bronze/argent/or),
 // Chrono 60 s (record), Mes pièges (les calculs les plus souvent ratés). Tout reste dans le navigateur.
 const Tables = (() => {
+  const TACTILE = window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches; // téléphone, tablette : le pavé du jeu remplace le clavier du système
   const ST = { lire() { try { return JSON.parse(localStorage.getItem('tables6e') || '{}'); } catch (e) { return {}; } }, ecrire(d) { try { localStorage.setItem('tables6e', JSON.stringify(d)); } catch (e) {} } };
   const cle = (a, b) => `${Math.min(a, b)}x${Math.max(a, b)}`;
   let choix = (() => { const d = ST.lire(); return d.choix || [2, 3, 4, 5, 6, 7, 8, 9, 10]; })();
@@ -115,12 +116,13 @@ const Tables = (() => {
         <div class="tb-zone">
           ${mode === 'apprendre' ? `<div class="tb-aide" id="tb-aide"></div>` : ''}
           <div class="tb-carte"><div class="tb-q" id="tb-q" aria-live="polite"></div>
-            <input id="tb-rep" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="Ta réponse">
+            <input id="tb-rep" ${TACTILE ? 'readonly inputmode="none"' : 'inputmode="numeric"'} autocomplete="off" maxlength="3" aria-label="Ta réponse">
             <div class="tb-retour" id="tb-retour" aria-live="assertive"></div></div>
         </div>
         <div class="tb-pave">${[7, 8, 9, 4, 5, 6, 1, 2, 3].map(k => `<button data-k="${k}">${k}</button>`).join('')}<button data-k="⌫" aria-label="Effacer">⌫</button><button data-k="0">0</button><button data-k="ok" aria-label="Valider">OK</button></div>
       </div>`;
     $('#tb-quit').onclick = () => fin(true);
+    window.scrollTo(0, 0); // le jeu doit tenir sur l’écran du téléphone, question en haut
     const inp = $('#tb-rep');
     inp.oninput = () => { inp.value = inp.value.replace(/\D/g, ''); verifier(false); };
     inp.onkeydown = e => { if (e.key === 'Enter') verifier(true); };
@@ -144,7 +146,7 @@ const Tables = (() => {
     else q = tirer(G.L, G.dernier);
     G.q = q; G.dernier = q; G.t0 = Date.now(); G.rate = false;
     $('#tb-q').innerHTML = `${q[0]} × ${q[1]} = <span class="tb-trou">?</span>`;
-    const inp = $('#tb-rep'); inp.value = ''; inp.disabled = false; inp.focus();
+    const inp = $('#tb-rep'); inp.value = ''; inp.disabled = false; if (!TACTILE) inp.focus();
     info();
   }
   function aideApprendre(q) {
@@ -175,7 +177,7 @@ const Tables = (() => {
       G.rate = true;
       $('#app').querySelector('.tb-carte').classList.remove('secoue'); void $('#app').querySelector('.tb-carte').offsetWidth; $('#app').querySelector('.tb-carte').classList.add('secoue');
       ret.innerHTML = `<span class="ko">❌ ${G.q[0]} × ${G.q[1]} = <b>${r}</b></span><br><span class="tb-astuce">💡 ${astuce(G.q[0], G.q[1])}</span><br><span class="small">Recopie la bonne réponse pour continuer.</span>`;
-      inp.value = ''; inp.focus();
+      inp.value = ''; if (!TACTILE) inp.focus();
       if (G.mode === 'apprendre' || G.mode === 'pieges') { const e = G.mode === 'apprendre' ? G.ordre : null; if (e) e.splice(Math.min(e.length, G.n + 3), 0, G.q.slice()); }
     }
   }
@@ -210,5 +212,5 @@ const Tables = (() => {
     $('#tb-changer').onclick = () => page();
     window.scrollTo(0, 0);
   }
-  return { page, stop, astuce, cle };
+  return { page, stop: () => { stop(); G = null; }, astuce, cle };
 })();

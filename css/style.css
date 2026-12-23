@@ -388,3 +388,56 @@ body[data-p] main { border-radius:0 0 14px 14px; }
 .suggest .sug:hover { background:#ede3fd; }
 @media (max-width:560px) { .saisie { position:sticky; bottom:0; background:#fff; padding:6px 0; z-index:5; } }
 .au-u { font-size:24px; font-weight:700; }
+
+/* ===== Ergonomie téléphone ===== */
+input, select, textarea { font-size:max(16px, 1em); } /* pas de zoom automatique sur iPhone */
+.fil a { display:inline-block; padding:6px 2px; }
+.nav-bas { display:none; }
+@media (max-width:720px) {
+  body { font-size:16px; }
+  header { padding:10px 16px; padding-top:max(10px, env(safe-area-inset-top)); position:sticky; top:0; z-index:30; }
+  main { padding:10px 14px 90px; }
+  footer { padding-bottom:calc(80px + env(safe-area-inset-bottom)); font-size:12px; }
+  .nav-bas { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:40; background:#fff; border-top:1px solid var(--ligne); box-shadow:0 -2px 10px rgba(20,51,94,.08); padding-bottom:env(safe-area-inset-bottom); }
+  .nav-bas a { flex:1; display:flex; flex-direction:column; align-items:center; gap:1px; padding:6px 0 7px; font-size:11.5px; color:#555; text-decoration:none; min-height:48px; justify-content:center; }
+  .nav-bas a span { font-size:21px; line-height:1.1; }
+  .nav-bas a.actif { color:var(--bleu); font-weight:700; box-shadow:inset 0 3px 0 var(--bleu); }
+  body.clavier .nav-bas { display:none; } /* clavier ouvert : on libère l'écran */
+  /* tuiles et cartes en lignes compactes : icône à gauche */
+  .rac-carte, .au-mode, .tb-mode { display:grid; grid-template-columns:44px 1fr; column-gap:10px; row-gap:0; align-items:center; padding:10px 12px; }
+  .rac-carte > :first-child, .au-mode > :first-child, .tb-mode > :first-child { grid-row:span 2; font-size:28px; text-align:center; }
+  .rac-carte b, .au-mode b, .tb-mode b { font-size:17px; }
+  .raccourcis-accueil, .au-modes { gap:8px; }
+  .partie { padding:4px 10px 10px; border-left-width:5px; margin:14px 0; }
+  .partie h2 { font-size:19px; }
+  .tuile { padding:10px 12px; }
+  .ch-head h1 { font-size:21px; }
+  .hero { padding:14px 12px; } .hero-hibou { width:96px; }
+  .chap-item { padding:8px 10px; }
+  /* cibles tactiles d'au moins 44 px */
+  .rac { min-height:40px; padding:6px 12px; }
+  .au-th { padding:10px; align-items:center; } .au-th input { width:22px; height:22px; margin:0; flex:none; }
+  .chat-barre { gap:6px 10px; } .chat-barre select { width:100%; max-width:none; min-height:40px; }
+  .chat-barre a, .chat-barre button { display:inline-block; padding:8px 4px; }
+  main a.retour, main p > a[href^="#/"] { display:inline-block; padding:8px 0; }
+}
+@media print { .nav-bas { display:none !important; } }
+@media (max-width:720px) { main button.lien { padding:8px 2px; min-height:40px; } .tb-pave button { min-height:52px; font-size:24px; } }
+@media (max-width:720px) {
+  .saisie { position:sticky; bottom:calc(58px + env(safe-area-inset-bottom)); background:#fff; padding:6px 0; z-index:5; }
+  body.clavier .saisie { bottom:0; }
+  .chat { height:52vh; height:calc(100dvh - 330px); min-height:260px; }
+  body.clavier .chat { height:40dvh; min-height:180px; }
+}
+@media (max-width:720px) { .tb-presets button { min-height:40px; } }
+@media (hover:none) { .choice:hover, .rac:hover, .tuile:hover, .rac-carte:hover, .au-mode:hover, a.chap-item:hover { transform:none; box-shadow:none; } .choice:hover { background:#fff; } .rac:hover { background:#fff; color:var(--bleu); } }
+@media (max-width:720px) {
+  .tb-haut { margin:2px 0 6px; } .tb-piste { margin-bottom:6px; }
+  .tb-carte { padding:8px 10px; border-width:2px; } .tb-q { font-size:38px; } #tb-rep { font-size:30px; width:120px; margin:4px 0; }
+  .tb-pave { gap:6px; margin-top:8px; } .tb-pave button { min-height:46px; padding:4px 0; font-size:22px; }
+  .tb-zone { gap:8px; }
+  .chat-barre { gap:4px 12px; font-size:13px; padding:6px 8px; }
+  .chat-barre label { display:flex; align-items:center; gap:6px; width:100%; } .chat-barre select { flex:1; width:auto; min-height:38px; font-size:16px; }
+  .chat-barre a, .chat-barre button { padding:6px 2px; font-size:13px; }
+}
+@media (max-width:720px) { .chat-barre label { white-space:nowrap; } .chat-barre select { min-width:0; } }

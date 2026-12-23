@@ -7,6 +7,7 @@
 //  - explique les notions (contenu de js/hibou-contenu.js), pose des questions corrigées,
 //    propose des exercices (générateurs des révisions), des défis et des enquêtes.
 const Hibou = (() => {
+  const TACTILE = window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches;
   const CHATMD = 'https://chatmd.forge.apps.education.fr/#https://mchautard2-hash.github.io/maths-6e/chatbot.md';
   const av = `<svg viewBox="0 0 80 90" width="40" aria-hidden="true"><ellipse cx="40" cy="55" rx="28" ry="32" fill="#f4e3c4" stroke="#5a3e1b" stroke-width="3"/><circle cx="29" cy="42" r="10" fill="#fff" stroke="#5a3e1b" stroke-width="2"/><circle cx="51" cy="42" r="10" fill="#fff" stroke="#5a3e1b" stroke-width="2"/><circle cx="31" cy="43" r="4" fill="#1b2233"/><circle cx="49" cy="43" r="4" fill="#1b2233"/><path d="M36 52 L40 59 L44 52 Z" fill="#e8a33a"/><path d="M16 30 L22 14 L32 26 M64 30 L58 14 L48 26" fill="#f4e3c4" stroke="#5a3e1b" stroke-width="3"/></svg>`;
   const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
@@ -63,7 +64,7 @@ const Hibou = (() => {
       <div class="chat-cadre"><div class="chat" id="chat" aria-live="polite"></div><button type="button" class="chat-bas" id="h-bas" hidden aria-label="Aller au dernier message">⬇</button></div>
       <div class="raccourcis" id="rac"></div>
       <div class="suggest" id="h-sug" aria-label="Suggestions"></div>
-      <form class="saisie" id="saisie"><textarea id="msg-h" rows="2" maxlength="300" placeholder="Écris ta question ou ta réponse… (exemples : c’est quoi un diviseur ? · 245 × 12 · arrondis 12,46 au dixième)" aria-label="Ton message"></textarea><button class="btn">Envoyer</button></form>
+      <form class="saisie" id="saisie"><textarea id="msg-h" rows="2" maxlength="300" placeholder="${innerWidth <= 720 ? 'Écris ta question ou ta réponse…' : 'Écris ta question ou ta réponse… (exemples : c’est quoi un diviseur ? · 245 × 12 · arrondis 12,46 au dixième)'}" aria-label="Ton message"></textarea><button class="btn">Envoyer</button></form>
       <p class="note">Le hibou fonctionne dans ton navigateur, sans intelligence artificielle : rien n’est envoyé ni enregistré. Version pour l’ENT : <a href="${CHATMD}" target="_blank" rel="noopener">le hibou sur ChatMD</a>.</p>
       <p>${S.n ? `<a href="#/ch/${S.n}">← Retour au chapitre ${S.n}</a> · ` : ''}<a href="#/">← Retour au menu principal</a></p>`;
     $('#saisie').onsubmit = e => { e.preventDefault(); envoyer($('#msg-h').value); };
@@ -81,7 +82,7 @@ const Hibou = (() => {
     ta.addEventListener('keydown', e => { if (e.key === 'ArrowUp' && !ta.value && S.dernierMsg) { ta.value = S.dernierMsg; e.preventDefault(); } if (e.key === 'Escape') suggerer(''); });
     const chEl = $('#chat'); chEl.addEventListener('scroll', () => { $('#h-bas').hidden = chEl.scrollHeight - chEl.scrollTop - chEl.clientHeight < 120; });
     $('#h-bas').onclick = () => { chEl.scrollTop = chEl.scrollHeight; };
-    setTimeout(() => ta && ta.focus(), 50);
+    if (!TACTILE) setTimeout(() => ta && ta.focus(), 50); // sur téléphone : pas de focus automatique (il masquerait la page)
     dit(`Salut ! Je suis <b>Hibou</b> 🦉. Écris-moi ta question comme tu veux : je t’explique les leçons, je fais et je vérifie les calculs avec toi, je te pose des questions et je t’aide quand tu te trompes.${S.n ? `<br>On travaille le <b>chapitre ${S.n}</b> : ${titreCh(S.n)}.` : ''}`);
     const errs = aRevoir(); if (errs.length) dit(`Content de te revoir ! 😊 La dernière fois, tu as eu un peu de mal avec <b>${nomCle(errs[0]).replace(/^\S+ /, '')}</b>. On commence par le revoir ? (bouton « 🔁 Revoir mes erreurs »)`);
     dit(`<span class="small">Exemples de questions (clique pour essayer) :</span><div class="exemples">${['c’est quoi un diviseur ?', 'donne-moi des divisions à faire', 'du calcul mental', '368 + 457 = 715', 'interroge-moi sur la table de 7', 'où est la carte mentale ?'].map(q => `<button class="ex-q" type="button">${q}</button>`).join('')}</div>`);
@@ -92,7 +93,7 @@ const Hibou = (() => {
   let FILE = [], enCours = false, BT = [], BTatt = null, vitesse = 1;
   let minuteur = null, courant = null, tapeEl = null, gen = 0;
   function dit(html) { FILE.push(html); if (!enCours) suivant(); }
-  function afficher(html) { const ch = $('#chat'); if (!ch || html == null) return; ch.insertAdjacentHTML('beforeend', `<div class="msg lui"><span class="av-h">${av}</span><div class="txt">${html}</div></div>`); defiler(ch.lastElementChild); const inp = ch.lastElementChild.querySelector('.rep-inline input'); if (inp) inp.focus(); memoriser(); majBarre(); }
+  function afficher(html) { const ch = $('#chat'); if (!ch || html == null) return; ch.insertAdjacentHTML('beforeend', `<div class="msg lui"><span class="av-h">${av}</span><div class="txt">${html}</div></div>`); defiler(ch.lastElementChild); const inp = ch.lastElementChild.querySelector('.rep-inline input'); if (inp && !TACTILE) inp.focus({ preventScroll: true }); memoriser(); majBarre(); }
   function suivant() {
     const ch = $('#chat'); if (!ch) { FILE = []; enCours = false; return; }
     if (!FILE.length) { enCours = false; courant = null; if (BTatt) { rendreBoutons(BTatt); BTatt = null; } return; }
