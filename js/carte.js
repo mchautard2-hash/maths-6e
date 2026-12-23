@@ -66,6 +66,19 @@ const Carte = {
     window.addEventListener('scroll', hide);
   }
 };
+// petits schémas pour les cartes mentales
+const DESS = {
+  // demi-droite graduée : de a à b, nb graduations, étiquettes {index: texte}, points {nom: index}
+  graduee(n, lab, pts = {}, w = 240) {
+    const x0 = 22, st = (w - 44) / n; let s = `<line x1="4" y1="22" x2="${w - 4}" y2="22" stroke="#222" stroke-width="2"/><path d="M${w - 4} 22 l-8 -4 v8z" fill="#222"/>`;
+    for (let i = 0; i <= n; i++) s += `<line x1="${x0 + i * st}" y1="17" x2="${x0 + i * st}" y2="27" stroke="#222" stroke-width="1.5"/>`;
+    for (const [i, t] of Object.entries(lab)) s += `<text x="${x0 + i * st}" y="42" font-size="12" text-anchor="middle">${t}</text>`;
+    for (const [nm, i] of Object.entries(pts)) s += `<path d="M${x0 + i * st - 4} 18 l8 8 M${x0 + i * st + 4} 18 l-8 8" stroke="#c0392b" stroke-width="2"/><text x="${x0 + i * st}" y="12" font-size="12" font-weight="bold" fill="#c0392b" text-anchor="middle">${nm}</text>`;
+    return `<svg viewBox="0 0 ${w} 48" width="${w}">${s}</svg>`;
+  },
+  // expression avec étiquettes sous les termes : [['24', 'terme'], ' + ', ...]
+  legende(parts) { return `<div class="leg">${parts.map(p => Array.isArray(p) ? `<ruby>${p[0]}<rt>${p[1]}</rt></ruby>` : `<span>${p}</span>`).join('')}</div>`; },
+};
 // figures de codage réutilisables
 const FIG = {
   angleDroit: `<svg viewBox="0 0 120 70" width="120"><line x1="10" y1="60" x2="110" y2="60" stroke="#222" stroke-width="2"/><line x1="40" y1="60" x2="40" y2="5" stroke="#222" stroke-width="2"/><polyline points="40,48 52,48 52,60" fill="none" stroke="#222" stroke-width="1.6"/></svg>`,

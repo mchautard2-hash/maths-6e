@@ -1,14 +1,14 @@
 CARTES[5] = {
   astuce: `Pas de petit carré (codage) ? Alors je n’ai pas le droit de dire que l’angle est droit, même s’il en a l’air !`,
   branches: [
-    { t: '[[secantes|Droites sécantes]]', h: `${FIG.secantes}<br>Elles ont un seul point commun.` },
-    { t: '[[perp|Droites perpendiculaires]]', h: `${FIG.angleDroit}<br>Deux droites sécantes qui forment un [[angledroit|angle droit]].<br>On note (d) ⊥ (d'). On vérifie avec l'[[equerre|équerre]].` },
-    { t: '[[para|Droites parallèles]]', h: `${FIG.paralleles}<br>Deux droites qui ne sont pas sécantes. On note (d) // (d').` },
-    { t: 'Propriété 1', h: `Si deux droites sont ⊥ à une même troisième droite, alors elles sont parallèles entre elles.<br>(d₁) ⊥ (d₃) et (d₂) ⊥ (d₃) donc (d₁) // (d₂).` },
-    { t: 'Propriété 2', h: `Si deux droites sont parallèles et si une troisième est ⊥ à l'une, alors elle est ⊥ à l'autre.<br>(d₁) // (d₂) et (d₃) ⊥ (d₁) donc (d₃) ⊥ (d₂).` },
-    { t: 'Propriété 3', h: `Si deux droites sont parallèles à une même troisième, alors elles sont parallèles entre elles.<br>(d₁) // (d₃) et (d₂) // (d₃) donc (d₁) // (d₂).` },
-    { t: 'Tracer une perpendiculaire', h: `Je place un côté de l'angle droit de l'équerre sur (d), je la fais glisser jusqu'à A, je trace et je code l'angle droit.` },
-    { t: 'Tracer une parallèle', h: `Je trace (d') ⊥ (d) passant par A, puis (d'') ⊥ (d') passant par A : (d'') // (d) (propriété 1).` },
+    { t: '[[secantes|Sécantes]]', h: `${FIG.secantes}<div class="petit">un seul point commun</div>` },
+    { t: '[[perp|Perpendiculaires]] ⊥', h: `${FIG.angleDroit}<div class="petit">un [[angledroit|angle droit]] codé ; on vérifie à l’[[equerre|équerre]]</div>` },
+    { t: '[[para|Parallèles]] //', h: `${FIG.paralleles}<div class="petit">elles ne se coupent jamais</div>` },
+    { t: 'Propriété 1', h: `<svg viewBox="0 0 120 70" width="120"><line x1="5" y1="58" x2="115" y2="58" stroke="#222" stroke-width="2"/><line x1="35" y1="5" x2="35" y2="66" stroke="#222" stroke-width="2"/><line x1="85" y1="5" x2="85" y2="66" stroke="#222" stroke-width="2"/><polyline points="35,48 45,48 45,58" fill="none" stroke="#222" stroke-width="1.5"/><polyline points="85,48 95,48 95,58" fill="none" stroke="#222" stroke-width="1.5"/></svg><div class="petit">2 droites ⊥ à la même droite → <b>//</b></div>` },
+    { t: 'Propriété 2', h: `<svg viewBox="0 0 120 70" width="120"><line x1="5" y1="20" x2="115" y2="20" stroke="#222" stroke-width="2"/><line x1="5" y1="52" x2="115" y2="52" stroke="#222" stroke-width="2"/><line x1="60" y1="4" x2="60" y2="68" stroke="#c0392b" stroke-width="2"/><polyline points="60,10 70,10 70,20" fill="none" stroke="#222" stroke-width="1.5"/><polyline points="60,42 70,42 70,52" fill="none" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="2 2"/></svg><div class="petit">2 droites // et une ⊥ à l’une → <b>⊥ à l’autre</b></div>` },
+    { t: 'Propriété 3', h: `<svg viewBox="0 0 120 64" width="120"><line x1="5" y1="10" x2="115" y2="10" stroke="#222" stroke-width="2"/><line x1="5" y1="32" x2="115" y2="32" stroke="#222" stroke-width="2"/><line x1="5" y1="54" x2="115" y2="54" stroke="#222" stroke-width="2"/></svg><div class="petit">2 droites // à la même droite → <b>//</b></div>` },
+    { t: 'Tracer ⊥ (équerre)', h: `<svg viewBox="0 0 120 70" width="120"><line x1="5" y1="60" x2="115" y2="60" stroke="#222" stroke-width="2"/><path d="M40 60 V12 L70 60 Z" fill="#dfe7f5" stroke="#1d4f91" stroke-width="2"/><path d="M36 20 l8 8 M44 20 l-8 8" stroke="#c0392b" stroke-width="2"/><text x="50" y="18" font-size="11">A</text></svg><div class="petit">un côté sur (d), on glisse jusqu’à A</div>` },
+    { t: 'Tracer //', h: `<div class="petit">deux perpendiculaires de suite :</div><div class="exemple">(d′) ⊥ (d) et (d″) ⊥ (d′)</div>donc (d″) // (d)` },
   ],
   glossaire: [
     { cle: 'secantes', mot: 'Droites sécantes', def: 'Deux droites qui n’ont qu’un seul point en commun.', fig: FIG.secantes },

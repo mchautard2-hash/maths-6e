@@ -3,7 +3,8 @@
 // et une question de remédiation sur la même compétence revient un peu plus tard.
 const Quiz = {
   MAXQ: 24, MAXMIN: 40,
-  start(ch, root) {
+  start(ch, root, direct) {
+    if (!direct) return Parcours.accueil(ch, root, () => this.start(ch, root, true));
     const skills = BANKS[ch.n].map(s => ({ ...s, lvl: 1, ok: 0, ko: 0, hist: [], last: -9 }));
     this.s = { ch, root, skills, i: 0, t0: Date.now(), queue: [], score: 0, log: [] };
     this.next();
@@ -67,8 +68,8 @@ const Quiz = {
     else if (q.type === 'multi')
       inp = `<form class="ansform multi">${q.labels.map((l, i) => `<label>${l} <input class="m" data-i="${i}" inputmode="decimal" autocomplete="off"></label>`).join('')}<button class="btn">Valider</button></form>`;
     R.innerHTML = `
-      <div class="qhead"><span>Question ${S.i + 1} / ${this.MAXQ}</span><span class="lvl" title="Niveau de difficulté">${stars}</span><span>Temps : ${min} min</span></div>
-      <div class="bar"><div style="width:${100 * S.i / this.MAXQ}%"></div></div>
+      ${Parcours.carte(S)}
+      <div class="qhead"><span>Étape ${S.i + 1} / ${this.MAXQ}</span><span class="score">★ ${S.score} étoile${S.score > 1 ? 's' : ''}${Parcours.serie(S) >= 2 ? ` · série de ${Parcours.serie(S)} !` : ''}</span><span class="lvl" title="Niveau de difficulté">${stars}</span><span>${min} min</span></div>
       <div class="skill">${sk.nom}</div>
       <div class="qcard"><div class="enonce">${q.enonce.replace(/ ([?!;:])/g, '\u00a0$1')}</div>${q.svg || ''}${inp}<div id="msg"></div></div>
       <div class="qfoot"><button class="btn ghost" id="stop">Terminer et voir mon bilan</button></div>`;
@@ -91,7 +92,11 @@ const Quiz = {
     });
     const good = q.type === 'multi' ? q.labels.map((l, i) => `${l} ${U.fr(q.answer[i])}`).join(' ; ')
       : q.type === 'qcm' ? q.answer : (q.show || U.fr(Array.isArray(q.answer) ? q.answer[0] : q.answer)) + (q.unit ? ' ' + q.unit : '');
-    const m = R.querySelector('#msg');
+    const m = R.querySelector('#msg'), card = R.querySelector('.qcard');
+    const svgp = R.querySelector('svg.parcours'); if (svgp) svgp.outerHTML = Parcours.carte(this.s);
+    if (ok) Parcours.confettis(card); else { card.classList.remove('secoue'); void card.offsetWidth; card.classList.add('secoue'); }
+    const ser = Parcours.serie(this.s);
+    if (ok && ser >= 3 && ser % 3 === 0) q.bravo = (q.bravo || '') + ` <b>Série de ${ser} bonnes réponses, bravo !</b>`;
     m.className = ok ? 'ok' : 'ko';
     m.innerHTML = ok ? `<b>Bravo, c’est juste.</b>${q.bravo ? ' ' + q.bravo : ''}`
       : `<b>Ce n’est pas juste.</b> La bonne réponse est : <b>${good}</b>.<div class="expl">${q.expl || ''}</div>`;
@@ -102,17 +107,18 @@ const Quiz = {
   end() {
     const S = this.s, R = S.root, n = S.i;
     const min = Math.max(1, Math.round((Date.now() - S.t0) / 60000));
+    const pct = n ? Math.round(100 * S.score / n) : 0;
     const rows = S.skills.filter(k => k.ok + k.ko).map(k => {
       const last = k.hist.slice(-2);
       const st = (k.lvl === 3 && last.every(x => x)) || (k.ok >= 2 && last.every(x => x) && k.lvl >= 2) ? ['m', 'Acquis'] : k.ok > k.ko ? ['e', 'En bonne voie'] : ['r', 'À revoir'];
       return `<tr><td>${k.nom}${k.partie ? `<div class="small">Cours : ${k.partie}</div>` : ''}</td><td>${k.ok} / ${k.ok + k.ko}</td><td><span class="st ${st[0]}">${st[1]}</span></td></tr>`;
     }).join('');
-    const pct = n ? Math.round(100 * S.score / n) : 0;
-    R.innerHTML = `<div class="qcard bilan"><h2>Bilan</h2>
+    const med = Parcours.medaille(pct);
+    R.innerHTML = `<div class="qcard bilan"><div class="trophee">${med.svg}<div><h2>Parcours terminé !</h2><p>Tu remportes la <b>médaille ${med.nom}</b> avec <b>${S.score} étoile${S.score > 1 ? 's' : ''}</b>.</p></div></div>
       <p class="big">${S.score} bonne${S.score > 1 ? 's' : ''} réponse${S.score > 1 ? 's' : ''} sur ${n} <span class="small">(${pct} %, en ${min} min)</span></p>
       ${n ? `<table class="tb"><tr><th>Compétence</th><th>Réussites</th><th>Bilan</th></tr>${rows}</table>
       <p class="small">« Acquis » : les dernières questions, de niveau ★★ ou ★★★, sont réussies. Pour une compétence « À revoir », relis la partie du cours indiquée puis recommence.</p>` : ''}
       <div class="row"><button class="btn" id="again">Recommencer une série</button><a class="btn ghost" href="#/ch/${S.ch.n}">Retour au chapitre</a></div></div>`;
-    R.querySelector('#again').onclick = () => this.start(S.ch, R);
+    R.querySelector('#again').onclick = () => this.start(S.ch, R, true);
   }
 };

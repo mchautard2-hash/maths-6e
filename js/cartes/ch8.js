@@ -1,14 +1,14 @@
 CARTES[8] = {
   astuce: `Dans une multiplication, je compte les chiffres après la virgule dans les deux nombres : le résultat en a autant !`,
   branches: [
-    { t: 'Addition et soustraction', h: `On pose en [[aligner|alignant les virgules]] (unités sous unités, dixièmes sous dixièmes…) et on complète par des zéros : 12 = 12,00.<br>18,2 + 5,96 = 24,16 ; 12 − 4,37 = 7,63.` },
-    { t: '× 10 ; 100 ; 1 000', h: `On décale la virgule de 1, 2 ou 3 rangs vers la <b>droite</b> (le nombre devient plus grand) :<br>2,75 × 10 = 27,5 ; 0,12 × 1 000 = 120.` },
-    { t: '× 0,1 ; 0,01 ; 0,001', h: `On décale la virgule de 1, 2 ou 3 rangs vers la <b>gauche</b> (le nombre devient plus petit) :<br>14,4 × 0,1 = 1,44 ; 0,74 × 0,001 = 0,000 74.` },
-    { t: '[[conversion|Conversions]]', h: `<table class="mini"><tr><th>km</th><th>hm</th><th>dam</th><th>m</th><th>dm</th><th>cm</th><th>mm</th></tr></table>Chaque unité vaut 10 fois celle de droite : 3,5 kg = 3 500 g ; 4,2 m = 420 cm.` },
-    { t: 'Multiplication', h: `On calcule sans les virgules, puis on place dans le [[produit]] autant de chiffres après la virgule qu'il y en a dans les deux [[facteur|facteurs]] :<br>2,3 × 4,7 → 23 × 47 = 1 081 → 10,81.` },
-    { t: '[[divdec|Division décimale]]', h: `On place la virgule au quotient quand on abaisse le chiffre des dixièmes ; on peut ajouter des zéros : 23 = 23,0.<br>23 ÷ 5 = 4,6 ; 2,96 ÷ 4 = 0,74.` },
-    { t: '[[approchee|Valeurs approchées]]', h: `Si la division ne se termine pas, on donne une valeur approchée : 17 ÷ 3 ≈ 5,7 (au dixième) ; 100 ÷ 27 ≈ 3,70 (au centième).` },
-    { t: '[[odg|Ordre de grandeur]]', h: `On vérifie la cohérence d'un résultat : 18,2 + 5,96 ≈ 18 + 6 = 24.` },
+    { t: '+ et −', h: `${Poser.addsub(18.2, 5.96, '+')}<div class="petit">j’[[aligner|aligne les virgules]] et je complète par des 0</div>` },
+    { t: '× 10 ; 100 ; 1 000', h: `<div class="exemple">2,75 × 10 = 27,5</div><div class="petit">la virgule se décale vers la droite →</div>` },
+    { t: '× 0,1 ; 0,01', h: `<div class="exemple">14,4 × 0,1 = 1,44</div><div class="petit">← la virgule se décale vers la gauche</div>` },
+    { t: '[[conversion|Convertir]]', h: `<table class="mini"><tr><th>km</th><th>hm</th><th>dam</th><th>m</th><th>dm</th><th>cm</th><th>mm</th></tr><tr><td></td><td></td><td></td><td>4,</td><td>2</td><td>0</td><td></td></tr></table><div class="exemple">4,2 m = 420 cm</div>` },
+    { t: 'Multiplier', h: `${Poser.mul(2.3, 4.7)}<div class="petit">1 + 1 = 2 chiffres après la virgule</div>` },
+    { t: '[[divdec|Diviser]]', h: `${Poser.div(23, 5, 1)}<div class="petit">j’ajoute un 0 : 23 = 23,0</div>` },
+    { t: '[[approchee|Valeur approchée]]', h: `<div class="exemple">17 ÷ 3 = 5,666…</div>≈ 5,7 au dixième` },
+    { t: '[[odg|Vérifier]]', h: `<div class="exemple">18,2 + 5,96 ≈ 18 + 6 = 24</div><div class="petit">mon résultat 24,16 est cohérent</div>` },
   ],
   glossaire: [
     { cle: 'aligner', mot: 'Aligner les virgules', def: 'Dans une addition ou une soustraction posée, les virgules sont les unes sous les autres pour que chaque chiffre soit sous un chiffre du même rang.' },

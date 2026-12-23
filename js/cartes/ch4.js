@@ -1,12 +1,12 @@
 CARTES[4] = {
   astuce: `Le reste est toujours plus petit que le diviseur. Sinon, c’est que je peux encore en mettre un de plus !`,
   branches: [
-    { t: '[[diveucl|Division euclidienne]]', h: `<table class="mini"><tr><td>52</td><td style="border-left:2px solid #222;border-bottom:2px solid #222">6</td></tr><tr><td>−48</td><td>8</td></tr><tr><td>4</td><td></td></tr></table>52 = 6 × 8 + 4 avec 4 &lt; 6.` },
-    { t: 'Vocabulaire', h: `a = b × q + r avec r &lt; b<br>a : [[dividende]] ; b : [[diviseur]] ;<br>q : [[quotient]] ; r : [[reste]].` },
-    { t: 'Attention', h: `52 = 7 × 6 + 10 est vrai, mais ce n'est <b>pas</b> la division euclidienne de 52 par 7 car 10 &gt; 7.<br>Le reste doit toujours être plus petit que le diviseur.` },
-    { t: '[[multiple|Multiples]] et [[diviseurd|diviseurs]]', h: `15 = 3 × 5 + 0 : le reste est nul.<br>15 est un multiple de 5 ; 5 est un diviseur de 15 ; 15 est [[divisible]] par 5.<br>Diviseurs de 20 : 1 ; 2 ; 4 ; 5 ; 10 ; 20.` },
-    { t: '[[criteres|Critères de divisibilité]]', h: `Un nombre est divisible :<br>• par 2 si son chiffre des unités est 0, 2, 4, 6 ou 8 ;<br>• par 5 s'il se termine par 0 ou 5 ; par 10 s'il se termine par 0 ;<br>• par 4 si le nombre formé par ses deux derniers chiffres l'est ;<br>• par 3 (ou par 9) si la somme de ses chiffres l'est.` },
-    { t: 'Problèmes', h: `79 biscuits pour 5 enfants : 79 = 5 × 15 + 4 → 15 biscuits chacun, il en reste 4.<br>Pour des cars ou des boîtes, si le reste n'est pas nul il faut <b>un de plus</b> !` },
+    { t: 'Poser la [[diveucl|division]]', h: `<svg viewBox="0 0 250 88" width="250"><g font-size="18" font-weight="bold" fill="#1d4f91"><text x="92" y="22">52</text><text x="142" y="22">6</text><text x="80" y="48">− 48</text><text x="102" y="76">4</text><text x="142" y="48">8</text></g><path d="M134 6 V84 M134 30 H170 M80 54 H118" stroke="#222" stroke-width="2"/><g font-size="11" fill="#333"><text x="8" y="21">dividende →</text><text x="160" y="21">← diviseur</text><text x="160" y="47">← quotient</text><text x="116" y="76">← reste</text></g></svg>` },
+    { t: 'L’égalité', h: `<div class="exemple">52 = 6 × 8 + 4</div><div class="petit">et 4 &lt; 6 : le [[reste]] est toujours plus petit que le [[diviseur|diviseur]]</div>` },
+    { t: '[[multiple|Multiples]] et [[diviseurd|diviseurs]]', h: `<div class="exemple">15 = 5 × 3</div><span class="bulle-cle">15 est un multiple de 5</span> <span class="bulle-cle">5 est un diviseur de 15</span> <span class="bulle-cle">15 est [[divisible]] par 5</span>` },
+    { t: '[[criteres|Divisible par…]]', h: `<table class="mini"><tr><th>2</th><td>finit par 0, 2, 4, 6, 8</td></tr><tr><th>5</th><td>finit par 0 ou 5</td></tr><tr><th>10</th><td>finit par 0</td></tr><tr><th>3</th><td>somme des chiffres dans la table de 3</td></tr><tr><th>9</th><td>somme des chiffres dans la table de 9</td></tr><tr><th>4</th><td>2 derniers chiffres dans la table de 4</td></tr></table>` },
+    { t: 'Exemple : 123', h: `<div class="exemple">1 + 2 + 3 = 6</div>123 est divisible par 3 mais pas par 9 ; il finit par 3 : ni par 2, ni par 5.` },
+    { t: 'Problème', h: `<div class="petit">130 élèves, cars de 50 places</div><div class="exemple">130 = 50 × 2 + 30</div>2 cars pleins + 30 élèves → <b>3 cars</b> !` },
   ],
   glossaire: [
     { cle: 'diveucl', mot: 'Division euclidienne', def: 'Effectuer la division euclidienne de a par b (b ≠ 0), c’est trouver les entiers q et r tels que a = b × q + r avec r &lt; b.' },

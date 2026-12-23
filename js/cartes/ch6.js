@@ -1,13 +1,13 @@
 CARTES[6] = {
   astuce: `8,7 est plus grand que 8,65 : je compare chiffre par chiffre, pas le « nombre de chiffres » !`,
   branches: [
-    { t: '[[fracdec|Fractions décimales]]', h: `Dénominateur 10, 100, 1 000…<br>{56/10} se lit « cinquante-six dixièmes ».<br>10 dixièmes = 1 unité ; 10 centièmes = 1 dixième ; 10 millièmes = 1 centième.`.replace(/\{(\d+)\/(\d+)\}/g, '<span class="frac"><span>$1</span><span>$2</span></span>') },
-    { t: '[[decimal|Nombre décimal]]', h: `Il peut s'écrire avec une fraction décimale : 7,21 = <span class="frac"><span>721</span><span>100</span></span>.<br>7,21 = 7 + 0,21 : [[pentiere|partie entière]] 7, [[pdecimale|partie décimale]] 0,21.<br>On supprime les [[zeros|zéros inutiles]] : 00158,5 = 158,5 ; 25,410 = 25,41.` },
-    { t: 'Tableau de numération', h: `<table class="mini"><tr><th>c</th><th>d</th><th>u</th><th>,</th><th>dixièmes</th><th>centièmes</th><th>millièmes</th></tr><tr><td></td><td></td><td>4</td><td>,</td><td>0</td><td>3</td><td>5</td></tr></table>Dans 4,035 : le chiffre des dixièmes est 0, le nombre de dixièmes est 40.` },
-    { t: 'Demi-droite graduée', h: `Chaque point est repéré par son [[abscisse]].<br>Si l'unité est partagée en 10, chaque graduation vaut 0,1 : le point placé 4 graduations après 1 a pour abscisse 1,4.` },
-    { t: '[[comparer|Comparer]] et ranger', h: `1) On compare les parties entières : 3,8 &gt; 2,75.<br>2) Si elles sont égales, on compare les chiffres un par un : 8,92 &gt; 8,7 (9 &gt; 7) ; 4,09 &lt; 4,1.<br>Croissant : du plus petit au plus grand.` },
-    { t: '[[encadrer|Encadrer]], [[intercaler|intercaler]]', h: `8 &lt; 8,725 &lt; 9 (à l'unité)<br>8,7 &lt; 8,725 &lt; 8,8 (au dixième)<br>8,72 &lt; 8,725 &lt; 8,73 (au centième)<br>12,7 &lt; 12,75 &lt; 12,8.` },
-    { t: '[[arrondi|Arrondir]]', h: `On regarde le chiffre juste à droite du rang demandé : 0 à 4 → valeur inférieure ; 5 à 9 → valeur supérieure.<br>8,725 ≈ 9 (unité) ; 8,7 (dixième) ; 8,73 (centième).` },
+    { t: '[[fracdec|Fraction décimale]]', h: `<div class="exemple"><span class="frac"><span>56</span><span>10</span></span> = 5,6 &nbsp; <span class="frac"><span>7</span><span>100</span></span> = 0,07</div><div class="petit">dénominateur 10, 100, 1 000…</div>` },
+    { t: 'Le tableau', h: `<table class="mini"><tr><th>d</th><th>u</th><th></th><th>dixièmes</th><th>centièmes</th><th>millièmes</th></tr><tr><td></td><td>4</td><td>,</td><td>0</td><td>3</td><td>5</td></tr></table><div class="petit">4 = [[pentiere|partie entière]] · 0,035 = [[pdecimale|partie décimale]]</div>` },
+    { t: 'Chiffre ou nombre ?', h: `Dans 4,035 :<br>chiffre des dixièmes : <b>0</b><br>nombre de dixièmes : <b>40</b>` },
+    { t: 'Repérer', h: `${DESS.graduee(10, { 0: '1', 10: '2' }, { A: 4 })}<div class="petit">une graduation = 0,1</div>A(1,4)` },
+    { t: '[[comparer|Comparer]]', h: `<table class="mini"><tr><td>8</td><td>,</td><td><b>7</b></td><td></td></tr><tr><td>8</td><td>,</td><td><b>6</b></td><td>5</td></tr></table><div class="exemple">8,7 &gt; 8,65</div><div class="petit">on compare chiffre par chiffre</div>` },
+    { t: '[[encadrer|Encadrer]]', h: `${DESS.graduee(10, { 0: '8,7', 10: '8,8' }, { '8,725': 2.5 })}<div class="exemple">8,7 &lt; 8,725 &lt; 8,8</div>` },
+    { t: '[[arrondi|Arrondir]]', h: `<div class="exemple">8,7<u>2</u>5 → 8,7</div><div class="petit">0 à 4 : je garde · 5 à 9 : j’ajoute 1</div><div class="exemple">8,7<u>7</u>5 → 8,8</div>` },
   ],
   glossaire: [
     { cle: 'fracdec', mot: 'Fraction décimale', def: 'Fraction dont le dénominateur est 10, 100, 1 000…' },
