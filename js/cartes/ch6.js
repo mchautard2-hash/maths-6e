@@ -7,7 +7,7 @@ CARTES[6] = {
     { t: 'Repérer', h: `${DESS.graduee(10, { 0: '1', 10: '2' }, { A: 4 })}<div class="petit">une graduation = 0,1</div>A(1,4)` },
     { t: '[[comparer|Comparer]]', h: `<table class="mini"><tr><td>8</td><td>,</td><td><b>7</b></td><td></td></tr><tr><td>8</td><td>,</td><td><b>6</b></td><td>5</td></tr></table><div class="exemple">8,7 &gt; 8,65</div><div class="petit">on compare chiffre par chiffre</div><div class="def">même partie entière : on compare dixièmes, puis centièmes…</div>` },
     { t: '[[encadrer|Encadrer]]', h: `${DESS.graduee(10, { 0: '8,7', 10: '8,8' }, { '8,725': 2.5 })}<div class="exemple">8,7 &lt; 8,725 &lt; 8,8</div>` },
-    { t: '[[arrondi|Arrondir]]', h: `<div class="exemple">8,7<u>2</u>5 → 8,7</div><div class="petit">0 à 4 : je garde · 5 à 9 : j’ajoute 1</div><div class="exemple">8,7<u>7</u>5 → 8,8</div><div class="def">au dixième : 8,725 ≈ 8,7 car 8,7 &lt; 8,725 &lt; 8,8 et le chiffre suivant est 2</div>` },
+    { t: '[[arrondi|Arrondir]]', h: `<div class="petit">au dixième, je regarde le chiffre des centièmes</div><div class="exemple">8,7<u>2</u>5 → 8,7</div><div class="petit">0 à 4 : je garde le 7 · 5 à 9 : le 7 devient 8</div><div class="exemple">8,7<u>7</u>5 → 8,8</div><div class="def">au dixième : 8,725 ≈ 8,7 car 8,7 &lt; 8,725 &lt; 8,8 et le chiffre suivant est 2</div>` },
   ],
   glossaire: [
     { cle: 'fracdec', mot: 'Fraction décimale', def: 'Fraction dont le dénominateur est 10, 100, 1 000…' },

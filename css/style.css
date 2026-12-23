@@ -234,3 +234,6 @@ table.pose sup.mil { left:0; right:0; top:4px; font-size:12px; }
 .av-h { flex:none; } .attente .txt { font-style:italic; color:var(--mut); }
 .raccourcis { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; } .rac { font-size:14.5px; padding:4px 10px; }
 .saisie { display:flex; gap:8px; } .saisie textarea { flex:1; font:inherit; font-size:16px; padding:8px 10px; border:1.5px solid #888; border-radius:8px; resize:vertical; }
+.fig-h svg { max-width:100%; height:auto; display:block; margin:6px 0; background:#fff; }
+.onglets-h{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.onglets-h .etiq.on{background:#1f4e8c;color:#fff;border-color:#1f4e8c}
+iframe.chatmd{width:100%;height:620px;border:2px solid #d8cdb8;border-radius:12px;background:#fff}

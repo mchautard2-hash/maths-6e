@@ -118,7 +118,7 @@ A[6] = {
       expl: `Chaque unité (${fr(unit)}) est partagée en 10 : une petite graduation vaut ${fr(r(unit / 10))}. ${fr(val)} = ${fr(start)} + ${t} × ${fr(r(unit / 10))}.` };
   },
   fracdec: () => {
-    const n = ri(2, 9), m = ri(11, 99);
+    const n = ri(2, 9); let m = ri(11, 99); if (m % 10 === 0) m++;
     const pairs = shuffle([[frac(n, 10), fr(dec(n, 1))], [frac(n, 100), fr(dec(n, 2))], [frac(n, 1000), fr(dec(n, 3))], [frac(m, 10), fr(dec(m, 1))]]);
     return { type: 'paires', enonce: `Relie chaque fraction décimale à son écriture décimale.`, pairs,
       expl: `Diviser par 10, 100 ou 1 000, c’est avoir 1, 2 ou 3 chiffres après la virgule : ${frac(n, 100)} = ${fr(dec(n, 2))} (${n} centièmes).` };

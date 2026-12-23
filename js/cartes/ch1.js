@@ -7,7 +7,7 @@ CARTES[1] = {
     { t: '[[decomposer|Décomposer]]', h: `<div class="exemple">304 = 3 × 100 + 4</div>52 384 = 52 × 1 000 + 384<div class="def">52 384 = 5 × 10 000 + 2 × 1 000 + 3 × 100 + 8 × 10 + 4</div>` },
     { t: '[[comparer|Comparer]]', h: `<div class="exemple">12 &lt; 15 &nbsp; 24 &gt; 21</div><div class="petit">la pointe du signe montre le plus petit</div>[[croissant|croissant]] : 3 &lt; 8 &lt; 12<br>[[decroissant|décroissant]] : 12 &gt; 8 &gt; 3<div class="def">Plus de chiffres → plus grand ; sinon on compare de gauche à droite.</div>` },
     { t: '[[encadrer|Encadrer]]', h: `${DESS.graduee(10, { 0: '1 400', 10: '1 500' }, { '1 423': 2.3 })}<div class="exemple">1 400 &lt; 1 423 &lt; 1 500</div><div class="def">à la centaine : entre deux centaines qui se suivent. [[intercaler|Intercaler]] : 1 410 &lt; 1 415 &lt; 1 420.</div>` },
-    { t: 'Se repérer', h: `${DESS.graduee(4, { 0: '15', 4: '35' }, { A: 3 })}<div class="petit">(35 − 15) ÷ 4 = 5 : une graduation vaut 5</div>[[abscisse|abscisse]] de A : 30 → A(30)<div class="def">L’[[origine]] O a pour abscisse 0.</div>` },
+    { t: 'Se repérer', h: `${DESS.graduee(4, { 0: '15', 4: '35' }, { A: 3 })}<div class="petit">4 intervalles entre 15 et 35 : (35 − 15) ÷ 4 = 5, chaque intervalle vaut 5</div>[[abscisse|abscisse]] de A : 30 → A(30)<div class="def">L’[[origine]] O a pour abscisse 0.</div>` },
   ],
   glossaire: [
     { cle: 'chiffre', mot: 'Chiffre', def: 'Un des dix symboles 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 qui servent à écrire les nombres (comme les lettres pour les mots).' },
