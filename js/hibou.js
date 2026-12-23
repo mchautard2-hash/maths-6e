@@ -25,7 +25,7 @@ const Hibou = (() => {
 
   // ---------- affichage
   function page(n) {
-    S.n = n && BANKS[n] && HIB(n) ? n : null; S.ctx = null; S.attente = null;
+    S.n = n && BANKS[n] && HIB(n) ? n : null; S.ctx = null; S.attente = null; FILE = []; enCours = false; BTatt = null; gen++; clearTimeout(minuteur);
     const c = S.n ? CHAPITRES.find(x => x.n === S.n) : null;
     $('#app').innerHTML = `${fil(S.n ? [['Accueil', '#/'], [`Chapitre ${S.n}`, `#/ch/${S.n}`], ['Le hibou des maths']] : [['Accueil', '#/'], ['Le hibou des maths']])}
       <div class="ch-head"><span class="ch-ico hib">${av}</span><h1>Le hibou des maths<br><span class="sous">${c ? `Chapitre ${S.n} : ${c.titre}` : 'Pose-moi tes questions de maths'}</span></h1></div>
@@ -37,23 +37,51 @@ const Hibou = (() => {
     $('#saisie').onsubmit = e => { e.preventDefault(); envoyer($('#msg-h').value); };
     $('#msg-h').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); envoyer($('#msg-h').value); } };
     dit(`Salut ! Je suis <b>Hibou</b> 🦉. Écris-moi ta question comme tu veux : je t’explique les leçons, je fais et je vérifie les calculs avec toi, je te pose des questions et je t’aide quand tu te trompes.${S.n ? `<br>On travaille le <b>chapitre ${S.n}</b> : ${titreCh(S.n)}.` : ''}`);
+    dit(`<span class="small">Exemples de questions (clique pour essayer) :</span><div class="exemples">${['c’est quoi un diviseur ?', 'donne-moi des divisions à faire', '368 + 457 = 715', 'arrondis 12,46 au dixième', 'comment on trace une parallèle ?'].map(q => `<button class="ex-q" type="button">${q}</button>`).join('')}</div>`);
     menu();
-    setTimeout(() => $('#msg-h') && $('#msg-h').focus(), 50);
+    $('#chat').addEventListener('click', e => { const b = e.target.closest('.ex-q'); if (b) envoyer(b.textContent); });
+    $('#chat').addEventListener('submit', e => { const f = e.target.closest('.rep-inline'); if (!f) return; e.preventDefault(); const v = [...f.querySelectorAll('input')].map(i => i.value.trim()); if (v.some(x => !x)) return; f.querySelectorAll('input,button').forEach(i => i.disabled = true); envoyer(v.join(' ')); });
+    const ta = $('#msg-h'); ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = Math.min(140, ta.scrollHeight) + 'px'; });
+    setTimeout(() => ta && ta.focus(), 50);
   }
-  function dit(html) { const ch = $('#chat'); if (!ch) return; ch.insertAdjacentHTML('beforeend', `<div class="msg lui"><span class="av-h">${av}</span><div class="txt">${html}</div></div>`); ch.scrollTop = ch.scrollHeight; }
+  // affichage : les messages du hibou arrivent l'un après l'autre, précédés de « … » (plus vivant et plus lisible)
+  let FILE = [], enCours = false, BT = [], BTatt = null, vitesse = 1;
+  let minuteur = null, courant = null, tapeEl = null, gen = 0;
+  function dit(html) { FILE.push(html); if (!enCours) suivant(); }
+  function afficher(html) { const ch = $('#chat'); if (!ch || html == null) return; ch.insertAdjacentHTML('beforeend', `<div class="msg lui"><span class="av-h">${av}</span><div class="txt">${html}</div></div>`); defiler(ch.lastElementChild); const inp = ch.lastElementChild.querySelector('.rep-inline input'); if (inp) inp.focus(); }
+  function suivant() {
+    const ch = $('#chat'); if (!ch) { FILE = []; enCours = false; return; }
+    if (!FILE.length) { enCours = false; courant = null; if (BTatt) { rendreBoutons(BTatt); BTatt = null; } return; }
+    enCours = true; courant = FILE.shift();
+    const d = vitesse ? Math.min(700, 250 + courant.replace(/<[^>]+>/g, '').length * 1.2) : 0;
+    if (!d) { afficher(courant); return suivant(); }
+    ch.insertAdjacentHTML('beforeend', `<div class="msg lui tape"><span class="av-h">${av}</span><div class="txt"><span class="dots"><i></i><i></i><i></i></span></div></div>`); tapeEl = ch.lastElementChild; defiler(tapeEl);
+    const g = ++gen, h = courant;
+    minuteur = setTimeout(() => { if (g !== gen) return; if (tapeEl) tapeEl.remove(); tapeEl = null; afficher(h); suivant(); }, d);
+  }
+  // l'élève écrit pendant que le hibou « tape » : on affiche tout de suite ce qui restait
+  function vider() {
+    if (!enCours) return; clearTimeout(minuteur); gen++; if (tapeEl) tapeEl.remove(); tapeEl = null;
+    if (courant) afficher(courant); FILE.forEach(afficher); FILE = []; courant = null; enCours = false;
+    if (BTatt) { rendreBoutons(BTatt); BTatt = null; }
+  }
+  // on montre le début du nouveau message (pas seulement la fin) quand il est long
+  function defiler(el) { const ch = $('#chat'); if (!ch || !el) return; const haut = el.offsetTop - ch.offsetTop - 8; ch.scrollTop = el.offsetHeight > ch.clientHeight * 0.7 ? haut : ch.scrollHeight; }
   function moi(t) { const ch = $('#chat'); ch.insertAdjacentHTML('beforeend', `<div class="msg moi"><div class="txt">${esc(t)}</div></div>`); ch.scrollTop = ch.scrollHeight; }
-  let BT = [];
-  function boutons(L) {
-    BT = L; const r = $('#rac'); if (!r) return;
-    r.innerHTML = L.map(([t], i) => `<button class="etiq rac" data-i="${i}">${t}</button>`).join('');
-    r.querySelectorAll('.rac').forEach(b => b.onclick = () => { const [t, f] = BT[+b.dataset.i]; moi(t.replace(/<[^>]+>/g, '')); f(); });
+  function boutons(L) { BT = L; if (enCours) { BTatt = L; const r = $('#rac'); if (r) r.innerHTML = ''; } else rendreBoutons(L); }
+  function rendreBoutons(L) {
+    const r = $('#rac'); if (!r) return;
+    const avecMenu = L.some(([t]) => /Menu/.test(t)) ? L : L.concat([['🏠 Menu', menu]]);
+    BT = avecMenu;
+    r.innerHTML = avecMenu.map(([t], i) => `<button class="etiq rac${/Menu/.test(t) ? ' rac-menu' : ''}" data-i="${i}">${t}</button>`).join('');
+    r.querySelectorAll('.rac').forEach(b => b.onclick = () => { vider(); const [t, f] = BT[+b.dataset.i]; moi(t.replace(/<[^>]+>/g, '')); f(); });
   }
   function menu() {
     S.attente = null;
     boutons([['📘 Comprendre une leçon', choisirLecon], ['✏️ Un exercice', () => exercice()], ['🎯 Tester un chapitre', () => choisirCh(n => entrainement(n))], ['🧩 Un défi', () => defi()], ['🕵️ Une enquête', () => enquete()], ['🧮 Vérifier un calcul', () => { dit('Écris ton calcul, avec ou sans ton résultat. Par exemple : <b>245 × 12 = 2 940</b>, <b>52,3 − 7,86</b> ou <b>853 : 7</b>.'); boutons([['🏠 Menu', menu]]); }]]);
   }
   function envoyer(t) {
-    t = (t || '').trim(); if (!t) return; $('#msg-h').value = ''; moi(t);
+    t = (t || '').trim(); if (!t) return; vider(); $('#msg-h').value = ''; $('#msg-h').style.height = ''; moi(t);
     try { comprendre(t); } catch (e) { console.error(e); dit('Oups, je me suis emmêlé les plumes 🪶. Peux-tu reformuler ?'); menu(); }
   }
 
@@ -398,7 +426,7 @@ const Hibou = (() => {
     S.n = n; const r = tirer(n, S.niv, sujet, skFixe); if (!r) return dit('Je n’ai pas d’exercice pour ce chapitre.');
     const { sk, q } = r;
     S.attente = { type: 'exo', q, sk }; S.ctx = { type: 'exo', n, sujet, q, sk, fixe: skFixe }; S.essais = 0;
-    dit(`<span class="small">✏️ Exercice ${'★'.repeat(S.niv)}${'☆'.repeat(3 - S.niv)} · ${sk.nom} (chapitre ${n})</span><br>${q.enonce}${q.svg ? `<div class="fig-h">${q.svg}</div>` : ''}${q.type === 'multi' ? `<br><span class="small">Écris ${q.labels.join(' puis ')} séparés par un espace (par exemple : 12 3).</span>` : q.type === 'num' ? '<br><span class="small">Écris ta réponse en bas.</span>' : ''}`);
+    dit(`<span class="small">✏️ Exercice ${'★'.repeat(S.niv)}${'☆'.repeat(3 - S.niv)} · ${sk.nom} (chapitre ${n})</span><br>${q.enonce}${q.svg ? `<div class="fig-h">${q.svg}</div>` : ''}${q.type === 'qcm' ? '' : `<form class="rep-inline">${(q.type === 'multi' ? q.labels : ['Ta réponse']).map(l => `<label>${l.replace(/\s*:\s*$/, '')} <input inputmode="decimal" autocomplete="off" size="7"></label>`).join(' ')}${q.unit ? ` <span>${q.unit}</span>` : ''} <button class="btn petit">Valider</button></form>`}`);
     if (q.type === 'qcm') boutons(q.choices.map(c => [c, () => reponse(c, N(c))]).concat([['💡 Un indice', indice], ['🙋 Je ne sais pas', solution]]));
     else boutons([['💡 Un indice', indice], ['🙋 Je ne sais pas', solution], ['🏠 Menu', menu]]);
   }
@@ -419,7 +447,7 @@ const Hibou = (() => {
       S.attente = null; S.ctx.type = 'fini'; return finExo(), true;
     }
     S.essais++;
-    if (S.essais === 1) { dit('❌ Pas tout à fait… Réessaie ! Tu peux demander un <b>indice</b>.'); return true; }
+    if (S.essais === 1) { const f = [...document.querySelectorAll('#chat .rep-inline')].pop(); if (f) f.querySelectorAll('input,button').forEach(i => { i.disabled = false; if (i.tagName === 'INPUT') i.value = ''; }); dit('❌ Pas tout à fait… Réessaie ! Tu peux demander un <b>indice</b>.'); return true; }
     solution(true); return true;
   }
   function indice() {
@@ -549,6 +577,13 @@ const Hibou = (() => {
     if (/(compar|plus grand|plus petit|superieur|inferieur|ranger|range|ordre croissant|ordre decroissant|lequel|laquelle|pareil|egaux|meme nombre|la meme chose)/.test(nt) && nbs.length >= 2 && !/[+×x*÷:\/=−-]/.test(s.replace(/\d[\d ]*(?:[.,]\d+)?/g, ''))) { comparer(nbs, /decroissant/.test(nt)); return true; }
     // division euclidienne explicite
     if ((m = nt.match(/division (?:euclidienne )?de (\d[\d ]*) par (\d[\d ]*)/)) || (m = nt.match(/(\d[\d ]*) divise par (\d[\d ]*)/))) { operation(num(m[1]), '÷', num(m[2]), null, true); return true; }
+    // nombre écrit en lettres → en chiffres
+    if (/en chiffres?/.test(nt) && !/\d/.test(nt.replace(/en chiffres?/, ''))) { const v = lettresVersNombre(nt.replace(/.*?(?:ecri[st]?|ecrire|nombre|c est|ca fait|donne)\s*/, '').replace(/en chiffres?.*/, '')); if (v !== null) { dit(`<b>${LETTRES.enLettres(v)}</b> s’écrit en chiffres : <b>${F(v)}</b>`); return finCalc(1); } }
+    // expression avec plusieurs opérations (et parenthèses)
+    const ex = s.replace(/(\d)\s+(?=\d{3}\b)/g, '$1').replace(/[x*]/g, '×').replace(/[:\/]/g, '÷').replace(/-/g, '−');
+    if ((m = ex.match(/[\d(][\d\s.,+×÷−()]*[+×÷−][\d\s.,+×÷−()]*[+×÷−][\d\s.,+×÷−()]*\d\)?/)) && (m[0].match(/[+×÷−]/g) || []).length >= 2) {
+      const r = evaluer(m[0].replace(/\s/g, '')); if (r) { dit(`On calcule pas à pas${/[×÷]/.test(m[0]) && /[+−]/.test(m[0]) ? ' (règle : les multiplications et divisions se font <b>avant</b> les additions et soustractions, sauf parenthèses)' : ''} :<br>${r.etapes.map(e => '= ' + e).join('<br>')}<br>➡️ Résultat : <b>${F(r.v)}</b>`); return finCalc(/,/.test(m[0]) ? 8 : 2); }
+    }
     // opérations : a op b (= c)
     const e = s.replace(/(\d)\s+(?=\d{3}\b)/g, '$1').replace(/fois|multiplie par|multiplié par/gi, '×').replace(/plus/gi, '+').replace(/moins/gi, '−').replace(/divisé par|divise par/gi, '÷');
     if ((m = e.match(/(\d+(?:[.,]\d+)?)\s*([+×x*÷:\/−-])\s*(\d+(?:[.,]\d+)?)(?:\s*=\s*(\d+(?:[.,]\d+)?))?/))) {
@@ -556,7 +591,63 @@ const Hibou = (() => {
       if (op === '÷' && /^(10|100|1000)$/.test(m[3]) && !m[4] && /\//.test(m[2])) return false;
       operation(num(m[1]), op, num(m[3]), m[4] !== undefined ? num(m[4]) : null); return true;
     }
+    // petit problème rédigé (« j'ai 3 paquets de 12 bonbons, combien en tout ? »)
+    const L2 = (s.match(/\d+(?:[.,]\d+)?/g) || []).map(num);
+    if (/combien|quel (?:est|sera)|reste t il|reste-t-il/.test(nt) && L2.length === 2) {
+      const [a, b] = L2, mul = /(paquets?|boites?|rangees?|sachets?|lots?|groupes?|equipes?|sacs?|caisses?|fois|chacun(?:e)? (?:a|coute|mesure|pese|contient)|par (?:jour|semaine|mois|heure|eleve|personne)|chaque .* (?:coute|contient|a|mesure)) (?:de )?/.test(nt) && !/partag|repart|distribu|equitabl/.test(nt);
+      const div = /partag|repart|distribu|equitabl|par personne|chacun recoit|chacun aura|combien chacun|combien de (?:paquets|boites|groupes|equipes|cars|tables)/.test(nt);
+      const sub = /reste|perd|perdu|enleve|depense|mange|donne|de moins|de plus que|difference|ecart|il manque|manque/.test(nt);
+      const add = /en tout|au total|ensemble|total|gagne|recoit|ajoute|de plus|achete encore/.test(nt);
+      let op = div ? '÷' : mul ? '×' : sub ? '−' : add ? '+' : null;
+      if (op) {
+        const [x, y] = op === '−' || op === '÷' ? [Math.max(a, b), Math.min(a, b)] : [a, b];
+        const why = { '×': 'on répète plusieurs fois la même quantité', '÷': 'on partage (ou on fait des groupes) de façon égale', '−': 'on enlève une quantité (ou on cherche un écart)', '+': 'on assemble des quantités' }[op];
+        dit(`🕵️ Dans ce problème, ${why} : je pense qu’il faut une <b>${{ '×': 'multiplication', '÷': 'division', '−': 'soustraction', '+': 'addition' }[op]}</b>.<br>Vérifie bien que c’est logique avec l’énoncé !`);
+        operation(x, op, y, null, op === '÷' && Number.isInteger(x) && Number.isInteger(y));
+        if (op === '÷' && Number.isInteger(x) && Number.isInteger(y) && x % y && /combien de/.test(nt)) dit(`⚠️ Attention au <b>reste</b> (${F(x % y)}) : relis la question. Faut-il un groupe de plus pour ce qui reste (par exemple un car de plus), ou le reste est-il simplement ce qui reste ?`);
+        dit('N’oublie pas de terminer par une <b>phrase réponse</b> (avec l’unité) ✍️.');
+        return true;
+      }
+    }
     return false;
+  }
+  // nombre en lettres → nombre
+  function lettresVersNombre(t) {
+    const V = { zero: 0, un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, onze: 11, douze: 12, treize: 13, quatorze: 14, quinze: 15, seize: 16, vingt: 20, vingts: 20, trente: 30, quarante: 40, cinquante: 50, soixante: 60 };
+    const W = N(t).replace(/-/g, ' ').split(/\s+/).filter(w => w && w !== 'et'); if (!W.length) return null;
+    let total = 0, cur = 0, vu = false;
+    for (let i = 0; i < W.length; i++) {
+      const w = W[i];
+      if (w in V) { if ((w === 'vingt' || w === 'vingts') && W[i - 1] === 'quatre') cur += 76; else cur += V[w]; vu = true; }
+      else if (w === 'cent' || w === 'cents') { cur = (cur || 1) * 100; vu = true; }
+      else if (w === 'mille') { total += (cur || 1) * 1000; cur = 0; vu = true; }
+      else if (/^millions?$/.test(w)) { total += (cur || 1) * 1e6; cur = 0; vu = true; }
+      else if (/^milliards?$/.test(w)) { total += (cur || 1) * 1e9; cur = 0; vu = true; }
+      else return null;
+    }
+    return vu ? total + cur : null;
+  }
+  // calcul d'une expression avec priorités, étape par étape
+  function evaluer(e) {
+    const etapes = []; let x = e;
+    const val = s => num(s.replace(',', '.'));
+    const fmt = v => String(U.clean(v)).replace('.', ',');
+    const op1 = (a, o, b) => { a = val(a); b = val(b); if (o === '÷' && b === 0) throw 0; return U.r(o === '+' ? a + b : o === '−' ? a - b : o === '×' ? a * b : a / b); };
+    try {
+      for (let k = 0; k < 30; k++) {
+        let m = x.match(/\(([^()]*)\)/);
+        if (m && !/[+×÷−]/.test(m[1])) { x = x.replace(m[0], m[1]); continue; }
+        const zone = m ? m[1] : x;
+        let mm = zone.match(/(\d+(?:,\d+)?)([×÷])(\d+(?:,\d+)?)/) || zone.match(/(\d+(?:,\d+)?)([+−])(\d+(?:,\d+)?)/);
+        if (!mm) break;
+        const r = op1(mm[1], mm[2], mm[3]); if (r < 0) return null;
+        const nz = zone.replace(mm[0], fmt(r)); x = m ? x.replace(m[0], /^\d+(?:,\d+)?$/.test(nz) ? nz : '(' + nz + ')') : nz;
+        etapes.push(x.replace(/(\d+(?:,\d+)?)/g, d => F(val(d))).replace(/([+×÷−])/g, ' $1 '));
+        if (/^\d+(?:,\d+)?$/.test(x)) break;
+      }
+    } catch (err) { return null; }
+    if (!/^\(?\d+(?:,\d+)?\)?$/.test(x)) return null;
+    return { v: val(x.replace(/[()]/g, '')), etapes };
   }
   function finCalc(n) {
     S.ctx = null; S.attente = null;
@@ -703,5 +794,5 @@ const Hibou = (() => {
     return finCalc(V.some(x => !Number.isInteger(x.v)) ? 6 : 1);
   }
 
-  return { page, _comprendre: comprendre, _etat: S, _mot: t => { const m = meilleurMot(t); return m && [m.mot, m.sc]; }, _notes: t => notionsNotees(t).slice(0, 3).map(a => [a[0], a[1].titre]), _mots: mots };
+  return { page, _rapide: () => { vitesse = 0; }, _comprendre: comprendre, _etat: S, _mot: t => { const m = meilleurMot(t); return m && [m.mot, m.sc]; }, _notes: t => notionsNotees(t).slice(0, 3).map(a => [a[0], a[1].titre]), _mots: mots };
 })();
