@@ -29,6 +29,24 @@ const Hibou = (() => {
     ch.addEventListener('click', e => { const b = e.target.closest('.ex-q'); if (b) envoyer(b.textContent); });
     ch.addEventListener('submit', e => { const f = e.target.closest('.rep-inline'); if (!f) return; e.preventDefault(); const v = [...f.querySelectorAll('input')].map(i => i.value.trim()); if (v.some(x => !x)) return; f.querySelectorAll('input,button').forEach(i => i.disabled = true); envoyer(v.join(' ')); });
   }
+  // suggestions pendant que l'élève écrit (mots du cours, thèmes d'exercices, demandes fréquentes)
+  let SUG = null;
+  function listeSug() {
+    if (SUG) return SUG; const L = [];
+    for (const e of GLOS()) { const m = txtMot(e.mot.replace(/\(.*?\)/g, '')); if (m.length > 2) L.push(`c’est quoi « ${m.toLowerCase()} » ?`); }
+    for (const x of NOTIONS()) L.push(`explique-moi : ${x.titre.toLowerCase()}`);
+    for (const id in Auto.TH) L.push(`des exercices : ${Auto.TH[id].nom.toLowerCase()}`);
+    for (let k = 2; k <= 9; k++) L.push(`interroge-moi sur la table de ${k}`);
+    L.push('du calcul mental', 'que me conseilles-tu ?', 'mes progrès', 'revoir mes erreurs', 'un défi', 'une enquête', 'une séance de 10 minutes', 'aide-moi à poser 853 : 7', 'où est la carte mentale ?', 'où sont les exercices corrigés ?');
+    return SUG = [...new Set(L)];
+  }
+  function suggerer(v) {
+    const z = $('#h-sug'); if (!z) return;
+    const w = N(v).split(' ').filter(x => x.length >= 3); if (!w.length || /\d/.test(v) && /[+×x*÷:=]/.test(v)) { z.innerHTML = ''; return; }
+    const R = listeSug().map(s => { const ns = N(s); return [s, w.reduce((a, x) => a + (ns.includes(x) ? 2 : ns.split(' ').some(y => y.startsWith(x.slice(0, 4))) ? 1 : 0), 0)]; }).filter(a => a[1] >= w.length).sort((a, b) => b[1] - a[1] || a[0].length - b[0].length).slice(0, 4);
+    z.innerHTML = R.length ? '<span class="small">Tu veux dire :</span> ' + R.map(([s]) => `<button type="button" class="sug">${esc(s)}</button>`).join('') : '';
+    z.querySelectorAll('.sug').forEach(b => b.onclick = () => envoyer(b.textContent));
+  }
   function majBarre() { const e = $('#h-niv'); if (e) e.textContent = `Niveau : ${'★'.repeat(S.niv)}${'☆'.repeat(3 - S.niv)}`; const c = $('#h-ch'); if (c) c.value = S.n || ''; }
   function memoriser() { try { const c = $('#chat'); if (c) sessionStorage.setItem('hibouChat', c.innerHTML.slice(-150000)); } catch (e) {} }
   function page(n, neuf) {
@@ -42,8 +60,9 @@ const Hibou = (() => {
         <button type="button" class="lien" id="h-taille" title="Agrandir ou réduire le texte">A+ / A−</button>
         <button type="button" class="lien" id="h-nouveau">🆕 Nouvelle conversation</button>
       </div>
-      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="chat-cadre"><div class="chat" id="chat" aria-live="polite"></div><button type="button" class="chat-bas" id="h-bas" hidden aria-label="Aller au dernier message">⬇</button></div>
       <div class="raccourcis" id="rac"></div>
+      <div class="suggest" id="h-sug" aria-label="Suggestions"></div>
       <form class="saisie" id="saisie"><textarea id="msg-h" rows="2" maxlength="300" placeholder="Écris ta question ou ta réponse… (exemples : c’est quoi un diviseur ? · 245 × 12 · arrondis 12,46 au dixième)" aria-label="Ton message"></textarea><button class="btn">Envoyer</button></form>
       <p class="note">Le hibou fonctionne dans ton navigateur, sans intelligence artificielle : rien n’est envoyé ni enregistré. Version pour l’ENT : <a href="${CHATMD}" target="_blank" rel="noopener">le hibou sur ChatMD</a>.</p>
       <p>${S.n ? `<a href="#/ch/${S.n}">← Retour au chapitre ${S.n}</a> · ` : ''}<a href="#/">← Retour au menu principal</a></p>`;
@@ -57,7 +76,11 @@ const Hibou = (() => {
     // on retrouve la conversation en cours (dans cet onglet seulement)
     let ancien = null; try { ancien = !neuf && sessionStorage.getItem('hibouChat'); } catch (e) {}
     if (ancien) { $('#chat').innerHTML = ancien; delete $('#chat').dataset.ec; $('#chat').querySelectorAll('.rep-inline input, .rep-inline button').forEach(x => x.disabled = true); $('#chat').querySelectorAll('.msg.lui').forEach(m => { if (/^\s*Re-bonjour/.test(m.querySelector('.txt').textContent)) m.remove(); }); $('#chat').scrollTop = $('#chat').scrollHeight; dit('Re-bonjour ! 😊 On continue ? (Le bouton « 🆕 Nouvelle conversation » efface tout.)'); menu(); ecouter(); return; }
-    const ta = $('#msg-h'); ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = Math.min(140, ta.scrollHeight) + 'px'; });
+    const ta = $('#msg-h'); ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = Math.min(140, ta.scrollHeight) + 'px'; suggerer(ta.value); });
+    // flèche du haut : rappeler le dernier message écrit
+    ta.addEventListener('keydown', e => { if (e.key === 'ArrowUp' && !ta.value && S.dernierMsg) { ta.value = S.dernierMsg; e.preventDefault(); } if (e.key === 'Escape') suggerer(''); });
+    const chEl = $('#chat'); chEl.addEventListener('scroll', () => { $('#h-bas').hidden = chEl.scrollHeight - chEl.scrollTop - chEl.clientHeight < 120; });
+    $('#h-bas').onclick = () => { chEl.scrollTop = chEl.scrollHeight; };
     setTimeout(() => ta && ta.focus(), 50);
     dit(`Salut ! Je suis <b>Hibou</b> 🦉. Écris-moi ta question comme tu veux : je t’explique les leçons, je fais et je vérifie les calculs avec toi, je te pose des questions et je t’aide quand tu te trompes.${S.n ? `<br>On travaille le <b>chapitre ${S.n}</b> : ${titreCh(S.n)}.` : ''}`);
     const errs = aRevoir(); if (errs.length) dit(`Content de te revoir ! 😊 La dernière fois, tu as eu un peu de mal avec <b>${nomCle(errs[0]).replace(/^\S+ /, '')}</b>. On commence par le revoir ? (bouton « 🔁 Revoir mes erreurs »)`);
@@ -105,7 +128,7 @@ const Hibou = (() => {
     boutons([['🎯 Tester un chapitre', () => choisirCh(n => entrainement(n))], ['⏱️ Séance de 10 min', () => seance()], ['🧩 Un défi', () => defi()], ['🕵️ Une enquête', () => enquete()], ['✖️ Mes tables', () => { dit('Sur quelle table veux-tu que je t’interroge ? Tu peux aussi jouer dans <a href="#/tables"><b>Tables de multiplication</b></a>.'); boutons([2, 3, 4, 5, 6, 7, 8, 9].map(k => [`Table de ${k}`, () => quizTable(k)])); }], ['📈 Mes progrès', progres], ['🧭 Où trouver… ?', () => guide('')], ['🏠 Menu', menu]]);
   }
   function envoyer(t) {
-    t = (t || '').trim(); if (!t) return; vider(); $('#msg-h').value = ''; $('#msg-h').style.height = ''; moi(t);
+    t = (t || '').trim(); if (!t) return; S.dernierMsg = t; suggerer(''); vider(); $('#msg-h').value = ''; $('#msg-h').style.height = ''; moi(t);
     try { comprendre(t); } catch (e) { console.error(e); dit('Oups, je me suis emmêlé les plumes 🪶. Peux-tu reformuler ?'); menu(); }
   }
 
@@ -342,7 +365,7 @@ const Hibou = (() => {
   // ---------- compréhension du message
   const A = (nt, ...re) => re.some(r => r.test(nt));
   function comprendre(t) {
-    const nt = N(t); S._dern = t;
+    const nt = N(t); S._dern = t; let m0;
     // 1. réponse attendue (question, exercice, défi, enquête)
     if (S.attente && !A(nt, /^(menu|stop|arrete|fin|quitter|autre chose)\b/)) {
       if (A(nt, /\b(indice|aide|aide moi|un coup de pouce|bloque)\b/)) return indice();
@@ -353,6 +376,8 @@ const Hibou = (() => {
     if (A(nt, /\b(permis equerre|permis rapporteur)\b/)) return guide(t);
     if (A(nt, /\b(defi du jour)\b/)) { dit('📅 Le défi du jour : les mêmes 10 questions pour toute la classe aujourd’hui, avec la correction tout de suite en cas d’erreur. C’est par <a href="#/automatismes"><b>ici</b></a> !'); return menu(); }
     if (A(nt, /\b(mes progres|progression|mon niveau|mes resultats|mes scores|mon score)\b/)) return progres();
+    if ((m0 = nt.match(/^explique moi (.+)$/))) { const x = NOTIONS().find(y => N(y.titre) === m0[1].trim()); if (x) return notion(x); }
+    if ((m0 = nt.match(/^des exercices (.+)$/))) { const id = Object.keys(Auto.TH).find(k => N(Auto.TH[k].nom) === m0[1].trim()); if (id) return flash(id); }
     if (A(nt, /\b(calcul mental|calculs mentaux|automatismes?|questions? flash|flash|course aux nombres|can|questions rapides|calcul rapide)\b/)) return flash(autoTheme(t.replace(/calcul mental|automatismes?|flash|course aux nombres/gi, '')));
     if (A(nt, /\b(seance|sceance|session|10 minutes|dix minutes|programme de revision|plan de travail)\b/)) return seance((nt.match(/chapitre (\d)/) || [])[1] ? +(nt.match(/chapitre (\d)/))[1] : null);
     if (A(nt, /\b(conseil\w*|par quoi (je )?commence|je fais quoi|que dois je faire|quoi faire|on fait quoi|que me proposes)\b/)) return conseil();
