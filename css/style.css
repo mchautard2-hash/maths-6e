@@ -255,11 +255,10 @@ body[data-p="cours"] main { background:#f3f7fc; }
 body[data-p="eval"] main { background:#f2f9f4; }
 body[data-p="hibou"] main { background:#fdf6ec; }
 body[data-p] main { border-radius:0 0 14px 14px; }
-/* accueil : chaque chapitre teinté selon son thème */
-.chap-item.th-nombres { background:#f1f6fc; }
-.chap-item.th-geo { background:#f1f9f3; }
-.chap-item.th-grandeurs { background:#fdf5ea; }
-.chap-item.th-donnees { background:#f6f1fb; }
-.chap-item.off { opacity:.75; }
 @media print { body[data-p] main, .chap-item { background:none !important; } }
-.hibou-accueil { background:#fdf1e2; border-color:#b3610e; } .hibou-accueil .t-ico { color:#b3610e; } .hibou-accueil .t-go { background:#b3610e; }
+.encadre { border-radius:10px; padding:8px 12px; margin:8px 0; }
+.encadre.ex { background:#eef4fb; border-left:5px solid #1f4e8c; }
+.encadre.pg { background:#fdeeee; border-left:5px solid #c0392b; }
+.score { display:inline-block; background:#fff3c4; border:2px solid #e8a33a; border-radius:10px; padding:1px 10px; font-weight:700; }
+.chat .msg.lui .txt { line-height:1.5; }
+.chat .txt .small { display:block; margin-top:4px; }

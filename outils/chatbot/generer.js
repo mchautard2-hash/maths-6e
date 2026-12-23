@@ -8,7 +8,7 @@ const load = f => vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8').re
 ['js/util.js', 'js/svg.js', 'js/poser.js', 'js/config.js', 'js/icones.js', 'js/carte.js'].forEach(load);
 vm.runInContext('var CARTES = {};', ctx);
 for (let n = 1; n <= 8; n++) load(`js/cartes/ch${n}.js`);
-load('js/taches.js'); load('outils/chatbot/contenu.js');
+load('js/taches.js'); load('js/hibou-contenu.js');
 const { HIBOU, CARTES, TACHES, CHAPITRES } = ctx;
 
 const md = s => String(s).replace(/<b>(.*?)<\/b>/g, '**$1**').replace(/<i>(.*?)<\/i>/g, '*$1*').replace(/<sup>(.*?)<\/sup>/g, '$1').replace(/<br>/g, '\n')
