@@ -243,16 +243,23 @@ const Auto = (() => {
       </div>
       <h2>Les thèmes</h2>
       <p class="note">Ouvre une partie et coche ce que tu veux travailler. Chaque bonne réponse te rapproche de la ceinture suivante : <b>blanche, jaune, orange, verte, bleue, noire</b>. Une erreur enlève un point.</p>
-      ${FAMILLES.map(([nom, ids], f) => `<details class="au-fam" ${innerWidth > 720 ? 'open' : ''}><summary>${nom} <span>${ids.length} thème${ids.length > 1 ? 's' : ''}</span></summary><button class="btn ghost au-seul" data-f="${f}">🎯 S’entraîner sur cette partie</button><div class="au-themes">${ids.map(id => { const t = TH[id], n = points(d, id), c = ceinture(n), sv = CEINT[CEINT.indexOf(c) + 1], p = sv ? Math.round(100 * (n - c[0]) / (sv[0] - c[0])) : 100; return `<label class="au-th"><input type="checkbox" value="${id}" ${choisis.includes(id) ? 'checked' : ''}><span class="au-th-ico">${t.ico}</span><span class="au-th-t">${t.nom}<span class="au-ceint"><i class="au-c" style="background:${c[2]}"></i>ceinture ${c[1]}${sv ? ` · encore ${sv[0] - n}` : ' 🏆'}</span><span class="au-jauge"><i style="width:${p}%"></i></span></span></label>`; }).join('')}</div></details>`).join('')}
-      <p><button class="lien" id="au-tous">Tout cocher</button> · <button class="lien" id="au-aucun">Tout décocher</button> · <button class="lien" id="au-raz">Effacer mes résultats</button></p>
+      <label class="au-tout"><input type="checkbox" id="au-tout"><b id="au-tout-t">Tout cocher</b><span id="au-nb"></span></label>
+      ${FAMILLES.map(([nom, ids], f) => `<details class="au-fam" ${innerWidth > 720 ? 'open' : ''}><summary>${nom} <span>${ids.length} thème${ids.length > 1 ? 's' : ''}</span></summary><button class="btn ghost au-seul" data-f="${f}">🎯 S’entraîner sur cette partie</button>${ids.length > 1 ? `<label class="au-tout au-tf"><input type="checkbox" data-f="${f}"><span>Toute la partie</span></label>` : ''}<div class="au-themes">${ids.map(id => { const t = TH[id], n = points(d, id), c = ceinture(n), sv = CEINT[CEINT.indexOf(c) + 1], p = sv ? Math.round(100 * (n - c[0]) / (sv[0] - c[0])) : 100; return `<label class="au-th"><input type="checkbox" value="${id}" ${choisis.includes(id) ? 'checked' : ''}><span class="au-th-ico">${t.ico}</span><span class="au-th-t">${t.nom}<span class="au-ceint"><i class="au-c" style="background:${c[2]}"></i>ceinture ${c[1]}${sv ? ` · encore ${sv[0] - n}` : ' 🏆'}</span><span class="au-jauge"><i style="width:${p}%"></i></span></span></label>`; }).join('')}</div></details>`).join('')}
+      <p><button class="lien" id="au-raz">Effacer mes résultats</button></p>
       <p class="note">Ces thèmes s’appuient sur la liste officielle des automatismes de 6e. Pour en faire encore plus (diaporamas, fiches, duels) : <a href="https://mathsmentales.net/automatismes-6e.html" target="_blank" rel="noopener">MathsMentales, automatismes de 6e</a>.</p>
       <p><a href="#/">← Retour au menu principal</a></p>`;
     const sel = () => [...$('#app').querySelectorAll('.au-th input:checked')].map(i => i.value);
     const save = () => { const d2 = ST.lire(); d2.sel = sel(); d2.v = 2; ST.ecrire(d2); };
     $('#app').querySelectorAll('.au-seul').forEach(b => b.onclick = () => { const ids = FAMILLES[+b.dataset.f][1]; $('#app').querySelectorAll('.au-th input').forEach(i => i.checked = ids.includes(i.value)); save(); lancer('libre', ids); });
-    $('#app').querySelectorAll('.au-th input').forEach(i => i.onchange = save);
-    $('#au-tous').onclick = () => { $('#app').querySelectorAll('.au-th input').forEach(i => i.checked = true); save(); };
-    $('#au-aucun').onclick = () => { $('#app').querySelectorAll('.au-th input').forEach(i => i.checked = false); save(); };
+    // cases « tout » : cochée = tout, tiret = une partie, vide = rien
+    const cases = f => [...$('#app').querySelectorAll('.au-th input')].filter(i => f === null || FAMILLES[f][1].includes(i.value));
+    const maj = () => {
+      $('#app').querySelectorAll('.au-tout input').forEach(m => { const L = cases(m.dataset.f ? +m.dataset.f : null), n = L.filter(i => i.checked).length; m.checked = n === L.length; m.indeterminate = n > 0 && n < L.length; });
+      const n = sel().length; $('#au-tout-t').textContent = n === THEMES.length ? 'Tout décocher' : 'Tout cocher'; $('#au-nb').textContent = `${n} thème${n > 1 ? 's' : ''} sur ${THEMES.length}`;
+    };
+    $('#app').querySelectorAll('.au-th input').forEach(i => i.onchange = () => { save(); maj(); });
+    $('#app').querySelectorAll('.au-tout input').forEach(m => m.onchange = () => { cases(m.dataset.f ? +m.dataset.f : null).forEach(i => i.checked = m.checked); save(); maj(); });
+    maj();
     $('#au-raz').onclick = () => { if (confirm('Effacer tes résultats des automatismes ?')) { ST.ecrire({}); page(); } };
     $('#app').querySelectorAll('.au-mode').forEach(b => b.onclick = () => {
       const ids = sel(); if (!ids.length && b.dataset.m !== 'jour') { alert('Coche au moins un thème !'); return; }
