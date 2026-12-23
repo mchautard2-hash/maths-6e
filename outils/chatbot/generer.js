@@ -32,7 +32,10 @@ obfuscate: true
 variablesDynamiques: true
 gestionGrosMots: true
 darkmode: false
-fallback: "Pas compris"
+messageParDéfaut:
+  - "Hmm… 🤔 Je n’ai pas compris. Je ne connais que les maths de 6e ! Essaie un mot du cours (*multiple*, *arrondir*, *corde*…) ou retourne au [🏠 menu](#Menu principal)."
+  - "Oups, je n’ai pas trouvé 🦉. Écris un mot du cours, comme *quotient* ou *demi-droite*, ou va au [🏠 menu](#Menu principal)."
+  - "Je suis un hibou des **mathématiques** : je ne sais parler que de maths ! Essaie *diamètre*, *diviseur*… ou retourne au [🏠 menu](#Menu principal)."
 footer: 'Le hibou des maths · Collège Jean Moulin · M. C. · CC BY-NC-ND 4.0'
 synonymes:
   - multiplication, multiplier, fois, produit

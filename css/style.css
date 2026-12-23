@@ -237,3 +237,29 @@ table.pose sup.mil { left:0; right:0; top:4px; font-size:12px; }
 .fig-h svg { max-width:100%; height:auto; display:block; margin:6px 0; background:#fff; }
 .onglets-h{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.onglets-h .etiq.on{background:#1f4e8c;color:#fff;border-color:#1f4e8c}
 iframe.chatmd{width:100%;height:620px;border:2px solid #d8cdb8;border-radius:12px;background:#fff}
+
+/* parties colorées des pages de chapitre (lisibles aussi en noir et blanc : bordure épaisse + numéro) */
+.partie { border-left:8px solid var(--pc); background:var(--pf); border-radius:14px; padding:6px 16px 14px; margin:18px 0; }
+.partie h2 { color:var(--pc); margin-top:8px; display:flex; align-items:center; gap:10px; }
+.partie .p-num { display:inline-grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--pc); color:#fff; font-size:17px; flex:none; }
+.partie .tuile { border-color:var(--pc); background:#fff; }
+.partie .tuile .t-ico { color:var(--pc); }
+.p-cours { --pc:#1f4e8c; --pf:#eef3fa; }
+.p-eval { --pc:#1d7a46; --pf:#eaf6ee; }
+.p-hibou { --pc:#b3610e; --pf:#fdf1e2; }
+@media print { .partie { background:none; border-left:6px solid #000; } .partie h2 { color:#000; } .partie .p-num { background:#000; } }
+.partie h2 { border-bottom-color:var(--pc); }
+.partie .tuile.large .t-go { background:var(--pc); }
+/* fond discret selon la partie du site */
+body[data-p="cours"] main { background:#f3f7fc; }
+body[data-p="eval"] main { background:#f2f9f4; }
+body[data-p="hibou"] main { background:#fdf6ec; }
+body[data-p] main { border-radius:0 0 14px 14px; }
+/* accueil : chaque chapitre teinté selon son thème */
+.chap-item.th-nombres { background:#f1f6fc; }
+.chap-item.th-geo { background:#f1f9f3; }
+.chap-item.th-grandeurs { background:#fdf5ea; }
+.chap-item.th-donnees { background:#f6f1fb; }
+.chap-item.off { opacity:.75; }
+@media print { body[data-p] main, .chap-item { background:none !important; } }
+.hibou-accueil { background:#fdf1e2; border-color:#b3610e; } .hibou-accueil .t-ico { color:#b3610e; } .hibou-accueil .t-go { background:#b3610e; }

@@ -6,8 +6,8 @@ const fil = (items) => `<nav class="fil">${items.map(([t, h]) => h ? `<a href="$
 function menu() {
   document.title = 'Maths 6e – M. C.';
   const item = c => dispo(c)
-    ? `<a class="chap-item" href="#/ch/${c.n}"><span class="ci-ico">${ICO.chap(c.n)}</span><span class="ci-txt"><span class="ci-n">Chapitre ${c.n}</span><span class="ci-t">${c.titre}</span><span class="ci-th">${THEMES[c.theme]}</span></span></a>`
-    : `<div class="chap-item off"><span class="ci-ico">${ICO.chap(c.n)}</span><span class="ci-txt"><span class="ci-n">Chapitre ${c.n}</span><span class="ci-t">${c.titre}</span><span class="ci-th">Pas encore disponible</span></span></div>`;
+    ? `<a class="chap-item th-${c.theme}" href="#/ch/${c.n}"><span class="ci-ico">${ICO.chap(c.n)}</span><span class="ci-txt"><span class="ci-n">Chapitre ${c.n}</span><span class="ci-t">${c.titre}</span><span class="ci-th">${THEMES[c.theme]}</span></span></a>`
+    : `<div class="chap-item off th-${c.theme}"><span class="ci-ico">${ICO.chap(c.n)}</span><span class="ci-txt"><span class="ci-n">Chapitre ${c.n}</span><span class="ci-t">${c.titre}</span><span class="ci-th">Pas encore disponible</span></span></div>`;
   $('#app').innerHTML = `<h1>Les chapitres de 6<sup>e</sup></h1>
     <p class="intro">Choisis un chapitre : tu y trouveras le cours et son corrigé, une carte mentale, des exercices corrigés et une révision interactive.</p>
     <div class="chap-list">${CHAPITRES.map(item).join('')}</div>
@@ -32,22 +32,23 @@ function chapitre(n) {
   const head = `${fil([['Accueil', '#/'], [`Chapitre ${n}`]])}<div class="ch-head"><span class="ch-ico">${ICO.chap(n)}</span><h1><span class="nch">Chapitre ${n}</span><br>${c.titre}</h1></div>`;
   if (!dispo(c)) { $('#app').innerHTML = `${head}<p class="nd big">Ce chapitre n'est pas encore disponible.</p><p><a href="#/">← Revenir à la liste des chapitres</a></p>`; return; }
   const fiches = (c.fiches || []).map(f => tuile(f[1], ICO.fiche, f[0], 'Fiche d’exercices donnée en classe', true)).join('');
+  const hibIco = `<svg class="ico" viewBox="0 0 80 90" aria-hidden="true"><ellipse cx="40" cy="55" rx="28" ry="32" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="29" cy="42" r="9" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="51" cy="42" r="9" fill="none" stroke="currentColor" stroke-width="4"/><path d="M16 30 L22 14 L32 26 M64 30 L58 14 L48 26" fill="none" stroke="currentColor" stroke-width="5"/></svg>`;
   $('#app').innerHTML = `${head}${motsCles(n)}
-    <h2>Le cours et ses exercices</h2><div class="tuiles">
+    <section class="partie p-cours"><h2><span class="p-num">1</span> Le cours et ses exercices</h2><div class="tuiles">
       ${tuile(c.cours, ICO.cours, c.coursNom || 'Cours élève', 'Le cours à compléter en classe', true)}
       ${tuile(c.corrige, ICO.corrige, 'Cours corrigé', 'PDF à imprimer, réponses en bleu', true)}
       ${fiches}
       ${CARTES[n] ? tuile(`#/ch/${n}/carte`, ICO.carte, 'Carte mentale', 'L’essentiel du chapitre sur une page', false) : ''}
+    </div></section>
+    <section class="partie p-eval"><h2><span class="p-num">2</span> S’évaluer et réviser</h2><div class="tuiles">
+      ${EXOS[n] ? tuile(`#/ch/${n}/exercices`, ICO.survol, 'Exercices corrigés', `${EXOS[n]} exercices : la correction apparaît au survol`, false) : ''}
+      ${EXOS[n] ? tuile(c.supp, ICO.imprimer, 'Énoncé à imprimer', 'Les mêmes exercices en PDF', true) : ''}
     </div>
-    ${EXOS[n] ? `<h2>S’évaluer : exercices supplémentaires</h2><div class="tuiles">
-      ${tuile(`#/ch/${n}/exercices`, ICO.survol, 'Exercices corrigés', `${EXOS[n]} exercices : la correction apparaît au survol`, false)}
-      ${tuile(c.supp, ICO.imprimer, 'Énoncé à imprimer', 'Les mêmes exercices en PDF', true)}
-    </div>` : ''}
-    <h2>Réviser</h2>
     ${BANKS[n] ? `<a class="tuile large" href="#/ch/${n}/quiz"><span class="t-ico">${ICO.revision}</span><span><span class="t-tit">Révision interactive</span><span class="t-txt">Environ 24 questions (40 minutes au plus), corrigées une à une avec une explication. La difficulté s’adapte à tes réponses et un bilan par compétence est donné à la fin.</span></span><span class="t-go">Commencer →</span></a>` : `<p class="nd">La révision interactive de ce chapitre sera bientôt disponible.</p>`}
-    <h2>Besoin d’aide ? Le hibou des maths</h2><div class="tuiles">
-    ${tuile(`#/ch/${n}/hibou`, `<svg class="ico" viewBox="0 0 80 90" aria-hidden="true"><ellipse cx="40" cy="55" rx="28" ry="32" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="29" cy="42" r="9" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="51" cy="42" r="9" fill="none" stroke="currentColor" stroke-width="4"/><path d="M16 30 L22 14 L32 26 M64 30 L58 14 L48 26" fill="none" stroke="currentColor" stroke-width="5"/></svg>`, 'Le hibou des maths', 'Il t’explique les notions avec des exemples, te pose des questions et corrige tes erreurs', false)}
-    </div>
+    </section>
+    <section class="partie p-hibou"><h2><span class="p-num">3</span> Besoin d’aide ? Le hibou des maths</h2><div class="tuiles">
+      ${tuile(`#/ch/${n}/hibou`, hibIco, 'Le hibou des maths', 'Il t’explique les notions avec des exemples, te pose des questions et corrige tes erreurs', false)}
+    </div></section>
 `;
 }
 function exercices(n) {
@@ -101,6 +102,8 @@ function licence() {
 }
 function route() {
   const h = location.hash.replace(/^#\/?/, '').split('/');
+  const ph = h[0] === 'hibou' || h[2] === 'hibou' ? 'hibou' : h[2] === 'carte' ? 'cours' : ['exercices', 'quiz'].includes(h[2]) ? 'eval' : '';
+  document.body.dataset.p = ph;
   window.scrollTo(0, 0); const tp = document.getElementById('tip'); if (tp) tp.style.display = 'none';
   if (h[0] === 'licence') return licence();
   if (h[0] === 'hibou') return Hibou.page(null);
