@@ -11,7 +11,12 @@ function menu() {
   $('#app').innerHTML = `<h1>Les chapitres de 6<sup>e</sup></h1>
     <p class="intro">Choisis un chapitre : tu y trouveras le cours et son corrigé, une carte mentale, des exercices corrigés et une révision interactive.</p>
     <div class="chap-list">${CHAPITRES.map(item).join('')}</div>
+    <h2>Pour s’entraîner aussi</h2>
     <a class="tuile large" href="#/tables"><span class="t-ico tb-ico" aria-hidden="true">×</span><span><span class="t-tit">Tables de multiplication</span><span class="t-txt">Révise tes tables en jouant : apprendre, course contre le robot, chrono, et tes calculs pièges.</span></span><span class="t-go">Jouer →</span></a>
+    <div class="tuiles">
+      <a class="tuile" href="https://mathix.org/permis_equerre/" target="_blank" rel="noopener"><span class="t-ico" aria-hidden="true">📐</span><span><span class="t-tit">Passer le permis équerre</span><span class="t-txt">S’entraîner à reconnaître et tracer des angles droits (site Mathix, s’ouvre dans un nouvel onglet)</span></span></a>
+      <a class="tuile" href="https://mathix.org/permis_rapporteur/" target="_blank" rel="noopener"><span class="t-ico" aria-hidden="true">🧭</span><span><span class="t-tit">Passer le permis rapporteur</span><span class="t-txt">S’entraîner à mesurer des angles (site Mathix, s’ouvre dans un nouvel onglet)</span></span></a>
+    </div>
     <a class="tuile large hibou-accueil" href="#/hibou"><span class="t-ico">${ICO.revision}</span><span><span class="t-tit">Le hibou des maths</span><span class="t-txt">Une question de maths ? Le hibou t’explique, te propose des exercices guidés, des défis et des tâches complexes.</span></span><span class="t-go">Discuter →</span></a>`;
 }
 // Les documents du Drive s'affichent dans le site (aperçu intégré), sans renvoyer vers le Drive.
@@ -44,6 +49,7 @@ function chapitre(n) {
     <section class="partie p-eval"><h2><span class="p-num">2</span> S’évaluer et réviser</h2><div class="tuiles">
       ${EXOS[n] ? tuile(`#/ch/${n}/exercices`, ICO.survol, 'Exercices corrigés', `${EXOS[n]} exercices : la correction apparaît au survol`, false) : ''}
       ${EXOS[n] ? tuile(c.supp, ICO.imprimer, 'Énoncé à imprimer', 'Les mêmes exercices en PDF', true) : ''}
+      ${n === 5 ? tuile('https://mathix.org/permis_equerre/', '<span aria-hidden="true" style="font-size:28px">📐</span>', 'Passer le permis équerre', 'S’entraîner à reconnaître et tracer des angles droits (site Mathix)', true) : ''}
     </div>
     ${BANKS[n] ? `<a class="tuile large" href="#/ch/${n}/quiz"><span class="t-ico">${ICO.revision}</span><span><span class="t-tit">Révision interactive</span><span class="t-txt">Environ 24 questions (40 minutes au plus), corrigées une à une avec une explication. La difficulté s’adapte à tes réponses et un bilan par compétence est donné à la fin.</span></span><span class="t-go">Commencer →</span></a>` : `<p class="nd">La révision interactive de ce chapitre sera bientôt disponible.</p>`}
     </section>
@@ -101,6 +107,8 @@ function licence() {
     <h2>À condition de</h2><ul class="liens"><li><b>citer l’auteur</b> (« M. C., collège Jean Moulin ») et la licence ;</li><li><b>ne pas en faire un usage commercial</b> (vente, site payant…) ;</li><li><b>ne pas diffuser de version modifiée</b>.</li></ul>
     <p class="note">Pour toute autre utilisation, demander l’autorisation à l’auteur par l’intermédiaire du collège.</p>`;
 }
+// un lien vers la page déjà affichée (même adresse) doit quand même la recharger
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash && !e.ctrlKey && !e.metaKey) { e.preventDefault(); route(); } });
 function route() {
   const h = location.hash.replace(/^#\/?/, '').split('/');
   const ph = h[0] === 'hibou' || h[2] === 'hibou' ? 'hibou' : h[2] === 'carte' ? 'cours' : ['exercices', 'quiz'].includes(h[2]) ? 'eval' : '';

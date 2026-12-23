@@ -204,9 +204,11 @@ const Tables = (() => {
     $('#app').innerHTML = `${fil([['Accueil', '#/'], ['Tables de multiplication', '#/tables'], ['Résultat']])}
       <div class="tb-fin"><h1>${titre}</h1><p class="big">${msg}</p>
       ${errs.length ? `<div class="encadre pg"><b>À revoir :</b><ul>${errs.map(([a, b]) => `<li><b>${a} × ${b} = ${a * b}</b> — <span class="small">${astuce(a, b)}</span></li>`).join('')}</ul></div>` : ''}
-      <p class="tb-boutons"><button class="btn" id="tb-rejouer">🔁 Rejouer</button> ${errs.length ? '<button class="btn" id="tb-pieges">🎯 Revoir mes pièges</button>' : ''} <a class="btn ghost" href="#/tables">Changer de jeu</a></p></div>`;
+      <p class="tb-boutons"><button class="btn" id="tb-rejouer">🔁 Rejouer</button> ${errs.length ? '<button class="btn" id="tb-pieges">🎯 Revoir mes pièges</button>' : ''} <button class="btn ghost" id="tb-changer">Changer de jeu</button></p></div>`;
     $('#tb-rejouer').onclick = () => jouer(g.mode, g.niveau);
     if ($('#tb-pieges')) $('#tb-pieges').onclick = () => jouer('pieges');
+    $('#tb-changer').onclick = () => page();
+    window.scrollTo(0, 0);
   }
   return { page, stop, astuce, cle };
 })();
