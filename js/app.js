@@ -3,18 +3,21 @@ const $ = s => document.querySelector(s);
 const THEMES = { nombres: 'Nombres et calculs', geo: 'Espace et géométrie', grandeurs: 'Grandeurs et mesures', donnees: 'Données et hasard' };
 const dispo = c => !!c.cours;
 const fil = (items) => `<nav class="fil">${items.map(([t, h]) => h ? `<a href="${h}">${t}</a>` : `<span>${t}</span>`).join(' › ')}</nav>`;
+// dernier chapitre ouvert, gardé seulement sur l'appareil
+const dernierCh = () => { try { return +localStorage.getItem('dernierCh') || 0; } catch (e) { return 0; } };
 function menu() {
   document.title = 'Maths 6e – M. C.';
   const item = c => dispo(c)
     ? `<a class="chap-item th-${c.theme}" href="#/ch/${c.n}"><span class="ci-ico">${ICO.chap(c.n)}</span><span class="ci-txt"><span class="ci-n">Chapitre ${c.n}</span><span class="ci-t">${c.titre}</span><span class="ci-th">${THEMES[c.theme]}</span></span></a>`
     : `<div class="chap-item off th-${c.theme}"><span class="ci-ico">${ICO.chap(c.n)}</span><span class="ci-txt"><span class="ci-n">Chapitre ${c.n}</span><span class="ci-t">${c.titre}</span><span class="ci-th">Pas encore disponible</span></span></div>`;
   let dj = null; try { const d = JSON.parse(localStorage.getItem('auto6e') || '{}'); dj = (d.jour || {})[new Date().toISOString().slice(0, 10)]; } catch (e) {}
-  const nb = CHAPITRES.filter(dispo).length;
+  const tri = CHAPITRES.slice().sort((a, b) => a.n - b.n), ouverts = tri.filter(dispo), aVenir = tri.filter(c => !dispo(c)), nb = ouverts.length;
+  const der = ouverts.find(c => c.n === dernierCh());
   $('#app').innerHTML = `<section class="hero">
       <div class="hero-txt"><p class="hero-hello">Bienvenue en 6<sup>e</sup> ! 👋</p>
         <h1>Les maths, pas à pas</h1>
         <p>Les <b>cours</b> et leurs corrigés, des <b>exercices corrigés</b>, des <b>révisions en jeu</b>… et un hibou pour t’aider.</p>
-        <p class="hero-btns"><a class="btn" href="#chapitres">📚 Mes chapitres</a> <a class="btn ghost" href="#/automatismes">⚡ ${dj != null ? `Défi du jour : ${dj} / 10 ✔` : 'Le défi du jour'}</a></p></div>
+        <p class="hero-btns">${der ? `<a class="btn" href="#/ch/${der.n}">▶ Reprendre le ch<span class="gd">apitre</span><span class="pt">.</span> ${der.n}</a>` : '<a class="btn" href="#chapitres">📚 Mes chapitres</a>'} <a class="btn ghost" href="#/automatismes">⚡ ${dj != null ? `Défi du jour : ${dj} / 10 ✔` : 'Le défi du jour'}</a></p></div>
       ${'<svg viewBox="0 0 220 200" class="hero-hibou" aria-hidden="true"><g font-weight="700" font-size="26" fill="#9db7df"><text x="8" y="40">+</text><text x="180" y="52">×</text><text x="12" y="170">÷</text><text x="186" y="168">=</text><text x="40" y="104" font-size="18">3,5</text><text x="160" y="110" font-size="18">½</text></g><ellipse cx="110" cy="118" rx="58" ry="66" fill="#f4e3c4" stroke="#5a3e1b" stroke-width="5"/><path d="M70 74 L60 34 L94 62 M150 74 L160 34 L126 62" fill="#f4e3c4" stroke="#5a3e1b" stroke-width="5" stroke-linejoin="round"/><circle cx="88" cy="98" r="20" fill="#fff" stroke="#5a3e1b" stroke-width="4"/><circle cx="132" cy="98" r="20" fill="#fff" stroke="#5a3e1b" stroke-width="4"/><circle cx="92" cy="100" r="8" fill="#1b2233"/><circle cx="128" cy="100" r="8" fill="#1b2233"/><circle cx="95" cy="97" r="2.5" fill="#fff"/><circle cx="131" cy="97" r="2.5" fill="#fff"/><path d="M102 116 L110 130 L118 116 Z" fill="#e8a33a" stroke="#5a3e1b" stroke-width="2"/><path d="M80 150 q30 18 60 0" fill="none" stroke="#e3cfa6" stroke-width="5" stroke-linecap="round"/><path d="M66 60 h88 l-44 -22 z" fill="#1d4f91"/><rect x="104" y="38" width="12" height="6" fill="#1d4f91"/><path d="M154 60 v22" stroke="#e8a33a" stroke-width="3"/><circle cx="154" cy="84" r="4" fill="#e8a33a"/></svg>'}
     </section>
     <section class="raccourcis-accueil" aria-label="Accès rapides">
@@ -22,9 +25,9 @@ function menu() {
       <a class="rac-carte rc-tables" href="#/tables"><span class="rc-ico">✖️</span><b>Tables de multiplication</b><span>Course contre le robot, chrono, tes pièges</span></a>
       <a class="rac-carte rc-hibou" href="#/hibou"><span class="rc-ico">🦉</span><b>Le hibou des maths</b><span>Une question ? Il explique, corrige et te fait progresser</span></a>
     </section>
-    <h2 id="chapitres">📚 Les chapitres <span class="h2-info">${nb} disponible${nb > 1 ? 's' : ''} sur ${CHAPITRES.length}, les autres arrivent au fil de l’année</span></h2>
-    <p class="intro">Dans chaque chapitre : le cours et son corrigé, la fiche d’exercices, une carte mentale, des exercices corrigés et une révision interactive.</p>
-    <div class="chap-list">${CHAPITRES.slice().sort((a, b) => a.n - b.n).map(item).join('')}</div>
+    <h2 id="chapitres">📚 Les chapitres</h2>
+    <div class="chap-list">${ouverts.map(item).join('')}</div>
+    ${aVenir.length ? `<details class="a-venir"><summary>🔒 ${aVenir.length} chapitre${aVenir.length > 1 ? 's' : ''} à venir au fil de l’année</summary><div class="chap-list">${aVenir.map(item).join('')}</div></details>` : ''}
     <h2>🧰 Pour s’entraîner aussi</h2>
     <div class="tuiles">
       <a class="tuile" href="https://mathix.org/permis_equerre/" target="_blank" rel="noopener"><span class="t-ico" aria-hidden="true">📐</span><span><span class="t-tit">Passer le permis équerre</span><span class="t-txt">Reconnaître et tracer des angles droits (site Mathix, nouvel onglet)</span></span></a>
@@ -110,28 +113,31 @@ function tuile(href, ico, titre, texte, ext) {
 }
 function motsCles(n) {
   const C = CARTES[n]; if (!C) return '';
-  return `<div class="mots"><span class="mots-tit">${ICO.cle} Mots clés du chapitre <span class="mots-aide">(touche un mot, ou passe la souris dessus, pour voir sa définition)</span></span>
-    <div class="mots-liste">${C.glossaire.map(e => `<span class="term chip" tabindex="0" data-k="${e.cle}">${e.mot}</span>`).join('')}</div></div>`;
+  return `<details class="mots" ${innerWidth > 720 ? 'open' : ''}><summary class="mots-tit">${ICO.cle} Mots clés du chapitre <span class="mots-aide">touche un mot pour voir sa définition</span></summary>
+    <div class="mots-liste">${C.glossaire.map(e => `<span class="term chip" tabindex="0" data-k="${e.cle}">${e.mot}</span>`).join('')}</div></details>`;
 }
 function chapitre(n) {
   const c = CHAPITRES.find(x => x.n === n); if (!c) return menu();
   document.title = `Chapitre ${n} – ${c.titre}`;
   const head = `${fil([['Accueil', '#/'], [`Chapitre ${n}`]])}<div class="ch-head"><span class="ch-ico">${ICO.chap(n)}</span><h1><span class="nch">Chapitre ${n}</span><br>${c.titre}</h1></div>`;
-  if (!dispo(c)) { $('#app').innerHTML = `${head}<p class="nd big">Ce chapitre n'est pas encore disponible.</p><p><a href="#/">← Revenir à la liste des chapitres</a></p>`; return; }
+  if (!dispo(c)) { $('#app').innerHTML = `${head}<p class="nd big">Ce chapitre n’est pas encore disponible. Il arrivera au fil de l’année.</p><p class="rangee"><a class="btn" href="#chapitres">📚 Voir les chapitres ouverts</a> <a class="btn ghost" href="#/automatismes">⚡ M’entraîner en attendant</a></p>`; return; }
+  try { localStorage.setItem('dernierCh', n); } catch (e) {}
   const fiches = (c.fiches || []).map(f => tuile(f[1], ICO.fiche, f[0], 'Fiche d’exercices donnée en classe', true)).join('');
   const hibIco = `<svg class="ico" viewBox="0 0 80 90" aria-hidden="true"><ellipse cx="40" cy="55" rx="28" ry="32" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="29" cy="42" r="9" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="51" cy="42" r="9" fill="none" stroke="currentColor" stroke-width="4"/><path d="M16 30 L22 14 L32 26 M64 30 L58 14 L48 26" fill="none" stroke="currentColor" stroke-width="5"/></svg>`;
   let num = 2; // numéro de la dernière partie affichée
-  $('#app').innerHTML = `${head}${motsCles(n)}
+  const som = [['p-cours', '📘', 'Cours'], ['p-eval', '✏️', 'Réviser'], c.evaluation && ['p-test', '📝', 'Contrôle'], MATHIX[n] && ['p-jeux', '🎮', 'Jeux'], ['p-hibou', '🦉', 'Aide']].filter(Boolean);
+  const voisins = CHAPITRES.filter(dispo).sort((a, b) => a.n - b.n), ici = voisins.indexOf(c), av = voisins[ici - 1], ap = voisins[ici + 1];
+  $('#app').innerHTML = `${head}<nav class="ch-som" aria-label="Dans ce chapitre">${som.map(s => `<button data-v="${s[0]}"><span aria-hidden="true">${s[1]}</span> ${s[2]}</button>`).join('')}</nav>${motsCles(n)}
     <section class="partie p-cours"><h2><span class="p-num">1</span> Le cours et ses exercices</h2><div class="tuiles">
       ${tuile(c.cours, ICO.cours, c.coursNom || 'Cours élève', 'Le cours à compléter en classe', true)}
       ${tuile(c.corrige, ICO.corrige, 'Cours corrigé', 'PDF à imprimer, réponses en bleu', true)}
       ${fiches}
       ${CARTES[n] ? tuile(`#/ch/${n}/carte`, ICO.carte, 'Carte mentale', 'L’essentiel du chapitre sur une page', false) : ''}
     </div></section>
-    <section class="partie p-eval"><h2><span class="p-num">2</span> S’évaluer et réviser</h2><div class="tuiles">
-      ${EXOS[n] ? tuile(`#/ch/${n}/exercices`, ICO.survol, 'Exercices corrigés', `${EXOS[n]} exercices : touche (ou survole) un exercice pour voir sa correction`, false) : ''}
-    </div>
-    ${BANKS[n] ? `<a class="tuile large" href="#/ch/${n}/quiz"><span class="t-ico">${ICO.revision}</span><span><span class="t-tit">Révision interactive</span><span class="t-txt">Environ 24 questions (40 minutes au plus), corrigées une à une avec une explication. La difficulté s’adapte à tes réponses et un bilan par compétence est donné à la fin.</span></span><span class="t-go">Commencer →</span></a>` : `<p class="nd">La révision interactive de ce chapitre sera bientôt disponible.</p>`}
+    <section class="partie p-eval"><h2><span class="p-num">2</span> S’exercer et réviser</h2><div class="tuiles">
+      ${EXOS[n] ? tuile(`#/ch/${n}/exercices`, ICO.survol, 'Exercices corrigés', `${EXOS[n]} exercices : touche un exercice pour voir sa correction`, false) : ''}
+      ${BANKS[n] ? tuile(`#/ch/${n}/quiz`, ICO.revision, 'Révision interactive', 'Environ 24 questions corrigées une à une ; la difficulté s’adapte à toi', false) : ''}
+    </div>${BANKS[n] ? '' : '<p class="nd">La révision interactive de ce chapitre sera bientôt disponible.</p>'}
     </section>
     ${c.evaluation ? `<section class="partie p-test"><h2><span class="p-num">${++num}</span> Prêt pour le contrôle ?</h2>
       <a class="tuile large" href="${c.evaluation}" target="_blank" rel="noopener"><span class="t-ico">${ICO.note}</span><span><span class="t-tit">Contrôle blanc sur 10</span><span class="t-txt">40 minutes, comme en classe : cours, QCM, exercices, raisonnement et tâche complexe. Le corrigé détaillé et le barème sont à la fin.</span></span><span class="t-go">Ouvrir le PDF →</span></a>
@@ -144,26 +150,37 @@ function chapitre(n) {
     <section class="partie p-hibou"><h2><span class="p-num">${++num}</span> Besoin d’aide ? Le hibou des maths</h2><div class="tuiles">
       ${tuile(`#/ch/${n}/hibou`, hibIco, 'Le hibou des maths', 'Il t’explique les notions avec des exemples, te pose des questions et corrige tes erreurs', false)}
     </div></section>
-`;
+    <nav class="ch-voisins" aria-label="Autres chapitres">${av ? `<a href="#/ch/${av.n}"><span>← Chapitre ${av.n}</span>${av.titre}</a>` : '<i></i>'}${ap ? `<a class="ap" href="#/ch/${ap.n}"><span>Chapitre ${ap.n} →</span>${ap.titre}</a>` : ''}</nav>`;
+  $('#app').querySelectorAll('.ch-som button').forEach(b => b.onclick = () => { const s = $('#app').querySelector('.' + b.dataset.v); s.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
 }
 function exercices(n) {
   const c = CHAPITRES.find(x => x.n === n); if (!c || !EXOS[n]) return chapitre(n);
   document.title = `Exercices corrigés – ${c.titre}`;
   let h = `${fil([['Accueil', '#/'], [`Chapitre ${n}`, `#/ch/${n}`], ['Exercices corrigés']])}
     <div class="ch-head"><span class="ch-ico">${ICO.survol}</span><h1>Exercices corrigés<br><span class="sous">${c.titre}</span></h1></div>
-    <p class="consigne">Cherche d’abord l’exercice sur ta feuille ou ton cahier, puis <b>touche l’exercice</b> (ou passe la souris dessus) pour afficher sa correction.</p>
+    <p class="consigne">Cherche d’abord l’exercice sur ta feuille ou ton cahier, puis <b>touche l’exercice</b> pour afficher sa correction.</p>
     <p><a class="btn ghost" href="${c.supp}" target="_blank" rel="noopener">${ICO.imprimer} Télécharger l’énoncé à imprimer (PDF)</a></p>`;
   for (let k = 1; k <= EXOS[n]; k++)
-    h += `<figure class="exo"><img src="exos/ch${n}/e${k}.png" data-e="exos/ch${n}/e${k}.png" data-c="exos/ch${n}/e${k}_c.png" alt="Exercice ${k}" loading="lazy"><figcaption>Exercice ${k} – <span class="etat">énoncé</span></figcaption></figure>`;
+    h += `<figure class="exo"><img src="exos/ch${n}/e${k}.png" data-e="exos/ch${n}/e${k}.png" data-c="exos/ch${n}/e${k}_c.png" alt="Exercice ${k}" loading="lazy"><figcaption><span>Exercice ${k} – <span class="etat">énoncé</span></span><span class="exo-b"><button class="btn petit ghost exo-v">Voir la correction</button><button class="btn petit ghost exo-z" aria-label="Agrandir l’exercice ${k}">🔍 Agrandir</button></span></figcaption></figure>`;
   h += `<p><a href="#/ch/${n}">← Retour au chapitre ${n}</a></p>`;
   $('#app').innerHTML = h;
   document.querySelectorAll('.exo').forEach(f => {
     const im = f.querySelector('img'), et = f.querySelector('.etat');
     const pre = new Image(); pre.src = im.dataset.c;
-    const set = c => { im.src = c ? im.dataset.c : im.dataset.e; et.textContent = c ? 'correction' : 'énoncé'; f.classList.toggle('corr', c); };
-    f.addEventListener('mouseenter', () => set(true)); f.addEventListener('mouseleave', () => set(false));
-    f.addEventListener('click', () => set(!f.classList.contains('corr')));
+    const bt = f.querySelector('.exo-v'); let fixe = false;
+    const set = c => { im.src = c ? im.dataset.c : im.dataset.e; et.textContent = c ? 'correction' : 'énoncé'; bt.textContent = c ? 'Cacher la correction' : 'Voir la correction'; f.classList.toggle('corr', c); };
+    if (matchMedia('(hover:hover)').matches) { f.addEventListener('mouseenter', () => set(true)); f.addEventListener('mouseleave', () => set(fixe)); }
+    f.addEventListener('click', e => { if (e.target.closest('.exo-z')) return agrandir(im, set, f); fixe = !(matchMedia('(hover:hover)').matches ? fixe : f.classList.contains('corr')); set(fixe); });
   });
+}
+// exercice en plein écran : le texte devient lisible sur téléphone, on fait glisser avec le doigt
+function agrandir(im, set, f) {
+  const d = document.createElement('dialog'); d.className = 'loupe';
+  d.innerHTML = `<div class="loupe-h"><button class="btn petit" data-a="c"></button><button class="btn petit ghost" data-a="x">✖ Fermer</button></div><div class="loupe-i"><img src="${im.src}" alt="${im.alt}"></div><p class="small">Fais glisser l’image, ou tourne ton téléphone.</p>`;
+  const b = d.querySelector('[data-a=c]'), maj = () => { d.querySelector('img').src = im.src; b.textContent = f.classList.contains('corr') ? 'Cacher la correction' : 'Voir la correction'; };
+  b.onclick = () => { set(!f.classList.contains('corr')); maj(); }; d.querySelector('[data-a=x]').onclick = () => d.close();
+  d.onclick = e => { if (e.target === d) d.close(); }; d.onclose = () => d.remove(); window.addEventListener('hashchange', () => d.close(), { once: true });
+  document.body.appendChild(d); maj(); d.showModal();
 }
 function doc(n, id) {
   const c = CHAPITRES.find(x => x.n === n); if (!c) return menu();
@@ -195,16 +212,16 @@ function licence() {
     <h2>À condition de</h2><ul class="liens"><li><b>citer l’auteur</b> (« M. C., collège Jean Moulin ») et la licence ;</li><li><b>ne pas en faire un usage commercial</b> (vente, site payant…) ;</li><li><b>ne pas diffuser de version modifiée</b>.</li></ul>
     <p class="note">Pour toute autre utilisation, demander l’autorisation à l’auteur par l’intermédiaire du collège.</p>
     <h2>Le compteur de visites</h2><p>Le professeur connaît seulement le nombre de visites et d’appareils par jour. Ni nom, ni réponse, ni page consultée ne sont transmis au compteur. Pour ne pas compter deux fois la même visite, l’appareil garde l’heure de sa dernière page. L’envoi passe par un script Google : comme pour tout site, Google reçoit alors l’adresse IP de l’appareil, qui n’apparaît pas dans le compteur.</p>
-    <p><label><input type="checkbox" onchange="Visites.exclure(this.checked)" ${Visites.exclu() ? 'checked' : ''}> Ne pas compter cet appareil</label></p>`;
+    <p><label class="coche"><input type="checkbox" onchange="Visites.exclure(this.checked)" ${Visites.exclu() ? 'checked' : ''}> Ne pas compter cet appareil</label></p>`;
 }
 // un lien vers la page déjà affichée (même adresse) doit quand même la recharger
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash && !e.ctrlKey && !e.metaKey) { e.preventDefault(); route(); } });
 function route() {
-  if (location.hash === '#chapitres') { const e = document.getElementById('chapitres'); if (e) { e.scrollIntoView({ behavior: 'smooth' }); return; } history.replaceState(null, '', '#/'); route(); const c = document.getElementById('chapitres'); if (c) c.scrollIntoView(); document.querySelectorAll('.nav-bas a').forEach(a => a.classList.toggle('actif', a.dataset.r === 'chapitres')); return; }
+  if (location.hash === '#chapitres') { const e = document.getElementById('chapitres'); if (e) { e.scrollIntoView({ behavior: 'smooth' }); document.querySelectorAll('[data-r]').forEach(a => a.classList.toggle('actif', a.dataset.r === 'chapitres')); return; } history.replaceState(null, '', '#/'); route(); const c = document.getElementById('chapitres'); if (c) c.scrollIntoView(); document.querySelectorAll('[data-r]').forEach(a => a.classList.toggle('actif', a.dataset.r === 'chapitres')); return; }
   const h = location.hash.replace(/^#\/?/, '').split('/');
   const ph = h[0] === 'hibou' || h[2] === 'hibou' ? 'hibou' : h[2] === 'carte' ? 'cours' : ['exercices', 'quiz'].includes(h[2]) ? 'eval' : '';
   document.body.dataset.p = ph;
-  document.querySelectorAll('.nav-bas a').forEach(a => a.classList.toggle('actif', a.dataset.r === (h[0] === 'ch' && h[2] === 'hibou' ? 'hibou' : h[0] === 'ch' ? 'chapitres' : h[0] || 'accueil')));
+  document.querySelectorAll('[data-r]').forEach(a => a.classList.toggle('actif', a.dataset.r === (h[0] === 'ch' && h[2] === 'hibou' ? 'hibou' : h[0] === 'ch' ? 'chapitres' : h[0] || 'accueil')));
   Visites.signaler(); window.scrollTo(0, 0); const tp = document.getElementById('tip'); if (tp) tp.style.display = 'none';
   if (typeof Tables !== 'undefined') Tables.stop();
   if (typeof Auto !== 'undefined') Auto.stop();

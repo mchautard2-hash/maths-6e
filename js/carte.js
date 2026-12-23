@@ -19,7 +19,8 @@ const Carte = {
     const hibou = `<svg class="hibou" viewBox="0 0 80 90" aria-hidden="true"><ellipse cx="40" cy="55" rx="28" ry="32" fill="#f4e3c4" stroke="#5a3e1b" stroke-width="2.5"/><ellipse cx="40" cy="62" rx="16" ry="20" fill="#fff7e8" stroke="#5a3e1b" stroke-width="1.5"/><path d="M16 30 L22 14 L32 26 M64 30 L58 14 L48 26" fill="#f4e3c4" stroke="#5a3e1b" stroke-width="2.5" stroke-linejoin="round"/><circle cx="29" cy="40" r="10" fill="#fff" stroke="#5a3e1b" stroke-width="2"/><circle cx="51" cy="40" r="10" fill="#fff" stroke="#5a3e1b" stroke-width="2"/><circle cx="31" cy="41" r="4" fill="#1b2233"/><circle cx="49" cy="41" r="4" fill="#1b2233"/><path d="M36 50 L40 57 L44 50 Z" fill="#e8a33a" stroke="#5a3e1b" stroke-width="1.5"/><path d="M18 72 q-6 -8 0 -18 M62 72 q6 -8 0 -18" fill="none" stroke="#5a3e1b" stroke-width="2"/><rect x="22" y="22" width="36" height="6" rx="1" fill="#1b2233"/><path d="M24 22 L40 14 L56 22" fill="#1b2233"/><path d="M56 23 v9" stroke="#e8a33a" stroke-width="2"/></svg>`;
     return `
       <h1 class="noprint">Carte mentale : ${c.titre}</h1>
-      <p class="noprint consigne">Touche les mots <span class="term demo">soulignés en pointillés</span> (ou passe la souris dessus) pour voir leur définition. <a class="btn petit" href="pdf/ch${c.n}_carte_mentale.pdf" target="_blank" rel="noopener">Imprimer la carte (PDF, 1 page)</a></p>
+      <p class="noprint consigne">Touche les mots <span class="term demo">soulignés en pointillés</span> (ou passe la souris dessus) pour voir leur définition.</p>
+      <p class="noprint"><a class="btn ghost" href="pdf/ch${c.n}_carte_mentale.pdf" target="_blank" rel="noopener">${ICO.imprimer} Imprimer la carte (PDF, 1 page)</a></p>
       <div class="print-titre">Chapitre ${c.n} – ${c.titre} <span>Carte mentale · Maths 6<sup>e</sup></span></div>
       <div class="carte fun${six ? ' c6' : ''}" id="carte">
         <svg class="liens" id="liens" aria-hidden="true"></svg>
