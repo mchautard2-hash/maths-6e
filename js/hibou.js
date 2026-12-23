@@ -26,7 +26,7 @@ const Hibou = (() => {
   // ---------- affichage
   function ecouter() {
     const ch = $('#chat'); if (!ch || ch.dataset.ec) return; ch.dataset.ec = 1;
-    ch.addEventListener('click', e => { const b = e.target.closest('.ex-q'); if (b) envoyer(b.textContent); const l = e.target.closest('.lire'); if (l) lire(l.parentElement); });
+    ch.addEventListener('click', e => { const b = e.target.closest('.ex-q'); if (b) envoyer(b.textContent); });
     ch.addEventListener('submit', e => { const f = e.target.closest('.rep-inline'); if (!f) return; e.preventDefault(); const v = [...f.querySelectorAll('input')].map(i => i.value.trim()); if (v.some(x => !x)) return; f.querySelectorAll('input,button').forEach(i => i.disabled = true); envoyer(v.join(' ')); });
   }
   function majBarre() { const e = $('#h-niv'); if (e) e.textContent = `Niveau : ${'★'.repeat(S.niv)}${'☆'.repeat(3 - S.niv)}`; const c = $('#h-ch'); if (c) c.value = S.n || ''; }
@@ -61,7 +61,7 @@ const Hibou = (() => {
     setTimeout(() => ta && ta.focus(), 50);
     dit(`Salut ! Je suis <b>Hibou</b> 🦉. Écris-moi ta question comme tu veux : je t’explique les leçons, je fais et je vérifie les calculs avec toi, je te pose des questions et je t’aide quand tu te trompes.${S.n ? `<br>On travaille le <b>chapitre ${S.n}</b> : ${titreCh(S.n)}.` : ''}`);
     const errs = aRevoir(); if (errs.length) dit(`Content de te revoir ! 😊 La dernière fois, tu as eu un peu de mal avec <b>${nomCle(errs[0]).replace(/^\S+ /, '')}</b>. On commence par le revoir ? (bouton « 🔁 Revoir mes erreurs »)`);
-    dit(`<span class="small">Exemples de questions (clique pour essayer) :</span><div class="exemples">${['c’est quoi un diviseur ?', 'donne-moi des divisions à faire', '368 + 457 = 715', 'arrondis 12,46 au dixième', 'comment on trace une parallèle ?'].map(q => `<button class="ex-q" type="button">${q}</button>`).join('')}</div>`);
+    dit(`<span class="small">Exemples de questions (clique pour essayer) :</span><div class="exemples">${['c’est quoi un diviseur ?', 'donne-moi des divisions à faire', 'du calcul mental', '368 + 457 = 715', 'interroge-moi sur la table de 7', 'où est la carte mentale ?'].map(q => `<button class="ex-q" type="button">${q}</button>`).join('')}</div>`);
     menu();
     ecouter();
   }
@@ -69,8 +69,7 @@ const Hibou = (() => {
   let FILE = [], enCours = false, BT = [], BTatt = null, vitesse = 1;
   let minuteur = null, courant = null, tapeEl = null, gen = 0;
   function dit(html) { FILE.push(html); if (!enCours) suivant(); }
-  const VOIX = typeof speechSynthesis !== 'undefined';
-  function afficher(html) { const ch = $('#chat'); if (!ch || html == null) return; ch.insertAdjacentHTML('beforeend', `<div class="msg lui"><span class="av-h">${av}</span><div class="txt">${VOIX ? '<button class="lire" type="button" title="Écouter ce message" aria-label="Écouter ce message">🔊</button>' : ''}${html}</div></div>`); defiler(ch.lastElementChild); const inp = ch.lastElementChild.querySelector('.rep-inline input'); if (inp) inp.focus(); memoriser(); majBarre(); }
+  function afficher(html) { const ch = $('#chat'); if (!ch || html == null) return; ch.insertAdjacentHTML('beforeend', `<div class="msg lui"><span class="av-h">${av}</span><div class="txt">${html}</div></div>`); defiler(ch.lastElementChild); const inp = ch.lastElementChild.querySelector('.rep-inline input'); if (inp) inp.focus(); memoriser(); majBarre(); }
   function suivant() {
     const ch = $('#chat'); if (!ch) { FILE = []; enCours = false; return; }
     if (!FILE.length) { enCours = false; courant = null; if (BTatt) { rendreBoutons(BTatt); BTatt = null; } return; }
@@ -87,29 +86,23 @@ const Hibou = (() => {
     if (courant) afficher(courant); FILE.forEach(afficher); FILE = []; courant = null; enCours = false;
     if (BTatt) { rendreBoutons(BTatt); BTatt = null; }
   }
-  // lecture à voix haute (synthèse vocale du navigateur, rien n'est envoyé)
-  function lire(el) {
-    if (!VOIX) return; speechSynthesis.cancel();
-    const c = el.cloneNode(true); c.querySelectorAll('.lire, .fig-h, table, svg, form, .exemples').forEach(x => x.remove());
-    const t = c.innerText.replace(/×/g, ' fois ').replace(/÷/g, ' divisé par ').replace(/−/g, ' moins ').replace(/≈/g, ' environ ').replace(/</g, ' est inférieur à ').replace(/>/g, ' est supérieur à ').replace(/⊥/g, ' est perpendiculaire à ').replace(/\/\//g, ' est parallèle à ').replace(/∈/g, ' appartient à ').replace(/∉/g, ' n’appartient pas à ').replace(/[★☆🔊]/g, '');
-    const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = 0.95;
-    const v = speechSynthesis.getVoices().find(x => /^fr/i.test(x.lang)); if (v) u.voice = v;
-    speechSynthesis.speak(u);
-  }
   // on montre le début du nouveau message (pas seulement la fin) quand il est long
   function defiler(el) { const ch = $('#chat'); if (!ch || !el) return; const haut = el.offsetTop - ch.offsetTop - 8; ch.scrollTop = el.offsetHeight > ch.clientHeight * 0.7 ? haut : ch.scrollHeight; }
   function moi(t) { const ch = $('#chat'); ch.insertAdjacentHTML('beforeend', `<div class="msg moi"><div class="txt">${esc(t)}</div></div>`); ch.scrollTop = ch.scrollHeight; memoriser(); }
   function boutons(L) { BT = L; if (enCours) { BTatt = L; const r = $('#rac'); if (r) r.innerHTML = ''; } else rendreBoutons(L); }
   function rendreBoutons(L) {
     const r = $('#rac'); if (!r) return;
-    const avecMenu = L.some(([t]) => /Menu/.test(t)) ? L : L.concat([['🏠 Menu', menu]]);
+    const avecMenu = L.some(([t]) => /Menu|Plus…/.test(t)) ? L : L.concat([['🏠 Menu', menu]]);
     BT = avecMenu;
     r.innerHTML = avecMenu.map(([t], i) => `<button class="etiq rac${/Menu/.test(t) ? ' rac-menu' : ''}" data-i="${i}">${t}</button>`).join('');
     r.querySelectorAll('.rac').forEach(b => b.onclick = () => { vider(); const [t, f] = BT[+b.dataset.i]; moi(t.replace(/<[^>]+>/g, '')); f(); });
   }
   function menu() {
     S.attente = null;
-    boutons([['📘 Comprendre une leçon', choisirLecon], ['✏️ Un exercice', () => exercice()], ['🎯 Tester un chapitre', () => choisirCh(n => entrainement(n))], ['🧩 Un défi', () => defi()], ['🕵️ Une enquête', () => enquete()], ['🧮 Vérifier un calcul', () => { dit('Écris ton calcul, avec ou sans ton résultat. Par exemple : <b>245 × 12 = 2 940</b>, <b>52,3 − 7,86</b> ou <b>853 : 7</b>.'); boutons([['🏠 Menu', menu]]); }], ['⚡ Questions flash', () => flash(null)], ['⏱️ Séance de 10 min', () => seance()], ['🦉 Que me conseilles-tu ?', conseil], ['📈 Mes progrès', progres]].concat(aRevoir().length ? [['🔁 Revoir mes erreurs', revoirErreurs]] : []));
+    boutons([['📘 Comprendre une leçon', choisirLecon], ['✏️ Un exercice', () => exercice()], ['⚡ Questions flash', () => flash(null)], ['🧮 Vérifier un calcul', () => { dit('Écris ton calcul, avec ou sans ton résultat. Par exemple : <b>245 × 12 = 2 940</b>, <b>52,3 − 7,86</b> ou <b>853 : 7</b>. Si tu veux le poser avec moi, écris « aide-moi à poser 853 : 7 ».'); boutons([['🏠 Menu', menu]]); }], ['🦉 Que me conseilles-tu ?', conseil]].concat(aRevoir().length ? [['🔁 Revoir mes erreurs', revoirErreurs]] : []).concat([['➕ Plus…', plus]]));
+  }
+  function plus() {
+    boutons([['🎯 Tester un chapitre', () => choisirCh(n => entrainement(n))], ['⏱️ Séance de 10 min', () => seance()], ['🧩 Un défi', () => defi()], ['🕵️ Une enquête', () => enquete()], ['✖️ Mes tables', () => { dit('Sur quelle table veux-tu que je t’interroge ? Tu peux aussi jouer dans <a href="#/tables"><b>Tables de multiplication</b></a>.'); boutons([2, 3, 4, 5, 6, 7, 8, 9].map(k => [`Table de ${k}`, () => quizTable(k)])); }], ['📈 Mes progrès', progres], ['🧭 Où trouver… ?', () => guide('')], ['🏠 Menu', menu]]);
   }
   function envoyer(t) {
     t = (t || '').trim(); if (!t) return; vider(); $('#msg-h').value = ''; $('#msg-h').style.height = ''; moi(t);
@@ -258,6 +251,22 @@ const Hibou = (() => {
   ];
   function dico(t) { let b = null, bs = 0; for (const d of DICO) { const sc = score(t, d.cles); if (sc > bs) { bs = sc; b = d; } } return bs >= 4 ? { ...b, sc: bs } : null; }
 
+  // ---------- guide du site : où trouver quoi
+  function guide(t) {
+    const nt = N(t), n = +((nt.match(/chapitre (\d+)/) || [])[1] || S.n || 0), ch = n && CHAPITRES.find(c => c.n === n), L = [];
+    const ajoute = (re, txt) => { if (!t || re.test(nt)) L.push(txt); };
+    ajoute(/cours|lecon|corrige/.test(nt) && !/exercice/.test(nt) ? /./ : /^$/, ch ? `📘 Le cours et son corrigé du chapitre ${n} : sur la <a href="#/ch/${n}">page du chapitre ${n}</a>, partie 1.` : '📘 Les cours et leurs corrigés : sur la page de chaque chapitre (partie 1). Les chapitres sont sur la <a href="#/">page d’accueil</a>.');
+    ajoute(/carte|mental|resume|essentiel/, ch ? `🗺️ La carte mentale du chapitre ${n} : <a href="#/ch/${n}/carte">ici</a>.` : '🗺️ Les cartes mentales : sur la page de chaque chapitre (partie 1).');
+    ajoute(/exercice|fiche|corrige|survol/, ch ? `✏️ Les exercices corrigés du chapitre ${n} (correction au survol) : <a href="#/ch/${n}/exercices">ici</a>.` : '✏️ Les exercices corrigés : sur la page de chaque chapitre (partie 2, « S’évaluer et réviser »).');
+    ajoute(/revision|reviser|parcours|controle/, ch ? `🎯 La révision interactive du chapitre ${n} : <a href="#/ch/${n}/quiz">ici</a>.` : '🎯 Les révisions interactives : sur la page de chaque chapitre (partie 2).');
+    ajoute(/automatisme|defi du jour|course aux nombres|calcul mental|flash/, '⚡ Les automatismes (course aux nombres, défi du jour) : <a href="#/automatismes">ici</a>.');
+    ajoute(/table/, '✖️ Le jeu des tables de multiplication : <a href="#/tables">ici</a>.');
+    ajoute(/permis|equerre|rapporteur/, '📐 Le permis équerre : <a href="https://mathix.org/permis_equerre/" target="_blank" rel="noopener">mathix.org</a> · 🧭 le permis rapporteur : <a href="https://mathix.org/permis_rapporteur/" target="_blank" rel="noopener">mathix.org</a> (sites extérieurs).');
+    ajoute(/parent/, '👨‍👩‍👧 Conseils pour les parents : en bas de la <a href="#/">page d’accueil</a>.');
+    dit(`🧭 <b>Où trouver…</b><br>${(L.length ? L : ['Tout est sur la <a href="#/">page d’accueil</a> : les chapitres, les automatismes, le jeu des tables et le hibou.']).join('<br>')}`);
+    S.ctx = null; menu(); return true;
+  }
+
   // ---------- questions flash (automatismes, esprit « course aux nombres »)
   const AUTO_CLES = { complements: ['complement', 'complement a 100', 'faire 100'], presque: ['ajouter 9', 'ajouter 99', 'enlever 9', 'soustraire 9'], double: ['double', 'moitie', 'triple'], tables: ['table', 'tables', 'tables de multiplication'],
     x10: ['multiplier par 10', 'diviser par 10', 'par 100', 'par 1000', 'par 0,1'], astuces: ['calcul astucieux', 'astuce', 'calcul malin', 'multiplier par 5', 'multiplier par 25', 'multiplier par 11'], manquant: ['nombre manquant', 'terme manquant', 'a trou', 'trou'],
@@ -268,7 +277,7 @@ const Hibou = (() => {
   function flash(id, n = 5) {
     const th = id && Auto.TH[id];
     S.attente = { type: 'flash', id, L: [], i: 0, n, score: 0, essai: 0 }; S.ctx = null;
-    dit(`⚡ <b>Questions flash${th ? ` : ${th.nom}` : ''}</b> ! ${n} questions rapides, avec la correction après chacune. Prêt ?`);
+    dit(`⚡ <b>Questions flash${th ? ` : ${th.nom}` : ''}</b> ! ${n} questions rapides : en cas d’erreur, je te donne tout de suite la correction. Prêt ?`);
     questionFlash();
   }
   function questionFlash() {
@@ -286,15 +295,13 @@ const Hibou = (() => {
     if (v !== null && q.c && !q.c.includes(v)) { const c = q.c.find(x => N(x) === N(v)); if (!c) return false; v = c; }
     const ok = v === null ? false : Auto.juste(q, v);
     if (ok === null) return false;
-    const bonne = q.c ? q.a : F(q.a);
-    if (!ok && v !== null && a.essai === 0) {
-      a.essai = 1; const f = [...document.querySelectorAll('#chat .rep-inline')].pop(); if (f) f.querySelectorAll('input,button').forEach(i => { i.disabled = false; if (i.tagName === 'INPUT') i.value = ''; });
-      const dg = q.c ? '' : diagnostiquer({ type: 'num', answer: q.a, enonce: q.e }, U.parseNum(v), v);
-      dit(`❌ Pas tout à fait…${dg} Réessaie une fois !`); if (q.c) boutons(q.c.filter(c => c !== v).map(c => [c, () => repondreFlash(c)]).concat([['🙋 Je ne sais pas', () => repondreFlash(null)]])); return true;
-    }
-    if (ok && a.essai === 0) a.score++;
-    dit(`${ok ? `✅ ${a.essai ? 'Oui, c’est bien ' + bonne + '.' : U.pick(['Bravo !', 'Exact !', 'Parfait !'])}` : `La bonne réponse est <b>${bonne}</b>.`}<div class="expl">💡 ${q.x}</div>`);
-    a.i++; questionFlash(); return true;
+    const bonne = q.c ? q.a : F(q.a), dg = ok || q.c || v === null ? '' : diagnostiquer({ type: 'num', answer: q.a, enonce: q.e }, U.parseNum(v), v);
+    if (ok) a.score++;
+    a.q = null;
+    dit(`${ok ? `✅ ${U.pick(['Bravo !', 'Exact !', 'Parfait !'])}` : `❌ ${v === null ? 'Pas de souci.' : 'Ce n’est pas ça.'} La bonne réponse est <b>${bonne}</b>.${dg}`}<div class="expl">💡 <b>Méthode :</b> ${q.x}</div>`);
+    a.i++;
+    if (ok || a.i >= a.n) return questionFlash(), true;
+    boutons([[a.i < a.n ? '➡️ Question suivante' : '🏁 Mon score', questionFlash], ['🏠 Menu', menu]]); return true;
   }
 
   // ---------- thèmes d'exercices : formulations d'élèves → générateur de questions
@@ -342,6 +349,9 @@ const Hibou = (() => {
       if (A(nt, /\b(je (ne )?sais pas|j sais pas|sais pas|aucune idee|la reponse|solution|donne la reponse|abandon)\b/)) return solution();
       if (reponse(t, nt)) return;
     }
+    if (A(nt, /\b(ou (est|sont|se trouve|se trouvent|trouver|je trouve|il y a)|comment (je )?trouve|lien|quelle page|sur le site)\b/) && A(nt, /\b(cours|lecon|corrige|carte|exercice|fiche|revision|automatisme|defi du jour|course aux nombres|table|permis|equerre|rapporteur|parent)/)) return guide(t);
+    if (A(nt, /\b(permis equerre|permis rapporteur)\b/)) return guide(t);
+    if (A(nt, /\b(defi du jour)\b/)) { dit('📅 Le défi du jour : les mêmes 10 questions pour toute la classe aujourd’hui, avec la correction tout de suite en cas d’erreur. C’est par <a href="#/automatismes"><b>ici</b></a> !'); return menu(); }
     if (A(nt, /\b(mes progres|progression|mon niveau|mes resultats|mes scores|mon score)\b/)) return progres();
     if (A(nt, /\b(calcul mental|calculs mentaux|automatismes?|questions? flash|flash|course aux nombres|can|questions rapides|calcul rapide)\b/)) return flash(autoTheme(t.replace(/calcul mental|automatismes?|flash|course aux nombres/gi, '')));
     if (A(nt, /\b(seance|sceance|session|10 minutes|dix minutes|programme de revision|plan de travail)\b/)) return seance((nt.match(/chapitre (\d)/) || [])[1] ? +(nt.match(/chapitre (\d)/))[1] : null);
@@ -568,7 +578,7 @@ const Hibou = (() => {
     const court = t.trim().split(/\s+/).length <= 4 && !/[+×*÷:\/=]|\d\s*[x−-]\s*\d/.test(t);
     if (!court && a.type !== 'choix' && a.type !== 'defi' && !(a.type === 'flash' && a.q && a.q.c)) return false;
     if ((a.type === 'guide' || a.type === 'table') && !/\d/.test(t)) return false;
-    if (a.type === 'flash' && !a.q.c && !/\d/.test(t)) return false;
+    if (a.type === 'flash' && (!a.q || (!a.q.c && !/\d/.test(t)))) return false;
     if (a.type === 'choix') return repondreChoix(t);
     if (a.type === 'defi') return repondreDefi(t);
     if (a.type === 'enquete') return repondreEnquete(t);
@@ -674,6 +684,8 @@ const Hibou = (() => {
     const sk = U.pick(L); z.vus.push(sk.id); z.dernier = sk.id; exercice(z.n, '', sk);
   }
   function conseil() {
+    let fait = null; try { fait = (JSON.parse(localStorage.getItem('auto6e') || '{}').jour || {})[new Date().toISOString().slice(0, 10)]; } catch (e) {}
+    if (fait == null && !S._defiPropose) { S._defiPropose = 1; dit('📅 Tu n’as pas encore fait le <a href="#/automatismes"><b>défi du jour</b></a> : 10 questions flash, comme toute la classe. C’est un bon échauffement !'); }
     const err = aRevoir(), d = PG.lire(), vus = new Set(Object.keys(d).map(c => +c.split('|')[c[0] === 'n' ? 2 : 1]));
     if (err.length) { dit(`Mon conseil 🦉 : commence par revoir ce qui t’a posé problème (${nomCle(err[0]).replace(/^\S+ /, '')}), puis fais une petite séance d’entraînement.`); return boutons([['🔁 Revoir mes erreurs', revoirErreurs], ['⏱️ Une séance de 10 minutes', () => seance()], ['🏠 Menu', menu]]); }
     const pas = HIBOU.find(h => !vus.has(h.n));

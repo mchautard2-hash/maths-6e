@@ -101,7 +101,7 @@ const Auto = (() => {
       () => { const h = ri(1, 3), m = pick([10, 15, 20, 30, 45]); return N(`${h} h ${m} min = ? min`, 60 * h + m, `1 h = 60 min : ${h} × 60 + ${m} = ${60 * h + m} min.`); },
       () => { const f = pick([[1, 4, 15, 'Un quart d’heure'], [1, 2, 30, 'Une demi-heure'], [3, 4, 45, 'Trois quarts d’heure']]); return N(`${f[3]} = ? min`, f[2], `60 ÷ ${f[1]} = ${60 / f[1]} ; × ${f[0]} = ${f[2]} min.`); },
       () => { const h = ri(8, 16), m = pick([15, 30, 40, 45, 50]), d = pick([20, 25, 35, 45]); const t = h * 60 + m + d; return N(`Il est ${h} h ${m}. Dans ${d} minutes, quelle heure sera-t-il ? <span class="small">(réponds avec les minutes seulement : ${Math.floor(t / 60)} h …)</span>`, t % 60, `${h} h ${m} + ${d} min = ${Math.floor(t / 60)} h ${String(t % 60).padStart(2, '0')}.`); },
-      () => { const m = pick([90, 75, 120, 150, 135]); return N(`${m} min = 1 h … min ? <span class="small">(donne les minutes)</span>`.replace('1 h', `${Math.floor(m / 60)} h`), m % 60, `${m} = ${Math.floor(m / 60)} × 60 + ${m % 60}.`); },
+      () => { const m = pick([90, 75, 105, 150, 135, 80]); return N(`${m} min = 1 h … min ? <span class="small">(donne les minutes)</span>`.replace('1 h', `${Math.floor(m / 60)} h`), m % 60, `${m} = ${Math.floor(m / 60)} × 60 + ${m % 60}.`); },
     ] },
     { id: 'mesures', nom: 'Unités et conversions', ico: '📐', g: [
       () => { const c = pick([['m', 'cm', 100], ['km', 'm', 1000], ['m', 'mm', 1000], ['cm', 'mm', 10], ['kg', 'g', 1000], ['L', 'cL', 100], ['L', 'mL', 1000]]); const v = r(ri(2, 99) / pick([1, 10])); return N(`${F(v)} ${c[0]} = ? ${c[1]}`, r(v * c[2]), `1 ${c[0]} = ${F(c[2])} ${c[1]} : ${F(v)} × ${F(c[2])} = ${F(r(v * c[2]))}.`); },
