@@ -19,7 +19,6 @@ const Drive = {
         const url = `https://drive.google.com/file/d/${f.id}/view`;
         if (!c.fiches.some(x => x[1] === url)) c.fiches.push([f.name.replace(/\.pdf$/i, '').replace(/_/g, ' '), url]);
       }
-      c.dossier = `https://drive.google.com/drive/folders/${d.id}`;
     }
   },
   async charger() {

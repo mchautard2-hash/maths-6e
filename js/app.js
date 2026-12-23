@@ -12,8 +12,13 @@ function menu() {
     <p class="intro">Choisis un chapitre : tu y trouveras le cours et son corrigé, une carte mentale, des exercices corrigés et une révision interactive.</p>
     <div class="chap-list">${CHAPITRES.map(item).join('')}</div>`;
 }
+// Les documents du Drive s'affichent dans le site (aperçu intégré), sans renvoyer vers le Drive.
+const DOCS = {};
+const driveId = u => (String(u).match(/drive\.google\.com\/file\/d\/([\w-]+)/) || [])[1];
 function tuile(href, ico, titre, texte, ext) {
   if (!href) return '';
+  const id = driveId(href);
+  if (id) { DOCS[id] = titre; href = `#/ch/${(location.hash.match(/ch\/(\d+)/) || [])[1]}/doc/${id}`; ext = false; }
   return `<a class="tuile" href="${href}" ${ext ? 'target="_blank" rel="noopener"' : ''}><span class="t-ico">${ico}</span><span><span class="t-tit">${titre}</span><span class="t-txt">${texte}</span></span></a>`;
 }
 function motsCles(n) {
@@ -26,7 +31,7 @@ function chapitre(n) {
   document.title = `Chapitre ${n} – ${c.titre}`;
   const head = `${fil([['Accueil', '#/'], [`Chapitre ${n}`]])}<div class="ch-head"><span class="ch-ico">${ICO.chap(n)}</span><h1><span class="nch">Chapitre ${n}</span><br>${c.titre}</h1></div>`;
   if (!dispo(c)) { $('#app').innerHTML = `${head}<p class="nd big">Ce chapitre n'est pas encore disponible.</p><p><a href="#/">← Revenir à la liste des chapitres</a></p>`; return; }
-  const fiches = (c.fiches || []).map(f => tuile(f[1], ICO.fiche, f[0], 'Fiche du chapitre (Google Drive)', true)).join('');
+  const fiches = (c.fiches || []).map(f => tuile(f[1], ICO.fiche, f[0], 'Fiche d’exercices du chapitre', true)).join('');
   $('#app').innerHTML = `${head}${motsCles(n)}
     <h2>Apprendre</h2><div class="tuiles">
       ${tuile(c.cours, ICO.cours, c.coursNom || 'Cours élève', 'Le cours à compléter en classe', true)}
@@ -40,7 +45,7 @@ function chapitre(n) {
     </div>` : ''}
     <h2>Réviser</h2>
     ${BANKS[n] ? `<a class="tuile large" href="#/ch/${n}/quiz"><span class="t-ico">${ICO.revision}</span><span><span class="t-tit">Révision interactive</span><span class="t-txt">Environ 24 questions (40 minutes au plus), corrigées une à une avec une explication. La difficulté s’adapte à tes réponses et un bilan par compétence est donné à la fin.</span></span><span class="t-go">Commencer →</span></a>` : `<p class="nd">La révision interactive de ce chapitre sera bientôt disponible.</p>`}
-    ${c.dossier ? `<p class="note">${ICO.dossier} <a href="${c.dossier}" target="_blank" rel="noopener">Tous les documents du chapitre sur le Drive</a></p>` : ''}`;
+`;
 }
 function exercices(n) {
   const c = CHAPITRES.find(x => x.n === n); if (!c || !EXOS[n]) return chapitre(n);
@@ -61,6 +66,16 @@ function exercices(n) {
     f.addEventListener('click', () => set(!f.classList.contains('corr')));
   });
 }
+function doc(n, id) {
+  const c = CHAPITRES.find(x => x.n === n); if (!c) return menu();
+  const titre = DOCS[id] || (driveId(c.cours) === id ? (c.coursNom || 'Cours élève') : ((c.fiches || []).find(f => driveId(f[1]) === id) || [])[0]) || 'Document';
+  document.title = `${titre} – Chapitre ${n}`;
+  $('#app').innerHTML = `${fil([['Accueil', '#/'], [`Chapitre ${n}`, `#/ch/${n}`], [titre]])}
+    <div class="doc-bar"><h1>${titre}</h1>
+      <a class="btn" href="https://drive.google.com/uc?export=download&id=${id}">${ICO.imprimer} Télécharger pour imprimer</a></div>
+    <div class="doc-view"><iframe src="https://drive.google.com/file/d/${id}/preview" title="${titre}" allow="autoplay"></iframe><div class="doc-cache" aria-hidden="true"></div></div>
+    <p><a href="#/ch/${n}">← Retour au chapitre ${n}</a></p>`;
+}
 function quiz(n) {
   const c = CHAPITRES.find(x => x.n === n); if (!c || !dispo(c) || !BANKS[n]) return chapitre(n);
   $('#app').innerHTML = `${fil([['Accueil', '#/'], [`Chapitre ${n}`, `#/ch/${n}`], ['Révision']])}<h1>Révision : ${c.titre}</h1><div id="quiz"></div>`;
@@ -74,7 +89,7 @@ function carte(n) {
 function route() {
   const h = location.hash.replace(/^#\/?/, '').split('/');
   window.scrollTo(0, 0); const tp = document.getElementById('tip'); if (tp) tp.style.display = 'none';
-  if (h[0] === 'ch' && h[1]) { const n = +h[1]; const v = { quiz, carte, exercices }[h[2]]; return v ? v(n) : chapitre(n); }
+  if (h[0] === 'ch' && h[1]) { const n = +h[1]; if (h[2] === 'doc' && h[3]) return doc(n, h[3]); const v = { quiz, carte, exercices }[h[2]]; return v ? v(n) : chapitre(n); }
   menu();
 }
 window.addEventListener('hashchange', route);
