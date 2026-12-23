@@ -42,6 +42,12 @@ const driveId = u => (String(u).match(/drive\.google\.com\/file\/d\/([\w-]+)/) |
 // Exercices interactifs de Mathix (mathix.org, A. Durand) retenus chapitre par chapitre :
 // uniquement des exerciseurs ou jeux pour élèves, au niveau 6e, en lien direct avec les notions du chapitre.
 const MATHIX = {
+  3: [['https://view.genial.ly/5f4ba947033a890d1cc221c9', '🧩', 'Éléments de géométrie', 'Activité interactive sur les points, droites, segments, demi-droites et leurs notations <i>(Genially de Juliette Hernando)</i>']],
+  9: [['https://view.genial.ly/605443027296780d847170cf', '📏', 'Propriétés des parallèles et perpendiculaires', 'Activité interactive pour apprendre à utiliser les propriétés des droites <i>(Genially de Juliette Hernando)</i>']],
+  12: [['https://view.genially.com/682d96607a6d3a29fe0c7c78', '🔎', 'Mener une enquête', 'Recueillir des données, les ranger dans un tableau et les représenter <i>(Genially de Juliette Hernando)</i>'], ['https://view.genial.ly/60b9dafe630d2a0d5a4fe0e5', '📊', 'Tableaux, diagrammes et graphiques', 'Lire et construire des tableaux, des diagrammes et des graphiques <i>(Genially de Juliette Hernando)</i>']],
+  14: [['https://view.genial.ly/5f4b6060e784e30d71863612', '⚖️', 'Proportionnalité', 'Activité interactive pour reconnaître et résoudre des situations de proportionnalité <i>(Genially de Juliette Hernando)</i>']],
+  16: [['https://view.genial.ly/6464a035197c0600131a5506', '💯', 'Pourcentage et proportion', 'Comprendre ce qu’est un pourcentage et l’utiliser <i>(Genially de Juliette Hernando)</i>'], ['https://view.genial.ly/60819e29632b090d940c2441', '🍰', 'Fraction d’une quantité et pourcentages', 'Calculer une fraction ou un pourcentage d’une quantité <i>(Genially de Juliette Hernando)</i>']],
+  19: [['https://view.genially.com/682f23bf5f475cd22f63b1fe', '🎲', 'Probabilités', 'Activité interactive pour découvrir le hasard et les premières probabilités <i>(Genially de Juliette Hernando)</i>']],
   1: [['https://www.mathix.org/nombre_en_lettres/index.html', '✍️', 'Écrire les nombres en lettres', 'Remplis des chèques : 4 niveaux, ta réponse est vérifiée']],
   2: [['https://mathix.org/mathador', '🎯', 'Mathadorix', 'Atteins un nombre cible avec + − × ÷ : du calcul mental en jeu'],
       ['https://www.mathix.org/course-produit/', '🏎️', 'Course au produit', 'Une course de voitures où il faut connaître ses tables de multiplication']],
@@ -92,7 +98,7 @@ function chapitre(n) {
     ${BANKS[n] ? `<a class="tuile large" href="#/ch/${n}/quiz"><span class="t-ico">${ICO.revision}</span><span><span class="t-tit">Révision interactive</span><span class="t-txt">Environ 24 questions (40 minutes au plus), corrigées une à une avec une explication. La difficulté s’adapte à tes réponses et un bilan par compétence est donné à la fin.</span></span><span class="t-go">Commencer →</span></a>` : `<p class="nd">La révision interactive de ce chapitre sera bientôt disponible.</p>`}
     </section>
     ${MATHIX[n] ? `<section class="partie p-jeux"><h2><span class="p-num">3</span> S’entraîner en jouant</h2>
-      <p class="p-intro">Des exercices et des jeux interactifs repérés sur le site Mathix, choisis pour ce chapitre. Ils s’ouvrent dans un nouvel onglet.</p><div class="tuiles">
+      <p class="p-intro">Des exercices, des jeux et des activités interactives choisis pour ce chapitre (sites Mathix et Juliette Hernando). Ils s’ouvrent dans un nouvel onglet.</p><div class="tuiles">
       ${MATHIX[n].map(m => tuile(m[0], `<span aria-hidden="true" style="font-size:28px">${m[1]}</span>`, m[2], m[3], true)).join('')}
     </div></section>` : ''}
     <section class="partie p-hibou"><h2><span class="p-num">${MATHIX[n] ? 4 : 3}</span> Besoin d’aide ? Le hibou des maths</h2><div class="tuiles">
