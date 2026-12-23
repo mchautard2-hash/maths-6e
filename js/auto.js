@@ -83,8 +83,8 @@ const Auto = (() => {
     ] },
     { id: 'comparer', nom: 'Comparer, arrondir, encadrer', ico: '⚖️', g: [
       () => { const e = ri(1, 9), a = r(e + ri(1, 9) / 10), b = r(e + ri(11, 99) / 100), c = r(e + ri(101, 999) / 1000); const L = [a, b, c].filter((v, i, t) => t.indexOf(v) === i); const m = Math.max(...L); return Q(`Quel est le plus grand nombre ?`, F(m), L.filter(v => v !== m).map(F).concat([F(r(m - 0.01))]), `Même partie entière : on compare les dixièmes, puis les centièmes… Le plus grand est ${F(m)}.`); },
-      () => { const x = r(ri(1001, 9999) / 100); return N(`Arrondi de ${F(x)} à l’unité`, Math.round(x), `On regarde le chiffre des dixièmes : ${String(x.toFixed(2)).split('.')[1][0]}, ${+String(x.toFixed(2)).split('.')[1][0] >= 5 ? 'de 5 à 9 : on prend l’unité du dessus' : 'de 0 à 4 : on garde l’unité'}.`); },
-      () => { const x = r(ri(1001, 9999) / 1000); const v = Math.round(x * 10) / 10; return N(`Arrondi de ${F(x)} au dixième`, r(v), `On regarde le chiffre des centièmes : ${x.toFixed(3).split('.')[1][1]}. ${F(x)} ≈ ${F(r(v))}.`); },
+      () => { const x = r(ri(1001, 9999) / 100), e = Math.floor(x), dx = +x.toFixed(2).split('.')[1][0]; return N(`Arrondi de ${F(x)} à l’unité`, Math.round(x), `${F(x)} est entre ${e} et ${e + 1}. On regarde le chiffre des dixièmes : ${dx}. ${dx >= 5 ? `De 5 à 9 : ${F(x)} est plus proche de ${e + 1}` : `De 0 à 4 : ${F(x)} est plus proche de ${e}`}, donc l’arrondi à l’unité est ${Math.round(x)}.`); },
+      () => { const x = r(ri(1001, 9999) / 1000), bas = Math.floor(x * 10) / 10, c = +x.toFixed(3).split('.')[1][1], v = r(c >= 5 ? bas + 0.1 : bas); return N(`Arrondi de ${F(x)} au dixième`, v, `${F(x)} est entre ${F(r(bas))} et ${F(r(bas + 0.1))}. On regarde le chiffre des centièmes : ${c}. ${c >= 5 ? 'De 5 à 9 : on prend la valeur du dessus' : 'De 0 à 4 : on garde la valeur du dessous'}, donc ${F(x)} ≈ ${F(v)}.`); },
       () => { const x = r(ri(101, 999) / 100); return N(`Quel est l’entier juste après ${F(x)} ? <span class="small">(${Math.floor(x)} < ${F(x)} < …)</span>`, Math.floor(x) + 1, `${Math.floor(x)} < ${F(x)} < ${Math.floor(x) + 1}.`); },
       () => { const a = r(ri(11, 99) / 10), b = r(a + ri(1, 9) / 100); return N(`Donne un nombre compris entre ${F(a)} et ${F(r(a + 0.1))} qui a deux chiffres après la virgule.`, b, `Par exemple ${F(b)} : ${F(a)} < ${F(b)} < ${F(r(a + 0.1))}.`, { verif: v => v > a && v < r(a + 0.1) && Math.abs(r(v * 100) - Math.round(v * 100)) < 1e-9 }); },
     ] },
@@ -147,16 +147,16 @@ const Auto = (() => {
 
   // ---------- page d'accueil des automatismes
   let P = null, chrono = null;
-  function stop() { clearInterval(chrono); chrono = null; }
+  function stop() { clearInterval(chrono); chrono = null; const b = document.getElementById('au-temps'); if (b) { const w = getComputedStyle(b).width; b.style.transition = 'none'; b.style.width = w; } }
   function page() {
     stop(); document.title = 'Automatismes – Maths 6e';
     const d = ST.lire(), th = d.th || {}, today = new Date().toISOString().slice(0, 10), dj = (d.jour || {})[today];
     $('#app').innerHTML = `${fil([['Accueil', '#/'], ['Automatismes']])}
       <div class="ch-head"><span class="ch-ico au-ico" aria-hidden="true">⚡</span><h1>Automatismes<br><span class="sous">Des questions flash pour devenir rapide et sûr de toi</span></h1></div>
       <div class="au-modes">
-        <button class="au-mode au-course" data-m="course"><span class="au-m-ico">🏃</span><b>Course aux nombres</b><span>10 questions variées, chacune avec un temps limité. La correction détaillée est donnée à la fin.</span></button>
+        <button class="au-mode au-course" data-m="course"><span class="au-m-ico">🏃</span><b>Course aux nombres</b><span>10 questions variées, chacune avec un temps limité. En cas d’erreur, la correction s’affiche tout de suite.</span></button>
         <button class="au-mode au-jour" data-m="jour"><span class="au-m-ico">📅</span><b>Le défi du jour</b><span>${dj ? `Fait aujourd’hui : <b>${dj} / 10</b>. Reviens demain !` : 'Les mêmes 10 questions pour toute la classe aujourd’hui. Compare ton score !'}</span></button>
-        <button class="au-mode au-libre" data-m="libre"><span class="au-m-ico">🎯</span><b>Entraînement par thème</b><span>Choisis un thème ci-dessous : correction expliquée après chaque question, sans chrono.</span></button>
+        <button class="au-mode au-libre" data-m="libre"><span class="au-m-ico">🎯</span><b>Entraînement par thème</b><span>Choisis tes thèmes ci-dessous : sans chrono, avec la correction expliquée après chaque question.</span></button>
       </div>
       <h2>Les thèmes</h2>
       <p class="note">Coche les thèmes à travailler (par défaut : tous). La barre montre ta réussite.</p>
@@ -220,29 +220,41 @@ const Auto = (() => {
     if (isNaN(x)) return null;
     return q.verif ? q.verif(x) : Math.abs(x - q.a) < 1e-9;
   }
+  // analyse de l'erreur la plus probable, pour une correction ciblée
+  function diag(q, v) {
+    if (q.c || v === null) return '';
+    const x = U.parseNum(String(v).replace(/[a-zA-Zé€²%]+$/g, '').trim()), rr = q.a; if (isNaN(x) || typeof rr !== 'number' || rr === 0) return '';
+    for (const k of [10, 100, 1000]) {
+      if (Math.abs(x - rr * k) < 1e-9 * k * Math.abs(rr) + 1e-9) return `Ta réponse est ${F(k)} fois trop grande : vérifie la place de la virgule (ou le nombre de zéros).`;
+      if (Math.abs(x * k - rr) < 1e-9 * k * Math.abs(rr) + 1e-9) return `Ta réponse est ${F(k)} fois trop petite : vérifie la place de la virgule (ou le nombre de zéros).`;
+    }
+    const sx = String(U.clean(x)).replace('.', ''), sr = String(U.clean(rr)).replace('.', '');
+    if (sx !== sr && sx.length === sr.length && sx.split('').sort().join('') === sr.split('').sort().join('')) return 'Tu as les bons chiffres, mais pas dans le bon ordre : attention au rang de chaque chiffre.';
+    if (Number.isInteger(rr) && Number.isInteger(x)) { const d = Math.abs(x - rr), p = Math.round(Math.log10(d)); if (d >= 10 && Math.pow(10, p) === d) return `Un seul chiffre est faux (celui des ${['unités', 'dizaines', 'centaines', 'milliers'][p] || 'grands rangs'}) : vérifie la retenue.`; if (d === 1) return 'Tu es tout près : une petite erreur de calcul (un de trop ou un de moins).'; }
+    if (q.th === 'tables' || q.th === 'astuces') return '';
+    if (x > 3 * rr || x < rr / 3) return 'Ta réponse est très loin du résultat : un ordre de grandeur t’aurait aidé à le voir.';
+    return '';
+  }
+  function corrige(q, v, ok) {
+    const bonne = q.c ? q.a : F(q.a), d = ok ? '' : diag(q, v);
+    return `${ok ? `<span class="ok">✅ ${U.pick(['Bravo !', 'Exact !', 'Parfait !', 'Bien joué !'])}</span>` : `<span class="ko">${v === null ? '⏰ Temps écoulé !' : '❌ Ce n’est pas ça.'}</span>`}
+      <div class="au-expl">${ok ? '' : `<div class="au-rep">La bonne réponse est <b>${bonne}</b>${v === null ? '' : ` (tu as répondu ${esc(v)})`}.</div>`}${d ? `<div class="au-diag">🔎 ${d}</div>` : ''}<div><b>💡 Méthode :</b> ${q.x}</div></div>`;
+  }
   function repondre(v, bouton) {
     if (!P || !P.q) return;
     const q = P.q, ok = v === null ? false : juste(q, v);
     if (ok === null) { $('#au-retour').innerHTML = '<span class="ko">Écris un nombre (avec une virgule pour les décimaux).</span>'; return; }
-    stop();
-    const bonne = q.c ? q.a : F(q.a);
-    if (P.mode === 'libre') {
-      if (!ok && P.essai === 0 && v !== null) { P.essai = 1; $('#au-retour').innerHTML = `<span class="ko">❌ Pas tout à fait… Réessaie une fois !</span>`; if (bouton) bouton.disabled = true; const i = $('#au-rep'); if (i) { i.value = ''; i.focus(); } return; }
-      noter(q.th, ok && P.essai === 0);
-      P.res.push({ q, v, ok: ok && P.essai === 0 });
-      P.serie = ok && P.essai === 0 ? P.serie + 1 : 0; serieAff();
-      $('#au-carte').querySelectorAll('button, input').forEach(b => b.disabled = true);
-      $('#au-retour').innerHTML = `${ok ? `<span class="ok">✅ ${P.essai ? 'Oui, c’est bien ' + bonne : U.pick(['Bravo !', 'Exact !', 'Parfait !', 'Bien joué !'])}</span>` : `<span class="ko">La bonne réponse est <b>${bonne}</b>.</span>`}<div class="au-expl">💡 ${q.x}</div><button class="btn" id="au-suiv">Question suivante →</button>`;
-      $('#au-suiv').onclick = () => { P.i++; suivante(); }; $('#au-suiv').focus();
-      return;
-    }
-    // course / défi du jour : pas de correction pendant la course, on avance
+    stop(); P.q = null;
     noter(q.th, ok);
     P.res.push({ q, v, ok }); P.serie = ok ? P.serie + 1 : 0; serieAff();
     const pt = $('#au-points').querySelector(`[data-k="${P.i}"]`); if (pt) pt.className = ok ? 'ok' : 'ko';
     $('#au-carte').querySelectorAll('button, input').forEach(b => b.disabled = true);
-    $('#au-retour').innerHTML = v === null ? '<span class="ko">⏰ Temps écoulé !</span>' : ok ? '<span class="ok">✅</span>' : '<span class="ko">❌</span>';
-    setTimeout(() => { if (P) { P.i++; suivante(); } }, 650);
+    if (bouton) bouton.classList.add(ok ? 'choisi-ok' : 'choisi-ko');
+    if (q.c && !ok) $('#au-carte').querySelectorAll('.au-choix button').forEach(b => { if (b.textContent === q.a) b.classList.add('choisi-ok'); });
+    // bonne réponse en course : on enchaîne vite ; sinon (ou en entraînement) : correction tout de suite, et l'élève passe quand il a lu
+    if (ok && P.mode !== 'libre') { $('#au-retour').innerHTML = corrige(q, v, true).replace(/<div class="au-expl">[\s\S]*$/, ''); setTimeout(() => { if (P) { P.i++; suivante(); } }, 700); return; }
+    $('#au-retour').innerHTML = corrige(q, v, ok) + `<button class="btn" id="au-suiv">${P.i + 1 >= P.max ? 'Voir mon résultat →' : 'Question suivante →'}</button>`;
+    $('#au-suiv').onclick = () => { P.i++; suivante(); }; $('#au-suiv').focus();
   }
   function serieAff() { const s = $('#au-serie'); if (s) s.innerHTML = P.serie >= 3 ? `🔥 ${P.serie} d’affilée` : ''; }
   function fin(arret) {
@@ -256,7 +268,7 @@ const Auto = (() => {
     $('#app').innerHTML = `${fil([['Accueil', '#/'], ['Automatismes', '#/automatismes'], ['Résultat']])}
       <div class="au-fin"><h1>${p.mode === 'jour' ? '📅 Défi du jour' : p.mode === 'course' ? '🏃 Course aux nombres' : '🎯 Entraînement'} : <span class="score">${ok} / ${n}</span></h1>
       <p class="big">${msg}${p.mode === 'course' ? ` <span class="small">(record : ${rec} / 10)</span>` : ''}</p>
-      ${n ? `<h2>La correction</h2><ol class="au-corr">${p.res.map(x => `<li class="${x.ok ? 'ok' : 'ko'}"><div class="au-c-q">${x.ok ? '✅' : '❌'} ${x.q.e}</div>${x.q.fig ? `<div class="au-fig petit">${x.q.fig}</div>` : ''}<div>Réponse attendue : <b>${x.q.c ? x.q.a : F(x.q.a)}</b>${x.ok ? '' : ` · ta réponse : ${x.v === null ? '<i>temps écoulé</i>' : esc(x.v)}`}</div><div class="au-expl">💡 ${x.q.x}</div></li>`).join('')}</ol>` : ''}
+      ${n ? `<h2>La correction</h2><ol class="au-corr">${p.res.map(x => `<li class="${x.ok ? 'ok' : 'ko'}"><div class="au-c-q">${x.ok ? '✅' : '❌'} ${x.q.e}</div>${x.q.fig ? `<div class="au-fig petit">${x.q.fig}</div>` : ''}<div>Réponse attendue : <b>${x.q.c ? x.q.a : F(x.q.a)}</b>${x.ok ? '' : ` · ta réponse : ${x.v === null ? '<i>temps écoulé</i>' : esc(x.v)}`}</div><div class="au-expl">${!x.ok && diag(x.q, x.v) ? `<div class="au-diag">🔎 ${diag(x.q, x.v)}</div>` : ''}<b>💡 Méthode :</b> ${x.q.x}</div></li>`).join('')}</ol>` : ''}
       <p class="tb-boutons"><button class="btn" id="au-rejouer">🔁 ${p.mode === 'jour' ? 'Refaire le défi' : 'Rejouer'}</button>${faibles.length ? ` <button class="btn" id="au-faibles">🎯 M’entraîner sur mes erreurs</button>` : ''} <button class="btn ghost" id="au-menu">Changer de jeu</button></p></div>`;
     $('#au-rejouer').onclick = () => lancer(p.mode, p.ids);
     if ($('#au-faibles')) $('#au-faibles').onclick = () => lancer('libre', faibles);
