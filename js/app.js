@@ -39,6 +39,29 @@ function menu() {
 // Les documents du Drive s'affichent dans le site (aperçu intégré), sans renvoyer vers le Drive.
 const DOCS = {};
 const driveId = u => (String(u).match(/drive\.google\.com\/file\/d\/([\w-]+)/) || [])[1];
+// Exercices interactifs de Mathix (mathix.org, A. Durand) retenus chapitre par chapitre :
+// uniquement des exerciseurs ou jeux pour élèves, au niveau 6e, en lien direct avec les notions du chapitre.
+const MATHIX = {
+  1: [['https://www.mathix.org/nombre_en_lettres/index.html', '✍️', 'Écrire les nombres en lettres', 'Remplis des chèques : 4 niveaux, ta réponse est vérifiée']],
+  2: [['https://mathix.org/mathador', '🎯', 'Mathadorix', 'Atteins un nombre cible avec + − × ÷ : du calcul mental en jeu'],
+      ['https://www.mathix.org/course-produit/', '🏎️', 'Course au produit', 'Une course de voitures où il faut connaître ses tables de multiplication']],
+  3: [['https://mathix.org/mots-croises/', '🔤', 'Mots croisés de géométrie', 'Choisis la grille « vocabulaire de géométrie » : segment, droite, milieu…']],
+  4: [['https://mathix.org/rullo_produit', '🧩', 'Rullo produit', 'Un casse-tête où les critères de divisibilité sont la clé'],
+      ['https://mathix.org/labydiv2', '🌀', 'Labyrinthe de la divisibilité', 'Sors du labyrinthe en marchant sur les nombres divisibles par 2, 3, 4, 5 ou 9 (flèches du clavier)']],
+  5: [['https://mathix.org/permis_equerre/', '📐', 'Passer le permis équerre', 'Tracer des perpendiculaires et des parallèles avec méthode, puis obtenir son permis']],
+  6: [['https://www.mathix.org/differentes_ecritures_nombres/', '🔢', 'Différentes écritures d’un nombre', 'Fraction décimale, décomposition, partie entière et partie décimale : à toi de les écrire'],
+      ['https://mathix.org/arrondi', '🎯', 'Arrondir un nombre', '10 questions d’arrondi corrigées']],
+  8: [['https://www.mathix.org/division_assistee/', '➗', 'Division assistée', 'Pose une division décimale pas à pas : chaque chiffre est vérifié (5 niveaux)'],
+      ['https://mathix.org/calcul_mental_nombres_maudits/', '🧙', 'Les nombres maudits', 'Calcul mental sur les décimaux : choisis le niveau « 6e Initiation »']],
+  10: [['https://mathix.org/fraction', '🍰', 'Construis les fractions', 'Assemble des parts de disque (demis, tiers, quarts…) pour représenter chaque fraction, niveau après niveau'],
+       ['https://mathix.org/regle_fraction', '📏', 'Mesurer avec une règle en fractions', 'Mesure des segments avec des règles graduées en demis, tiers, quarts…']],
+  11: [['https://mathix.org/permis_rapporteur/', '📐', 'Passer le permis rapporteur', 'Mesurer et construire des angles avec précision, puis obtenir son permis']],
+  13: [['https://mathix.org/transformation', '🦋', 'Construire le symétrique', 'Choisis « Symétrie axiale » dans le menu, trace le symétrique sur papier quadrillé, puis clique sur « Dessiner la solution » pour vérifier']],
+  15: [['https://mathix.org/conversion/', '📊', 'Le tableau de conversion', 'Place une longueur dans le tableau et vois où va la virgule']],
+  17: [['https://mathix.org/puzzle-zukei', '🔷', 'Zukei : trouve les quadrilatères', 'Retrouve carrés, rectangles, losanges… cachés dans une grille de points (43 niveaux)']],
+  18: [['https://mathix.org/perimaire', '🃏', 'Périmaire', 'Un jeu de cartes (IREM de Basse-Normandie) contre l’ordinateur pour ne plus confondre aire et périmètre']],
+  20: [['https://mathix.org/cube', '🧊', 'Empilements de cubes', 'Construis des empilements de cubes et fais-les tourner pour les voir sous tous les angles']],
+};
 function tuile(href, ico, titre, texte, ext) {
   if (!href) return '';
   const id = driveId(href);
@@ -65,7 +88,7 @@ function chapitre(n) {
     </div></section>
     <section class="partie p-eval"><h2><span class="p-num">2</span> S’évaluer et réviser</h2><div class="tuiles">
       ${EXOS[n] ? tuile(`#/ch/${n}/exercices`, ICO.survol, 'Exercices corrigés', `${EXOS[n]} exercices : la correction apparaît au survol`, false) : ''}
-      ${n === 5 ? tuile('https://mathix.org/permis_equerre/', '<span aria-hidden="true" style="font-size:28px">📐</span>', 'Passer le permis équerre', 'S’entraîner à reconnaître et tracer des angles droits (site Mathix)', true) : ''}
+      ${(MATHIX[n] || []).map(m => tuile(m[0], `<span aria-hidden="true" style="font-size:28px">${m[1]}</span>`, m[2], m[3] + ' <i>(site Mathix, nouvel onglet)</i>', true)).join('')}
     </div>
     ${BANKS[n] ? `<a class="tuile large" href="#/ch/${n}/quiz"><span class="t-ico">${ICO.revision}</span><span><span class="t-tit">Révision interactive</span><span class="t-txt">Environ 24 questions (40 minutes au plus), corrigées une à une avec une explication. La difficulté s’adapte à tes réponses et un bilan par compétence est donné à la fin.</span></span><span class="t-go">Commencer →</span></a>` : `<p class="nd">La révision interactive de ce chapitre sera bientôt disponible.</p>`}
     </section>
