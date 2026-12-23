@@ -310,7 +310,7 @@ const Hibou = (() => {
       S.attente = null; return boutons([['⚡ Encore 5 questions', () => flash(a.id)], ['🔀 Un autre thème', () => flash(null)], ['🏃 La course aux nombres', () => { location.hash = '#/automatismes'; }], ['🏠 Menu', menu]]);
     }
     const id = a.id || U.pick(Object.keys(Auto.TH)), q = Auto.generer(id); a.q = q; a.essai = 0;
-    dit(`<span class="small">Question ${a.i + 1} / ${a.n} · ${Auto.TH[q.th].ico} ${Auto.TH[q.th].nom}</span><br><b>${q.e}</b>${q.fig ? `<div class="fig-h">${q.fig}</div>` : ''}${q.c ? '' : '<form class="rep-inline"><label><input inputmode="decimal" autocomplete="off" size="7"></label> <button class="btn petit">Valider</button></form>'}`);
+    dit(`<span class="small">Question ${a.i + 1} / ${a.n} · ${Auto.TH[q.th].ico} ${Auto.TH[q.th].nom}</span><br><b>${q.e}</b>${q.fig ? `<div class="fig-h">${q.fig}</div>` : ''}${q.c ? '' : `<form class="rep-inline"><label><input inputmode="${q.t ? 'text' : 'decimal'}" autocomplete="off" size="8" placeholder="${q.t === 'heure' ? '__ h __' : q.t === 'hm' ? '_ h __ min' : ''}"></label>${q.u ? ` <span>${q.u}</span>` : ''} <button class="btn petit">Valider</button></form>${q.t ? `<span class="small">${q.t === 'heure' ? 'Écris l’heure ainsi : 17 h 05.' : 'Écris la durée ainsi : 1 h 30 min.'}</span>` : ''}`}`);
     boutons((q.c ? q.c.map(c => [c, () => repondreFlash(c)]) : []).concat([['🙋 Je ne sais pas', () => repondreFlash(null)], ['⏹️ Arrêter', menu]]));
   }
   function repondreFlash(v) {
@@ -318,7 +318,7 @@ const Hibou = (() => {
     if (v !== null && q.c && !q.c.includes(v)) { const c = q.c.find(x => N(x) === N(v)); if (!c) return false; v = c; }
     const ok = v === null ? false : Auto.juste(q, v);
     if (ok === null) return false;
-    const bonne = q.c ? q.a : F(q.a), dg = ok || q.c || v === null ? '' : diagnostiquer({ type: 'num', answer: q.a, enonce: q.e }, U.parseNum(v), v);
+    const bonne = Auto.affiche(q), dg = ok || q.c || q.t || v === null ? '' : diagnostiquer({ type: 'num', answer: q.a, enonce: q.e }, U.parseNum(v), v);
     if (ok) a.score++;
     a.q = null;
     dit(`${ok ? `✅ ${U.pick(['Bravo !', 'Exact !', 'Parfait !'])}` : `❌ ${v === null ? 'Pas de souci.' : 'Ce n’est pas ça.'} La bonne réponse est <b>${bonne}</b>.${dg}`}<div class="expl">💡 <b>Méthode :</b> ${q.x}</div>`);
@@ -604,6 +604,7 @@ const Hibou = (() => {
     if (!court && a.type !== 'choix' && a.type !== 'defi' && !(a.type === 'flash' && a.q && a.q.c)) return false;
     if ((a.type === 'guide' || a.type === 'table') && !/\d/.test(t)) return false;
     if (a.type === 'flash' && (!a.q || (!a.q.c && !/\d/.test(t)))) return false;
+    if (a.type === 'flash' && a.q && a.q.t) return repondreFlash(t);
     if (a.type === 'choix') return repondreChoix(t);
     if (a.type === 'defi') return repondreDefi(t);
     if (a.type === 'enquete') return repondreEnquete(t);
