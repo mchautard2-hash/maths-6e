@@ -489,3 +489,4 @@ input, select, textarea { font-size:max(16px, 1em); } /* pas de zoom automatique
 }
 #au-stop { white-space:nowrap; flex:none; }
 .au-go:has(.btn:disabled) { position:static; } .au-go .btn:disabled { opacity:1; box-shadow:none; cursor:not-allowed; }
+.au-case { display:inline-block; width:.8em; height:.9em; border:2.5px solid currentColor; vertical-align:-.1em; margin-left:2px; }
