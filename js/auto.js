@@ -16,11 +16,19 @@ const Auto = (() => {
   // ---------- les figures
   const TR = 'stroke="#1b2233" stroke-width="2" stroke-linejoin="round"';
   function horloge(h, m) {
-    let s = '<svg viewBox="0 0 180 180" width="180" role="img" aria-label="Horloge à aiguilles"><circle cx="90" cy="90" r="84" fill="#fff" stroke="#1b2233" stroke-width="3"/>';
-    for (let k = 0; k < 60; k++) { const a = k * Math.PI / 30, R = k % 5 ? 79 : 74; s += `<line x1="${90 + R * Math.sin(a)}" y1="${90 - R * Math.cos(a)}" x2="${90 + 83 * Math.sin(a)}" y2="${90 - 83 * Math.cos(a)}" stroke="#1b2233" stroke-width="${k % 5 ? 1 : 2.5}"/>`; }
-    for (let k = 1; k <= 12; k++) { const a = k * Math.PI / 6; s += `<text x="${90 + 61 * Math.sin(a)}" y="${96 - 61 * Math.cos(a)}" text-anchor="middle" font-size="16" fill="#1b2233">${k}</text>`; }
-    const main = (a, L, w, c) => `<line x1="90" y1="90" x2="${90 + L * Math.sin(a)}" y2="${90 - L * Math.cos(a)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
-    return s + main((h % 12 + m / 60) * Math.PI / 6, 30, 7, '#1b2233') + main(m * Math.PI / 30, 48, 4, '#b8323a') + '<circle cx="90" cy="90" r="5" fill="#1b2233"/></svg>';
+    let s = '<svg viewBox="0 0 220 220" width="250" role="img" aria-label="Pendule à aiguilles"><circle cx="110" cy="110" r="105" fill="#fff" stroke="#1b2233" stroke-width="5"/>';
+    for (let k = 0; k < 60; k++) { const a = k * Math.PI / 30, R = k % 5 ? 94 : 87; s += `<line x1="${110 + R * Math.sin(a)}" y1="${110 - R * Math.cos(a)}" x2="${110 + 100 * Math.sin(a)}" y2="${110 - 100 * Math.cos(a)}" stroke="#1b2233" stroke-width="${k % 5 ? 1.2 : 3.5}"/>`; }
+    const main = (a, L, w, c) => `<line x1="110" y1="110" x2="${110 + L * Math.sin(a)}" y2="${110 - L * Math.cos(a)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+    s += main(m * Math.PI / 30, 84, 4, '#b8323a');
+    for (let k = 1; k <= 12; k++) { const a = k * Math.PI / 6; s += `<text x="${110 + 72 * Math.sin(a)}" y="${117 - 72 * Math.cos(a)}" text-anchor="middle" font-size="20" font-weight="700" fill="#1b2233" stroke="#fff" stroke-width="5" paint-order="stroke">${k}</text>`; }
+    return s + main((h % 12 + m / 60) * Math.PI / 6, 38, 10, '#1b2233') + '<circle cx="110" cy="110" r="7" fill="#1b2233"/></svg>';
+  }
+  // une question « quelle heure est-il ? » : h de 1 à 12, soir = l'après-midi ou le soir
+  function pendule(h, m, soir) {
+    const H = soir ? h + 12 : h, r5 = Math.floor(m / 5), midi = h === 12;
+    const p = m === 0 ? `La petite aiguille est exactement sur le ${h}` : m >= 35 ? `La petite aiguille est entre le ${h} et le ${h % 12 + 1} : elle n’a pas encore atteint le ${h % 12 + 1}, donc on lit ${h} h` : `La petite aiguille a dépassé le ${h}`;
+    const g = m === 0 ? 'La grande est sur le 12 : 0 minute' : m % 5 === 0 ? `La grande est sur le ${r5} : ${r5} × 5 = ${m} minutes` : `La grande est ${r5 ? `${pl(m % 5, 'petite graduation').replace('petite graduations', 'petites graduations')} après le ${r5} : ${r5} × 5 + ${m % 5} = ${m} minutes` : `à ${m} petites graduations après le 12 : ${m} minute${m > 1 ? 's' : ''}`}`;
+    return N(`${midi ? '🌞 C’est la mi-journée.' : soir ? '🌙 C’est l’après-midi ou le soir.' : '🌅 C’est le matin.'} Quelle heure est-il ?`, H * 60 + m, `${p}. ${g}.${soir ? ` L’après-midi, on ajoute 12 heures : ${h} + 12 = ${H}.` : ''} Il est ${H} h ${deux(m)}.`, { t: 'heure', fig: horloge(h, m) });
   }
   const coche = (a, b) => { const x = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2, L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [-(b[1] - a[1]) / L * 7, (b[0] - a[0]) / L * 7]; return `<line x1="${x - n[0]}" y1="${y - n[1]}" x2="${x + n[0]}" y2="${y + n[1]}" stroke="#b8323a" stroke-width="3"/>`; };
   const coin = (p, a, b) => { const u = q => { const L = Math.hypot(q[0] - p[0], q[1] - p[1]); return [(q[0] - p[0]) / L * 13, (q[1] - p[1]) / L * 13]; }, x = u(a), y = u(b); return `<path d="M${p[0] + x[0]} ${p[1] + x[1]}l${y[0]} ${y[1]}l${-x[0]} ${-x[1]}" fill="none" stroke="#b8323a" stroke-width="2"/>`; };
@@ -318,9 +326,15 @@ const Auto = (() => {
       () => { const b = ri(4, 12), k = pick([2, 3, 4]); return N(`Un ruban mesure ${b} cm. Un autre est ${k + 1} fois plus long. De combien de centimètres le dépasse-t-il ?`, k * b, `Le grand ruban mesure ${b} × ${k + 1} = ${b * (k + 1)} cm. Différence : ${b * (k + 1)} − ${b} = ${k * b} cm.`, { u: 'cm' }); },
       () => { const b = ri(5, 20), k = ri(3, 6), d = Math.random() < 0.5; return Q(`Zoé a ${b} billes. Tom en a ${d ? `${k} de plus` : `${k} fois plus`}. Quel calcul donne le nombre de billes de Tom ?`, d ? `${b} + ${k}` : `${b} × ${k}`, [d ? `${b} × ${k}` : `${b} + ${k}`, `${b} − ${k}`, `${b} ÷ ${k}`], d ? '« De plus » : on ajoute.' : '« Fois plus » : on multiplie.'); },
     ] },
-    { id: 'horloge', nom: 'Lire l’heure', ico: '🕒', g: [
-      () => { const h = ri(1, 11), m = 5 * ri(0, 11); return N('C’est le matin. Quelle heure est-il ?', h * 60 + m, `La petite aiguille indique les heures : ${m === 0 ? `elle est sur le ${h}` : `elle a dépassé le ${h}`}. La grande aiguille est sur le ${m / 5 || 12} : ${m / 5 ? `${m / 5} × 5 = ${m}` : 0} min.`, { t: 'heure', fig: horloge(h, m) }); },
-      () => { const h = ri(1, 9), m = 5 * ri(0, 11); return N('C’est l’après-midi ou le soir. Quelle heure est-il ? <span class="small">(entre 13 h et 24 h)</span>', (h + 12) * 60 + m, `Sur le cadran, on lit ${h} h ${deux(m)}. L’après-midi, on ajoute 12 heures : ${h} + 12 = ${h + 12}, donc ${h + 12} h ${deux(m)}.`, { t: 'heure', fig: horloge(h, m) }); },
+    { id: 'horloge', nom: 'La pendule : quelle heure est-il ?', ico: '🕒', g: [
+      () => pendule(ri(1, 11), pick([0, 15, 30, 45]), 0),
+      () => pendule(ri(1, 11), 5 * ri(1, 11), 0),
+      () => pendule(ri(1, 11), 5 * ri(0, 11), 1),
+      () => pendule(ri(1, 11), pick([35, 40, 50, 55]), ri(0, 1)), // la petite aiguille est presque sur l'heure suivante
+      () => pendule(ri(1, 11), 5 * ri(0, 11) + ri(1, 4), ri(0, 1)),
+      () => pendule(12, 5 * ri(0, 11), 0),
+    ] },
+    { id: 'temps', nom: 'Le temps : mots et repères', ico: '📆', g: [
       () => { const q = pick([['Combien y a-t-il de jours dans une année non bissextile ?', 365, 'Une année a 365 jours, et 366 jours si elle est bissextile.'], ['Combien y a-t-il de jours dans une année bissextile ?', 366, 'Le mois de février a alors 29 jours : 365 + 1 = 366.'], ['Combien y a-t-il d’années dans un siècle ?', 100, '1 siècle = 100 ans.'], ['Combien y a-t-il d’années dans un millénaire ?', 1000, '1 millénaire = 1 000 ans.'], ['Combien y a-t-il de siècles dans un millénaire ?', 10, '1 000 ÷ 100 = 10.'], ['Combien y a-t-il d’heures dans un jour ?', 24, '1 jour = 24 heures.'], ['Combien y a-t-il de secondes dans une minute ?', 60, '1 min = 60 s.'], ['Combien y a-t-il de secondes dans une heure ?', 3600, '1 h = 60 min et 1 min = 60 s : 60 × 60 = 3 600.'], ['Combien y a-t-il d’heures dans deux jours ?', 48, '2 × 24 = 48.']]); return N(q[0], q[1], q[2]); },
       () => { const h = ri(2, 11), q = pick([['et quart', 15], ['et demie', 30], ['moins le quart', -15], ['moins dix', -10], ['moins vingt', -20]]); return N(`Écris l’heure du matin : « <b>${h} heures ${q[0]}</b> ».`, h * 60 + q[1], q[1] > 0 ? `« ${q[0]} » : on ajoute ${q[1]} min, donc ${h} h ${q[1]}.` : `« ${q[0]} » : on enlève ${-q[1]} min à ${h} h. Il est ${h - 1} h ${60 + q[1]}.`, { t: 'heure' }); },
       () => { const h = ri(9, 20), m = pick([50, 55, 48]), d = pick([['un quart d’heure', 15], ['une demi-heure', 30]]); const t = h * 60 + m + d[1]; return N(`Il est ${h} h ${m}. Quelle heure sera-t-il dans ${d[0]} ?`, t, `${d[0]} = ${d[1]} min. Il manque ${60 - m} min pour arriver à ${h + 1} h 00, puis on ajoute ${d[1] - 60 + m} min.`, { t: 'heure' }); },
@@ -569,7 +583,7 @@ const Auto = (() => {
     ] },
   ];
   // les familles suivent les domaines du programme de 6e
-  const FAMILLES = [['Calcul mental', ['complements', 'presque', 'double', 'tables', 'astuces', 'manquant', 'odg', 'parentheses', 'vocab']], ['Nombres entiers', ['numeration', 'grands', 'decompo', 'graduee', 'division', 'criteres']], ['Nombres décimaux', ['dixiemes', 'fracdec', 'rangdec', 'lirdec', 'comparer', 'encadrer', 'arrondir', 'compdec', 'decimaux', 'x10', 'mul01', 'decvie']], ['Fractions', ['fractions', 'fracegales', 'fracquant', 'fraccalc']], ['Proportionnalité et problèmes', ['fois', 'pourcent', 'monnaie', 'problemes']], ['Grandeurs et mesures', ['horloge', 'durees', 'mesures', 'masses', 'perimetres', 'aires', 'volumes']], ['Géométrie', ['droites', 'figures', 'angles', 'symetrie', 'solides']], ['Données et probabilités', ['donnees', 'proba']], ['Logique et programmation', ['suites', 'programmes', 'enigmes']]];
+  const FAMILLES = [['Calcul mental', ['complements', 'presque', 'double', 'tables', 'astuces', 'manquant', 'odg', 'parentheses', 'vocab']], ['Nombres entiers', ['numeration', 'grands', 'decompo', 'graduee', 'division', 'criteres']], ['Nombres décimaux', ['dixiemes', 'fracdec', 'rangdec', 'lirdec', 'comparer', 'encadrer', 'arrondir', 'compdec', 'decimaux', 'x10', 'mul01', 'decvie']], ['Fractions', ['fractions', 'fracegales', 'fracquant', 'fraccalc']], ['Proportionnalité et problèmes', ['fois', 'pourcent', 'monnaie', 'problemes']], ['Grandeurs et mesures', ['horloge', 'temps', 'durees', 'mesures', 'masses', 'perimetres', 'aires', 'volumes']], ['Géométrie', ['droites', 'figures', 'angles', 'symetrie', 'solides']], ['Données et probabilités', ['donnees', 'proba']], ['Logique et programmation', ['suites', 'programmes', 'enigmes']]];
   const TH = Object.fromEntries(THEMES.map(t => [t.id, t]));
   { // les questions d'arrondi et d'encadrement du thème « comparer » rejoignent leur propre thème
     const g = TH.comparer.g; TH.arrondir.g.push(g[1], g[2], g[8]); TH.encadrer.g.push(g[3], g[4], g[5]); TH.comparer.g = [0, 6, 7, 9].map(i => g[i]);
@@ -697,11 +711,13 @@ const Auto = (() => {
     const t = TH[q.th];
     $('#au-info').innerHTML = `Question <b>${P.i + 1}</b>${P.max === Infinity ? '' : ` / ${P.max}`} · ${t.ico} ${t.nom}`;
     $('#au-carte').innerHTML = `<div class="au-q">${q.e}</div>${q.fig ? `<div class="au-fig">${q.fig}</div>` : ''}
-      ${q.c ? `<div class="au-choix">${q.c.map((c, k) => `<button data-k="${k}">${c}</button>`).join('')}</div>` : `<form class="au-form"><input id="au-rep" inputmode="${q.t ? 'text' : 'decimal'}" autocomplete="off" aria-label="Ta réponse" placeholder="${q.t === 'heure' ? '__ h __' : q.t === 'hm' ? '_ h __ min' : '?'}">${q.u ? `<span class="au-u">${q.u}</span>` : ''}<button class="btn">Valider</button></form><p class="small">${q.t === 'heure' ? 'Écris l’heure ainsi : 17 h 05 (ou 17h05).' : q.t === 'hm' ? 'Écris la durée ainsi : 1 h 30 min.' : 'Écris les nombres décimaux avec une virgule (exemple : 2,5).'}</p>`}
+      ${q.c ? `<div class="au-choix">${q.c.map((c, k) => `<button data-k="${k}">${c}</button>`).join('')}</div>` : `<form class="au-form">${q.t ? `<input id="au-rep" class="au-hm" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Heures" placeholder="?"><span class="au-u">h</span><input id="au-min" class="au-hm" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Minutes" placeholder="?">${q.t === 'hm' ? '<span class="au-u">min</span>' : ''}` : '<input id="au-rep" inputmode="decimal" autocomplete="off" aria-label="Ta réponse" placeholder="?">'}${q.u ? `<span class="au-u">${q.u}</span>` : ''}<button class="btn">Valider</button></form><p class="small">${q.t === 'heure' ? 'Écris les heures, puis les minutes (00 pour une heure pile).' : q.t === 'hm' ? 'Écris les heures, puis les minutes.' : 'Écris les nombres décimaux avec une virgule (exemple : 2,5).'}</p>`}
       <button class="lien au-passe" id="au-passe">Je ne sais pas, montre-moi</button>
       <div class="au-retour" id="au-retour" aria-live="assertive"></div>`;
     if (q.c) $('#au-carte').querySelectorAll('.au-choix button').forEach(b => b.onclick = () => repondre(q.c[+b.dataset.k], b));
-    else { $('#au-carte').querySelector('form').onsubmit = e => { e.preventDefault(); const v = $('#au-rep').value.trim(); if (v) repondre(v); }; setTimeout(() => $('#au-rep') && $('#au-rep').focus(), 30); }
+    else { $('#au-carte').querySelector('form').onsubmit = e => { e.preventDefault(); const v = $('#au-rep').value.trim(), m = $('#au-min'); if (m && v && !m.value.trim()) { m.focus(); return; } if (v) repondre(m ? `${v} h ${m.value.trim()}` : v); };
+      if ($('#au-min')) $('#au-rep').oninput = e => { if (/^(\d\d|[3-9])$/.test(e.target.value)) $('#au-min').focus(); };
+       setTimeout(() => $('#au-rep') && $('#au-rep').focus(), 30); }
     $('#au-passe').onclick = () => { if (P && P.q) { P.passe = true; repondre(null); } };
     if (P.chrono) {
       const T = tempsPour(q); let reste = T; const bar = $('#au-temps'); bar.style.transition = 'none'; bar.style.width = '100%'; void bar.offsetWidth; bar.style.transition = `width ${T}s linear`; bar.style.width = '0%';
@@ -720,7 +736,7 @@ const Auto = (() => {
   function lireHeure(v) { const m = String(v).trim().match(/^(\d{1,2})\s*(?:h|H|:)\s*(\d{1,2})?\s*(?:min|mn)?\.?$/); return m ? +m[1] * 60 + (m[2] ? +m[2] : 0) : NaN; }
   function juste(q, v) {
     if (q.c) return v === q.a;
-    if (q.t === 'heure' || q.t === 'hm') { const x = lireHeure(v); if (isNaN(x)) return null; return q.t === 'heure' ? x % 1440 === q.a % 1440 : x === q.a; }
+    if (q.t === 'heure' || q.t === 'hm') { const x = lireHeure(v); if (isNaN(x) || +(String(v).match(/h\s*(\d+)/) || [0, 0])[1] > 59) return null; return q.t === 'heure' ? x % 1440 === q.a % 1440 : x === q.a; }
     if (q.texte && String(v).replace(/\s/g, '').replace('.', ',') !== F(q.a).replace(/\s/g, '')) return false; // l'écriture elle-même est demandée
     const x = U.parseNum(String(v).replace(/\s*(cm³|mm²|cm²|dm²|m²|centimes?|°C?|cm|mm|km|dm|m|kg|g|mg|cl|ml|dl|l|min|s|h|€|%|ans?)\.?\s*$/i, '').trim());
     if (isNaN(x)) return null;
@@ -741,15 +757,23 @@ const Auto = (() => {
     if (x > 3 * rr || x < rr / 3) return 'Ta réponse est très loin du résultat : un ordre de grandeur t’aurait aidé à le voir.';
     return '';
   }
+  function diagHeure(q, v) {
+    const x = lireHeure(v), m = q.a % 60, h = Math.floor(q.a / 60), xh = Math.floor(x / 60), xm = x % 60; if (isNaN(x)) return '';
+    if (x === q.a - 720) return 'Tu as bien lu le cadran, mais c’est l’après-midi : il faut ajouter 12 heures.';
+    if (x === q.a + 60) return 'Tu as lu l’heure suivante : la petite aiguille s’en approche, mais elle ne l’a pas encore atteinte.';
+    if (m >= 5 && xm === Math.floor(m / 5) && xh % 12 === h % 12) return 'Pour les minutes, on ne lit pas le nombre du cadran : d’un nombre au suivant, il y a 5 minutes.';
+    if (xh % 12 === (Math.round(m / 5) % 12) && Math.floor(xm / 5) % 12 === h % 12) return 'Tu as échangé les deux aiguilles : la petite donne les heures, la grande donne les minutes.';
+    return '';
+  }
   function corrige(q, v, ok) {
-    const bonne = affiche(q), d = ok || q.t ? '' : diag(q, v);
+    const bonne = affiche(q), d = ok || v === null ? '' : q.t ? (/Pendule/.test(q.fig || '') ? diagHeure(q, v) : '') : diag(q, v);
     return `${ok ? `<span class="ok">✅ ${U.pick(['Bravo !', 'Exact !', 'Parfait !', 'Bien joué !'])}</span>` : `<span class="ko">${v === null ? (P && P.passe ? '👀 Regarde bien la méthode.' : '⏰ Temps écoulé !') : '❌ Ce n’est pas ça.'}</span>`}
       <div class="au-expl">${ok ? '' : `<div class="au-rep">La bonne réponse est <b>${bonne}</b>${v === null ? '' : ` (tu as répondu ${q.c ? v : esc(v)})`}.</div>`}${d ? `<div class="au-diag">🔎 ${d}</div>` : ''}<div><b>💡 Méthode :</b> ${q.x}</div></div>`;
   }
   function repondre(v, bouton) {
     if (!P || !P.q) return;
     const q = P.q, ok = v === null ? false : juste(q, v);
-    if (ok === null) { $('#au-retour').innerHTML = `<span class="ko">${q.t === 'heure' ? 'Écris l’heure ainsi : 17 h 05.' : q.t === 'hm' ? 'Écris la durée ainsi : 1 h 30 min.' : 'Écris un nombre (avec une virgule pour les décimaux).'}</span>`; return; }
+    if (ok === null) { $('#au-retour').innerHTML = `<span class="ko">${q.t ? 'Écris deux nombres : les heures, puis les minutes (de 0 à 59).' : 'Écris un nombre (avec une virgule pour les décimaux).'}</span>`; return; }
     stop(); P.q = null;
     noter(q.th, ok);
     P.res.push({ q, v, ok, passe: P.passe }); P.serie = ok ? P.serie + 1 : 0; serieAff();
@@ -772,7 +796,7 @@ const Auto = (() => {
     const rec = ST.lire().record || 0, top = n >= 5 && ok / n >= 0.8;
     const msg = !n ? 'Tu n’as répondu à aucune question.' : ok === n ? '🏆 Parfait ! Sans faute !' : ok / n >= 0.7 ? '👍 Très bien ! Regarde la correction de tes erreurs.' : ok / n >= 0.4 ? '💪 C’est un bon début. Lis bien les corrections, puis rejoue.' : '🌱 Pas facile ! Lis les corrections, puis entraîne-toi sans chrono.';
     const ko = p.res.filter(x => !x.ok), bons = p.res.filter(x => x.ok), faibles = [...new Set(ko.map(x => x.q.th))];
-    const ligne = x => `<li class="${x.ok ? 'ok' : 'ko'}"><div class="au-c-q">${x.q.e}</div>${x.q.fig ? `<div class="au-fig petit">${x.q.fig}</div>` : ''}<div>Bonne réponse : <b>${affiche(x.q)}</b>${x.ok ? '' : ` · ta réponse : ${x.v === null ? `<i>${x.passe ? 'passée' : 'temps écoulé'}</i>` : x.q.c ? x.v : esc(x.v)}`}</div><div class="au-expl">${!x.ok && !x.q.t && diag(x.q, x.v) ? `🔎 ${diag(x.q, x.v)}<br>` : ''}💡 ${x.q.x}</div></li>`;
+    const ligne = x => `<li class="${x.ok ? 'ok' : 'ko'}"><div class="au-c-q">${x.q.e}</div>${x.q.fig ? `<div class="au-fig petit">${x.q.fig}</div>` : ''}<div>Bonne réponse : <b>${affiche(x.q)}</b>${x.ok ? '' : ` · ta réponse : ${x.v === null ? `<i>${x.passe ? 'passée' : 'temps écoulé'}</i>` : x.q.c ? x.v : esc(x.v)}`}</div><div class="au-expl">${!x.ok && x.v !== null && !x.q.t && diag(x.q, x.v) ? `🔎 ${diag(x.q, x.v)}<br>` : ''}💡 ${x.q.x}</div></li>`;
     $('#app').innerHTML = `${fil([['Accueil', '#/'], ['Automatismes', '#/automatismes'], ['Résultat']])}
       <div class="au-fin ${top ? 'au-gagne' : ''}">
       ${top ? `<div class="au-confettis" aria-hidden="true">${Array.from({ length: 24 }, (_, i) => `<i style="left:${(i * 41) % 100}%;background:${['#f8dc4a', '#f39237', '#3f9d5a', '#2f62b8', '#c2417c'][i % 5]};animation-delay:${(i % 8) * 0.12}s"></i>`).join('')}</div>` : ''}
@@ -788,5 +812,5 @@ const Auto = (() => {
     window.scrollTo(0, 0);
   }
   const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-  return { page, stop, THEMES, TH, generer, juste: (q, v) => juste(q, v), affiche, _lancer: lancer, _q: () => P && P.q };
+  return { page, stop, diagHeure, THEMES, TH, generer, juste: (q, v) => juste(q, v), affiche, _lancer: lancer, _q: () => P && P.q };
 })();

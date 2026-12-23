@@ -490,3 +490,5 @@ input, select, textarea { font-size:max(16px, 1em); } /* pas de zoom automatique
 #au-stop { white-space:nowrap; flex:none; }
 .au-go:has(.btn:disabled) { position:static; } .au-go .btn:disabled { opacity:1; box-shadow:none; cursor:not-allowed; }
 .au-case { display:inline-block; width:.8em; height:.9em; border:2.5px solid currentColor; vertical-align:-.1em; margin-left:2px; }
+#au-rep.au-hm, #au-min { font:inherit; font-size:30px; width:78px; text-align:center; border:3px solid #999; border-radius:12px; padding:2px 6px; } #au-min:focus { outline:none; border-color:var(--bleu); }
+@media (max-width:420px) { .au-form { gap:7px; } #au-rep.au-hm, #au-min { width:64px; } }
