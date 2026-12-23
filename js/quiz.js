@@ -70,7 +70,7 @@ const Quiz = {
       <div class="qhead"><span>Question ${S.i + 1} / ${this.MAXQ}</span><span class="lvl" title="Niveau de difficulté">${stars}</span><span>Temps : ${min} min</span></div>
       <div class="bar"><div style="width:${100 * S.i / this.MAXQ}%"></div></div>
       <div class="skill">${sk.nom}</div>
-      <div class="qcard"><div class="enonce">${q.enonce}</div>${q.svg || ''}${inp}<div id="msg"></div></div>
+      <div class="qcard"><div class="enonce">${q.enonce.replace(/ ([?!;:])/g, '\u00a0$1')}</div>${q.svg || ''}${inp}<div id="msg"></div></div>
       <div class="qfoot"><button class="btn ghost" id="stop">Terminer et voir mon bilan</button></div>`;
     R.querySelectorAll('.choice').forEach(b => b.onclick = () => this.answer(q.choices[+b.dataset.i]));
     const f = R.querySelector('.ansform');

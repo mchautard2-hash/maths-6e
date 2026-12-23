@@ -62,7 +62,7 @@ function carte(n) {
 }
 function route() {
   const h = location.hash.replace(/^#\/?/, '').split('/');
-  window.scrollTo(0, 0);
+  window.scrollTo(0, 0); const tp = document.getElementById('tip'); if (tp) tp.style.display = 'none';
   if (h[0] === 'ch' && h[1]) { const n = +h[1]; const v = { quiz, carte, exercices }[h[2]]; return v ? v(n) : chapitre(n); }
   menu();
 }
