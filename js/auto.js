@@ -717,7 +717,7 @@ const Auto = (() => {
     if (q.c) $('#au-carte').querySelectorAll('.au-choix button').forEach(b => b.onclick = () => repondre(q.c[+b.dataset.k], b));
     else { $('#au-carte').querySelector('form').onsubmit = e => { e.preventDefault(); const v = $('#au-rep').value.trim(), m = $('#au-min'); if (m && v && !m.value.trim()) { m.focus(); return; } if (v) repondre(m ? `${v} h ${m.value.trim()}` : v); };
       if ($('#au-min')) $('#au-rep').oninput = e => { if (/^(\d\d|[3-9])$/.test(e.target.value)) $('#au-min').focus(); };
-       setTimeout(() => $('#au-rep') && $('#au-rep').focus(), 30); }
+       setTimeout(() => { const c = $('#au-rep'); if (c && !c.form.contains(document.activeElement)) c.focus(); }, 30); }
     $('#au-passe').onclick = () => { if (P && P.q) { P.passe = true; repondre(null); } };
     if (P.chrono) {
       const T = tempsPour(q); let reste = T; const bar = $('#au-temps'); bar.style.transition = 'none'; bar.style.width = '100%'; void bar.offsetWidth; bar.style.transition = `width ${T}s linear`; bar.style.width = '0%';
