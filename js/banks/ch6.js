@@ -32,13 +32,13 @@ BANKS[6] = [
     } },
   { id: 'reperer', nom: 'Repérer un point sur une demi-droite graduée', partie: 'III – Demi-droite graduée',
     gen(l) {
-      const sub = l === 1 ? 10 : l === 2 ? pick([5, 10]) : pick([10, 4, 5]);
-      const unitStep = l === 3 ? pick([0.1, 1]) : 1, start = l === 1 ? 0 : (l === 2 ? ri(0, 6) : r(ri(10, 60) / 10));
+      let sub = l === 1 ? 10 : l === 2 ? pick([5, 10]) : pick([10, 4, 5]);
+      const unitStep = l === 3 ? pick([0.1, 1]) : 1; if (unitStep === 0.1 && sub === 4) sub = 5; const start = l === 1 ? 0 : (l === 2 ? ri(0, 6) : r(ri(10, 60) / 10));
       const n = 4, i = ri(1, n * sub - 1); if (i % sub === 0) return this.gen(l);
       const val = r(start + i * unitStep / sub);
       const labels = {}; for (let k = 0; k <= n; k++) labels[k * sub] = fr(r(start + k * unitStep));
       const svg = G.graduated({ n, sub, px: 120, labels, points: { A: i }, w: 540 });
-      return num(`Quelle est l'abscisse du point A ?`, val, `Entre deux nombres consécutifs écrits (écart ${fr(unitStep)}) il y a ${sub} petits intervalles : chacun vaut ${fr(r(unitStep / sub))}. A est à ${i} petits intervalles de ${fr(start)} : A(${fr(val)}).`, { svg, show: fr(val) });
+      return num(`Quelle est l'abscisse du point A ?`, val, `Entre deux nombres consécutifs écrits (écart ${fr(unitStep)}) il y a ${sub} petits intervalles : chacun vaut ${fr(r(unitStep / sub))}. A est à ${i} petit${i > 1 ? 's' : ''} intervalle${i > 1 ? 's' : ''} de ${fr(start)} : ${fr(start)} + ${i} × ${fr(r(unitStep / sub))} = ${fr(val)}, donc A(${fr(val)}).`, { svg, show: fr(val) });
     } },
   { id: 'comparer', nom: 'Comparer des nombres décimaux', partie: 'IV – Comparaison',
     gen(l) {
@@ -50,7 +50,7 @@ BANKS[6] = [
       const sym = a < b ? '<' : a > b ? '>' : '=';
       const sb = sym === '=' ? (fr(b).includes(',') ? fr(b) + '0' : fr(b) + ',0') : fr(b);
       return qcm(`Choisis le bon symbole : ${fr(a)} … ${sb}`, sym, ['<', '>', '='],
-        Math.floor(a) !== Math.floor(b) ? `Les parties entières sont différentes : on compare ${Math.floor(a)} et ${Math.floor(b)}.` : `Même partie entière : on compare les chiffres de la partie décimale un par un, de gauche à droite (dixièmes, puis centièmes…). Attention : 8,7 &gt; 8,65 car 7 dixièmes &gt; 6 dixièmes.`);
+        sym === '=' ? `${sb} = ${fr(a)} : un zéro écrit à droite de la partie décimale ne change pas la valeur du nombre.` : Math.floor(a) !== Math.floor(b) ? `Les parties entières sont différentes : on compare ${Math.floor(a)} et ${Math.floor(b)}.` : `Même partie entière : on compare les chiffres de la partie décimale un par un, de gauche à droite (dixièmes, puis centièmes…). Attention : 8,7 &gt; 8,65 car 7 dixièmes &gt; 6 dixièmes.`);
     } },
   { id: 'ranger', nom: 'Ranger des nombres décimaux', partie: 'V – Ranger',
     gen(l) {

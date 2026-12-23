@@ -1,6 +1,7 @@
 // Chapitre 8 : Opérations sur les nombres décimaux
 (() => {
 const { ri, pick, fr, qcm, num, shuffle, dec, r } = U;
+const nz = (a, b) => { let v = ri(a, b); if (v % 10 === 0) v++; return v; };   // pas de zéro final
 BANKS[8] = [
   { id: 'addsous', nom: 'Additionner et soustraire des décimaux', partie: 'I – Addition et soustraction',
     gen(l) {
@@ -32,15 +33,15 @@ BANKS[8] = [
   { id: 'mult', nom: 'Multiplier deux décimaux', partie: 'II.3 – Multiplication',
     gen(l) {
       let a, b;
-      if (l === 1) { a = dec(ri(11, 99), 1); b = ri(2, 9); }
-      else if (l === 2) { a = dec(ri(101, 999), 2); b = dec(ri(11, 99), 1); }
-      else { a = dec(ri(11, 99), 2); b = dec(ri(11, 99), 2); }
+      if (l === 1) { a = dec(nz(11, 99), 1); b = ri(2, 9); }
+      else if (l === 2) { a = dec(nz(101, 999), 2); b = dec(nz(11, 99), 1); }
+      else { a = dec(nz(11, 99), 2); b = dec(nz(11, 99), 2); }
       const res = r(a * b), da = (U.clean(a).split('.')[1] || '').length, db = (U.clean(b).split('.')[1] || '').length;
       if (l === 3 && Math.random() < 0.4) {
         return num(`Combien de chiffres après la virgule faut-il placer dans le produit ${fr(a)} × ${fr(b)} (avant de supprimer les zéros inutiles) ?`, da + db, `On compte les chiffres après la virgule dans les deux facteurs : ${da} + ${db} = ${da + db}.`);
       }
       const ia = Math.round(a * 10 ** da), ib = Math.round(b * 10 ** db);
-      return num(`Calcule : ${fr(a)} × ${fr(b)}`, res, `On calcule sans les virgules : ${fr(ia)} × ${fr(ib)} = ${fr(ia * ib)}. Il y a ${da} + ${db} = ${da + db} chiffre${da + db > 1 ? 's' : ''} après la virgule dans les facteurs, donc dans le produit : ${fr(res)}.`, { show: fr(res) });
+      return num(`Calcule : ${fr(a)} × ${fr(b)}`, res, `On calcule sans les virgules : ${fr(ia)} × ${fr(ib)} = ${fr(ia * ib)}. Il y a ${da} + ${db} = ${da + db} chiffre${da + db > 1 ? 's' : ''} après la virgule dans les facteurs, donc dans le produit : ${(() => { const t = String(ia * ib).padStart(da + db + 1, '0'); const w = t.slice(0, t.length - da - db) + ',' + t.slice(t.length - da - db); return da + db > 0 && fr(res).length < w.length ? `${w.replace(/^(\d+)/, m => fr(+m))} = ${fr(res)} (on supprime les zéros inutiles)` : fr(res); })()}.`, { show: fr(res) });
     } },
   { id: 'div', nom: 'Diviser un décimal par un entier', partie: 'III – Division décimale',
     gen(l) {
@@ -53,13 +54,13 @@ BANKS[8] = [
   { id: 'problemes', nom: 'Problèmes et ordres de grandeur', partie: 'Problèmes',
     gen(l) {
       if (l === 1) {
-        const a = dec(ri(201, 989), 1), b = ri(11, 49);
+        const a = dec(ri(201, 989), 1); let b = ri(11, 49); if (b % 10 === 5) b++;
         const oa = Math.round(a / 10) * 10, ob = Math.round(b / 10) * 10;
         return qcm(`Quel est le meilleur ordre de grandeur de ${fr(a)} × ${b} ?`, fr(oa * ob), [fr(oa * ob * 10), fr(Math.round(oa * ob / 10)), fr(oa + ob)], `${fr(a)} ≈ ${oa} et ${b} ≈ ${ob} : ${oa} × ${ob} = ${fr(oa * ob)}.`);
       }
       if (l === 2) {
         const p = dec(ri(105, 399), 2), n = ri(3, 8), res = r(p * n);
-        return num(`Un cahier coûte ${fr(p)} €. Combien coûtent ${n} cahiers ?`, res, `${n} × ${fr(p)} = ${fr(res)} €.`, { unit: '€', show: fr(res, 2) });
+        return num(`Un cahier coûte ${fr(p, 2)} €. Combien coûtent ${n} cahiers ?`, res, `${n} × ${fr(p, 2)} = ${fr(res, 2)} €.`, { unit: '€', show: fr(res, 2) });
       }
       const tot = dec(ri(1200, 4800), 2), n = pick([4, 5, 8]), m = r(Math.round(tot * 100 / n) / 100);
       const t2 = r(m * n);

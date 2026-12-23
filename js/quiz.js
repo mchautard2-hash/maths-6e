@@ -67,7 +67,7 @@ const Quiz = {
     else if (q.type === 'multi')
       inp = `<form class="ansform multi">${q.labels.map((l, i) => `<label>${l} <input class="m" data-i="${i}" inputmode="decimal" autocomplete="off"></label>`).join('')}<button class="btn">Valider</button></form>`;
     R.innerHTML = `
-      <div class="qhead"><span>Question ${S.i + 1} / ${this.MAXQ}</span><span class="lvl" title="Niveau de difficulté">${stars}</span><span>⏱ ${min} min</span></div>
+      <div class="qhead"><span>Question ${S.i + 1} / ${this.MAXQ}</span><span class="lvl" title="Niveau de difficulté">${stars}</span><span>Temps : ${min} min</span></div>
       <div class="bar"><div style="width:${100 * S.i / this.MAXQ}%"></div></div>
       <div class="skill">${sk.nom}</div>
       <div class="qcard"><div class="enonce">${q.enonce}</div>${q.svg || ''}${inp}<div id="msg"></div></div>
@@ -93,8 +93,8 @@ const Quiz = {
       : q.type === 'qcm' ? q.answer : (q.show || U.fr(Array.isArray(q.answer) ? q.answer[0] : q.answer)) + (q.unit ? ' ' + q.unit : '');
     const m = R.querySelector('#msg');
     m.className = ok ? 'ok' : 'ko';
-    m.innerHTML = ok ? `<b>✔ Bravo !</b>${q.bravo ? ' ' + q.bravo : ''}`
-      : `<b>✘ Pas tout à fait.</b> La bonne réponse est : <b>${good}</b>.<div class="expl">${q.expl || ''}</div>`;
+    m.innerHTML = ok ? `<b>Bravo, c’est juste.</b>${q.bravo ? ' ' + q.bravo : ''}`
+      : `<b>Ce n’est pas juste.</b> La bonne réponse est : <b>${good}</b>.<div class="expl">${q.expl || ''}</div>`;
     m.insertAdjacentHTML('beforeend', `<div><button class="btn" id="nx">Question suivante →</button></div>`);
     const nx = R.querySelector('#nx'); nx.onclick = () => this.next(); nx.focus();
     if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([m]);

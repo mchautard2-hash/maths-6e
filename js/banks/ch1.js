@@ -90,7 +90,7 @@ BANKS[1] = [
       let [p, nom] = pick(opts); let m = n; if (m % p === 0) m += ri(1, p - 1);
       const lo = Math.floor(m / p) * p, hi = lo + p, inf = Math.random() < 0.5;
       return num(`Encadre ${fr(m)} ${nom} près : <b>${inf ? '?' : fr(lo)}</b> &lt; ${fr(m)} &lt; <b>${inf ? fr(hi) : '?'}</b>`, inf ? lo : hi,
-        `Les deux nombres de l'encadrement sont deux ${p === 10 ? 'dizaines' : p === 100 ? 'centaines' : 'milliers'} consécutives : ${fr(lo)} &lt; ${fr(m)} &lt; ${fr(hi)}.`, { show: fr(inf ? lo : hi) });
+        `Les deux nombres de l'encadrement sont deux ${p === 10 ? 'dizaines consécutives' : p === 100 ? 'centaines consécutives' : 'milliers consécutifs'} : ${fr(lo)} &lt; ${fr(m)} &lt; ${fr(hi)}.`, { show: fr(inf ? lo : hi) });
     } },
   { id: 'reperer', nom: 'Se repérer sur une demi-droite graduée', partie: '⑥ Se repérer',
     gen(l) {
@@ -101,7 +101,7 @@ BANKS[1] = [
       const ans = start + i * st;
       const svg = G.graduated({ n, px: 40, labels, points: { A: i } });
       return num(`Quelle est l'abscisse du point A ?`, ans,
-        `Entre ${fr(start)} et ${fr(start + j1 * st)} il y a ${j1} graduation${j1 > 1 ? 's' : ''} : une graduation vaut ${fr(st)}. A est à ${i} graduations de ${fr(start)} : ${fr(start)} + ${i} × ${fr(st)} = ${fr(ans)}.`, { svg, show: fr(ans) });
+        `Entre ${fr(start)} et ${fr(start + j1 * st)} il y a ${j1} intervalle${j1 > 1 ? 's' : ''} : ${j1 > 1 ? `(${fr(start + j1 * st)} − ${fr(start)}) ÷ ${j1} = ${fr(st)}, donc ` : ''}un intervalle vaut ${fr(st)}. A est à ${i} intervalles de ${fr(start)} : ${fr(start)} + ${i} × ${fr(st)} = ${fr(ans)}.`, { svg, show: fr(ans) });
     } },
 ];
 })();

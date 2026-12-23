@@ -82,7 +82,7 @@ BANKS[7] = [
       const L = shuffle([x, y, z]), big = Math.max(...L), sum = L.reduce((a, b) => a + b) - big;
       const good = big < sum ? 'Oui' : big === sum ? 'Non : les trois points seraient alignés' : 'Non';
       return qcm(`Peut-on construire un triangle dont les côtés mesurent ${L.join(' cm, ')} cm ?`, good, ['Oui', 'Non', 'Non : les trois points seraient alignés'],
-        `On compare la plus grande longueur à la somme des deux autres : ${sum} ${big < sum ? '&gt;' : big === sum ? '=' : '&lt;'} ${big}. ${big < sum ? 'Les deux arcs de cercle se coupent : le triangle existe.' : big === sum ? 'Les arcs se touchent en un point situé sur le grand côté : on obtient un triangle « aplati », pas un vrai triangle.' : 'Les deux arcs de cercle ne se coupent pas : le triangle n\u2019existe pas.'}`);
+        `On compare la plus grande longueur, ${big} cm, à la somme des deux autres : ${L.filter((v, i) => i !== L.indexOf(big)).join(' + ')} = ${sum} et ${sum} ${big < sum ? '&gt;' : big === sum ? '=' : '&lt;'} ${big}. ${big < sum ? 'Les deux arcs de cercle se coupent : le triangle existe.' : big === sum ? 'Les arcs se touchent en un point situé sur le grand côté : on obtient un triangle « aplati », pas un vrai triangle.' : 'Les deux arcs de cercle ne se coupent pas : le triangle n\u2019existe pas.'}`);
     } },
 ];
 })();

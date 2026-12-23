@@ -38,7 +38,7 @@ BANKS[2] = [
       }
       const [p, q] = pick([[4, 25], [2, 50], [5, 20], [8, 125], [4, 250], [2, 500]]), z = ri(3, 47);
       const t = shuffle([p, z, q]);
-      return num(`Calcule de tête : ${t.join(' × ')}`, p * q * z, `On peut changer l'ordre des facteurs et les regrouper : ${p} × ${q} = ${p * q}, puis ${fr(p * q)} × ${z} = ${fr(p * q * z)}.`, { show: fr(p * q * z) });
+      return num(`Calcule de tête : ${t.join(' × ')}`, p * q * z, `On peut changer l'ordre des facteurs et les regrouper : ${p} × ${q} = ${fr(p * q)}, puis ${fr(p * q)} × ${z} = ${fr(p * q * z)}.`, { show: fr(p * q * z) });
     } },
   { id: 'odg', nom: 'Ordre de grandeur', partie: 'Ordre de grandeur',
     gen(l) {
@@ -59,7 +59,7 @@ BANKS[2] = [
         const a = ri(112, 489), b = ri(12, 39); return num(`Calcule : ${a} × ${b}`, a * b, `On pose : ${a} × ${b % 10} = ${a * (b % 10)} puis ${a} × ${b - b % 10} = ${fr(a * (b - b % 10))} (on décale d'un rang), et on additionne : ${fr(a * b)}.`, { show: fr(a * b) });
       }
       const a = ri(205, 987), b = ri(102, 409);
-      return num(`Calcule : ${a} × ${b}`, a * b, `On pose la multiplication en trois lignes (unités, dizaines, centaines de ${b}) puis on additionne : ${fr(a * b)}. Ordre de grandeur : ${Math.round(a / 100) * 100} × ${Math.round(b / 100) * 100} = ${fr(Math.round(a / 100) * Math.round(b / 100) * 10000)}.`, { show: fr(a * b) });
+      return num(`Calcule : ${a} × ${b}`, a * b, `On pose la multiplication en trois lignes (unités, dizaines, centaines de ${b}) puis on additionne : ${fr(a * b)}. Ordre de grandeur : ${fr(Math.round(a / 100) * 100)} × ${fr(Math.round(b / 100) * 100)} = ${fr(Math.round(a / 100) * Math.round(b / 100) * 10000)}.`, { show: fr(a * b) });
     } },
   { id: 'probleme', nom: 'Résoudre un problème : choisir l’opération', partie: 'III – Choix de l’opération',
     gen(l) {
