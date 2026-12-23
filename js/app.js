@@ -11,6 +11,7 @@ function menu() {
   $('#app').innerHTML = `<h1>Les chapitres de 6<sup>e</sup></h1>
     <p class="intro">Choisis un chapitre : tu y trouveras le cours et son corrigé, une carte mentale, des exercices corrigés et une révision interactive.</p>
     <div class="chap-list">${CHAPITRES.map(item).join('')}</div>
+    <a class="tuile large" href="#/tables"><span class="t-ico tb-ico" aria-hidden="true">×</span><span><span class="t-tit">Tables de multiplication</span><span class="t-txt">Révise tes tables en jouant : apprendre, course contre le robot, chrono, et tes calculs pièges.</span></span><span class="t-go">Jouer →</span></a>
     <a class="tuile large hibou-accueil" href="#/hibou"><span class="t-ico">${ICO.revision}</span><span><span class="t-tit">Le hibou des maths</span><span class="t-txt">Une question de maths ? Le hibou t’explique, te propose des exercices guidés, des défis et des tâches complexes.</span></span><span class="t-go">Discuter →</span></a>`;
 }
 // Les documents du Drive s'affichent dans le site (aperçu intégré), sans renvoyer vers le Drive.
@@ -105,6 +106,8 @@ function route() {
   const ph = h[0] === 'hibou' || h[2] === 'hibou' ? 'hibou' : h[2] === 'carte' ? 'cours' : ['exercices', 'quiz'].includes(h[2]) ? 'eval' : '';
   document.body.dataset.p = ph;
   window.scrollTo(0, 0); const tp = document.getElementById('tip'); if (tp) tp.style.display = 'none';
+  if (typeof Tables !== 'undefined') Tables.stop();
+  if (h[0] === 'tables') return Tables.page();
   if (h[0] === 'licence') return licence();
   if (h[0] === 'hibou') return Hibou.page(null);
   if (h[0] === 'ch' && h[1]) { const n = +h[1]; if (h[2] === 'doc' && h[3]) return doc(n, h[3]); if (h[2] === 'hibou') return Hibou.page(n); const v = { quiz, carte, exercices }[h[2]]; return v ? v(n) : chapitre(n); }

@@ -24,11 +24,24 @@ const Hibou = (() => {
   const S = { n: null, ctx: null, niv: 1, attente: null, essais: 0, journal: [], serie: 0, serieMax: 0, seance: null };
 
   // ---------- affichage
-  function page(n) {
+  function ecouter() {
+    const ch = $('#chat'); if (!ch || ch.dataset.ec) return; ch.dataset.ec = 1;
+    ch.addEventListener('click', e => { const b = e.target.closest('.ex-q'); if (b) envoyer(b.textContent); const l = e.target.closest('.lire'); if (l) lire(l.parentElement); });
+    ch.addEventListener('submit', e => { const f = e.target.closest('.rep-inline'); if (!f) return; e.preventDefault(); const v = [...f.querySelectorAll('input')].map(i => i.value.trim()); if (v.some(x => !x)) return; f.querySelectorAll('input,button').forEach(i => i.disabled = true); envoyer(v.join(' ')); });
+  }
+  function majBarre() { const e = $('#h-niv'); if (e) e.textContent = `Niveau : ${'★'.repeat(S.niv)}${'☆'.repeat(3 - S.niv)}`; const c = $('#h-ch'); if (c) c.value = S.n || ''; }
+  function memoriser() { try { const c = $('#chat'); if (c) sessionStorage.setItem('hibouChat', c.innerHTML.slice(-150000)); } catch (e) {} }
+  function page(n, neuf) {
     S.n = n && BANKS[n] && HIB(n) ? n : null; S.ctx = null; S.attente = null; FILE = []; enCours = false; BTatt = null; gen++; clearTimeout(minuteur);
     const c = S.n ? CHAPITRES.find(x => x.n === S.n) : null;
     $('#app').innerHTML = `${fil(S.n ? [['Accueil', '#/'], [`Chapitre ${S.n}`, `#/ch/${S.n}`], ['Le hibou des maths']] : [['Accueil', '#/'], ['Le hibou des maths']])}
       <div class="ch-head"><span class="ch-ico hib">${av}</span><h1>Le hibou des maths<br><span class="sous">${c ? `Chapitre ${S.n} : ${c.titre}` : 'Pose-moi tes questions de maths'}</span></h1></div>
+      <div class="chat-barre">
+        <label>📚 Chapitre : <select id="h-ch"><option value="">Tous</option>${HIBOU.map(h => `<option value="${h.n}" ${S.n === h.n ? 'selected' : ''}>${h.n}. ${titreCh(h.n)}</option>`).join('')}</select></label>
+        <span id="h-niv" class="h-niv" title="Niveau des exercices"></span>
+        <button type="button" class="lien" id="h-taille" title="Agrandir ou réduire le texte">A+ / A−</button>
+        <button type="button" class="lien" id="h-nouveau">🆕 Nouvelle conversation</button>
+      </div>
       <div class="chat" id="chat" aria-live="polite"></div>
       <div class="raccourcis" id="rac"></div>
       <form class="saisie" id="saisie"><textarea id="msg-h" rows="2" maxlength="300" placeholder="Écris ta question ou ta réponse… (exemples : c’est quoi un diviseur ? · 245 × 12 · arrondis 12,46 au dixième)" aria-label="Ton message"></textarea><button class="btn">Envoyer</button></form>
@@ -36,21 +49,28 @@ const Hibou = (() => {
       <p>${S.n ? `<a href="#/ch/${S.n}">← Retour au chapitre ${S.n}</a> · ` : ''}<a href="#/">← Retour au menu principal</a></p>`;
     $('#saisie').onsubmit = e => { e.preventDefault(); envoyer($('#msg-h').value); };
     $('#msg-h').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); envoyer($('#msg-h').value); } };
+    $('#h-ch').onchange = e => { S.n = +e.target.value || null; S.ctx = null; majBarre(); if (S.n) { dit(`D’accord, on travaille le <b>chapitre ${S.n}</b> : ${titreCh(S.n)}. Que veux-tu faire ?`); menu(); } };
+    $('#h-nouveau').onclick = () => { try { sessionStorage.removeItem('hibouChat'); } catch (e) {} page(S.n, true); };
+    $('#h-taille').onclick = () => { const c = $('#chat'); c.classList.toggle('grand'); try { localStorage.setItem('hibouGrand', c.classList.contains('grand') ? '1' : ''); } catch (e) {} };
+    try { if (localStorage.getItem('hibouGrand')) $('#chat').classList.add('grand'); } catch (e) {}
+    majBarre();
+    // on retrouve la conversation en cours (dans cet onglet seulement)
+    let ancien = null; try { ancien = !neuf && sessionStorage.getItem('hibouChat'); } catch (e) {}
+    if (ancien) { $('#chat').innerHTML = ancien; delete $('#chat').dataset.ec; $('#chat').querySelectorAll('.rep-inline input, .rep-inline button').forEach(x => x.disabled = true); $('#chat').scrollTop = $('#chat').scrollHeight; dit('Re-bonjour ! 😊 On continue ? (Le bouton « 🆕 Nouvelle conversation » efface tout.)'); menu(); ecouter(); return; }
+    const ta = $('#msg-h'); ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = Math.min(140, ta.scrollHeight) + 'px'; });
+    setTimeout(() => ta && ta.focus(), 50);
     dit(`Salut ! Je suis <b>Hibou</b> 🦉. Écris-moi ta question comme tu veux : je t’explique les leçons, je fais et je vérifie les calculs avec toi, je te pose des questions et je t’aide quand tu te trompes.${S.n ? `<br>On travaille le <b>chapitre ${S.n}</b> : ${titreCh(S.n)}.` : ''}`);
     const errs = aRevoir(); if (errs.length) dit(`Content de te revoir ! 😊 La dernière fois, tu as eu un peu de mal avec <b>${nomCle(errs[0]).replace(/^\S+ /, '')}</b>. On commence par le revoir ? (bouton « 🔁 Revoir mes erreurs »)`);
     dit(`<span class="small">Exemples de questions (clique pour essayer) :</span><div class="exemples">${['c’est quoi un diviseur ?', 'donne-moi des divisions à faire', '368 + 457 = 715', 'arrondis 12,46 au dixième', 'comment on trace une parallèle ?'].map(q => `<button class="ex-q" type="button">${q}</button>`).join('')}</div>`);
     menu();
-    $('#chat').addEventListener('click', e => { const b = e.target.closest('.ex-q'); if (b) envoyer(b.textContent); const l = e.target.closest('.lire'); if (l) lire(l.parentElement); });
-    $('#chat').addEventListener('submit', e => { const f = e.target.closest('.rep-inline'); if (!f) return; e.preventDefault(); const v = [...f.querySelectorAll('input')].map(i => i.value.trim()); if (v.some(x => !x)) return; f.querySelectorAll('input,button').forEach(i => i.disabled = true); envoyer(v.join(' ')); });
-    const ta = $('#msg-h'); ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = Math.min(140, ta.scrollHeight) + 'px'; });
-    setTimeout(() => ta && ta.focus(), 50);
+    ecouter();
   }
   // affichage : les messages du hibou arrivent l'un après l'autre, précédés de « … » (plus vivant et plus lisible)
   let FILE = [], enCours = false, BT = [], BTatt = null, vitesse = 1;
   let minuteur = null, courant = null, tapeEl = null, gen = 0;
   function dit(html) { FILE.push(html); if (!enCours) suivant(); }
   const VOIX = typeof speechSynthesis !== 'undefined';
-  function afficher(html) { const ch = $('#chat'); if (!ch || html == null) return; ch.insertAdjacentHTML('beforeend', `<div class="msg lui"><span class="av-h">${av}</span><div class="txt">${VOIX ? '<button class="lire" type="button" title="Écouter ce message" aria-label="Écouter ce message">🔊</button>' : ''}${html}</div></div>`); defiler(ch.lastElementChild); const inp = ch.lastElementChild.querySelector('.rep-inline input'); if (inp) inp.focus(); }
+  function afficher(html) { const ch = $('#chat'); if (!ch || html == null) return; ch.insertAdjacentHTML('beforeend', `<div class="msg lui"><span class="av-h">${av}</span><div class="txt">${VOIX ? '<button class="lire" type="button" title="Écouter ce message" aria-label="Écouter ce message">🔊</button>' : ''}${html}</div></div>`); defiler(ch.lastElementChild); const inp = ch.lastElementChild.querySelector('.rep-inline input'); if (inp) inp.focus(); memoriser(); majBarre(); }
   function suivant() {
     const ch = $('#chat'); if (!ch) { FILE = []; enCours = false; return; }
     if (!FILE.length) { enCours = false; courant = null; if (BTatt) { rendreBoutons(BTatt); BTatt = null; } return; }
@@ -78,7 +98,7 @@ const Hibou = (() => {
   }
   // on montre le début du nouveau message (pas seulement la fin) quand il est long
   function defiler(el) { const ch = $('#chat'); if (!ch || !el) return; const haut = el.offsetTop - ch.offsetTop - 8; ch.scrollTop = el.offsetHeight > ch.clientHeight * 0.7 ? haut : ch.scrollHeight; }
-  function moi(t) { const ch = $('#chat'); ch.insertAdjacentHTML('beforeend', `<div class="msg moi"><div class="txt">${esc(t)}</div></div>`); ch.scrollTop = ch.scrollHeight; }
+  function moi(t) { const ch = $('#chat'); ch.insertAdjacentHTML('beforeend', `<div class="msg moi"><div class="txt">${esc(t)}</div></div>`); ch.scrollTop = ch.scrollHeight; memoriser(); }
   function boutons(L) { BT = L; if (enCours) { BTatt = L; const r = $('#rac'); if (r) r.innerHTML = ''; } else rendreBoutons(L); }
   function rendreBoutons(L) {
     const r = $('#rac'); if (!r) return;
@@ -506,11 +526,12 @@ const Hibou = (() => {
     const a = S.attente; if (!a) return false;
     const court = t.trim().split(/\s+/).length <= 4 && !/[+×*÷:\/=]|\d\s*[x−-]\s*\d/.test(t);
     if (!court && a.type !== 'choix' && a.type !== 'defi') return false;
-    if (a.type === 'guide' && !/\d/.test(t)) return false;
+    if ((a.type === 'guide' || a.type === 'table') && !/\d/.test(t)) return false;
     if (a.type === 'choix') return repondreChoix(t);
     if (a.type === 'defi') return repondreDefi(t);
     if (a.type === 'enquete') return repondreEnquete(t);
     if (a.type === 'guide') return repondreGuide(t);
+    if (a.type === 'table') return repondreTable(t);
     const q = a.q; let ok;
     if (q.type === 'qcm') { const c = q.choices.find(x => N(x) === nt || N(x).replace(/\s/g, '') === nt.replace(/\s/g, '')); if (!c) { const i = '123456'.indexOf(nt) >= 0 ? +nt - 1 : 'abcdef'.indexOf(nt); if (i >= 0 && q.choices[i]) return reponse(q.choices[i], N(q.choices[i])); return false; } ok = c === q.answer; }
     else if (q.type === 'num') { const x = U.parseNum((t.match(/-?\d[\d\s\u202f]*(?:[.,]\d+)?/) || [''])[0]); if (isNaN(x)) return false; ok = [].concat(q.answer).some(v => Math.abs(v - x) < 1e-9); a.val = x; }
@@ -623,6 +644,32 @@ const Hibou = (() => {
     menu();
   }
 
+  // ---------- mini-interrogation sur une table
+  function quizTable(k) {
+    const L = U.shuffle(Array.from({ length: 9 }, (_, i) => i + 2)).slice(0, 8);
+    S.attente = { type: 'table', k, L, i: 0, score: 0, rate: false }; S.ctx = null;
+    dit(`🧠 <b>Table de ${k}</b> : je te pose 8 questions dans le désordre. Réponds le plus vite possible !`);
+    questionTable();
+  }
+  function questionTable() {
+    const a = S.attente; if (a.i >= a.L.length) {
+      dit(`🏁 <b>${a.score} / ${a.L.length}</b> du premier coup. ${a.score === a.L.length ? '🏆 Tu connais ta table de ' + a.k + ' !' : a.score >= 6 ? '👍 Presque parfait !' : '💪 Encore un peu d’entraînement : rejoue, ou va dans le jeu des tables (mode « Apprendre »).'}`);
+      S.attente = null; return boutons([[`🔁 Encore la table de ${a.k}`, () => quizTable(a.k)], ['🎮 Le jeu des tables', () => { location.hash = '#/tables'; }], ['🏠 Menu', menu]]);
+    }
+    a.rate = false; const n = a.L[a.i];
+    dit(`${a.k} × ${n} = ?<form class="rep-inline"><label><input inputmode="numeric" autocomplete="off" size="4"></label> <button class="btn petit">Valider</button></form>`);
+    boutons([['🙋 Je ne sais pas', () => repondreTable('?')], ['⏹️ Arrêter', menu]]);
+  }
+  function repondreTable(t) {
+    const a = S.attente, n = a.L[a.i], r = a.k * n, x = parseInt((t.match(/\d+/) || [''])[0], 10);
+    if (t !== '?' && isNaN(x)) return false;
+    if (x === r) { if (!a.rate) a.score++; dit(`✅ ${a.k} × ${n} = <b>${r}</b>${a.rate ? '' : ' ' + U.pick(['Bravo !', 'Super !', 'Exact !'])}`); a.i++; questionTable(); return true; }
+    a.rate = true;
+    const f = [...document.querySelectorAll('#chat .rep-inline')].pop(); if (f) f.querySelectorAll('input,button').forEach(i => { i.disabled = false; if (i.tagName === 'INPUT') i.value = ''; });
+    dit(`❌ ${a.k} × ${n} = <b>${r}</b>.<br>💡 ${Tables.astuce(a.k, n)}<br><span class="small">Recopie la bonne réponse pour continuer.</span>`);
+    return true;
+  }
+
   // ---------- défis
   function defi(n) {
     const h = HIB(n) || HIB(S.n) || U.pick(HIBOU), D = h.defi;
@@ -708,6 +755,10 @@ const Hibou = (() => {
     if ((m = nt.match(/(\d+) (?:est (?:il |t il )?)?(?:bien )?(?:un )?diviseur de (\d[\d ]*)/))) { divisible(num(m[2]), num(m[1]), 'diviseur'); return true; }
     // diviseurs
     if ((m = nt.match(/diviseurs? (?:de |du nombre )?(\d[\d ]*)/)) && !/divisible/.test(nt)) { diviseurs(num(m[1])); return true; }
+    // tables de multiplication : réciter, s'entraîner
+    if ((m = nt.match(/table (?:de |du )?(\d{1,2})\b/)) && /(revis|interro|quiz|entrain|apprend|recit|teste|exerc|questions?|par coeur|joue|jeu)/.test(nt)) { quizTable(+m[1]); return true; }
+    if (/\b(tables de multiplication|mes tables|les tables)\b/.test(nt) && !/\d/.test(nt)) { dit('Pour réviser tes tables en t’amusant, va dans le jeu <a href="#/tables"><b>Tables de multiplication</b></a> (course contre le robot, chrono…). Je peux aussi t’interroger ici : sur quelle table ?'); boutons([2, 3, 4, 5, 6, 7, 8, 9].map(k => [`Table de ${k}`, () => quizTable(k)]).concat([['🎮 Ouvrir le jeu', () => { location.hash = '#/tables'; }]])); return true; }
+    if ((m = nt.match(/^(?:c est quoi |donne moi |dis moi |recite |montre moi |affiche |je veux |la )?(?:la )?table (?:de |du )(\d{1,2})$/))) { const k = +m[1]; dit(`<b>Table de ${k}</b><br>${Array.from({ length: 10 }, (_, i) => `${k} × ${i + 1} = <b>${k * (i + 1)}</b>`).join('<br>')}<br><span class="small">💡 ${{ 2: 'Ce sont les doubles : tous les résultats sont pairs.', 4: 'Multiplier par 4, c’est doubler deux fois.', 5: 'Les résultats se terminent par 0 ou 5 : c’est la moitié de la table de 10.', 8: 'Multiplier par 8, c’est doubler trois fois.', 9: 'Dans la table de 9, les chiffres des résultats ont pour somme 9 (18 : 1 + 8 = 9) ; et 9 × n = 10 × n − n.', 10: 'On écrit un 0 à droite du nombre.', 11: 'Jusqu’à 11 × 9, on écrit deux fois le même chiffre.' }[k] || `Chaque résultat s’obtient en ajoutant ${k} au précédent. Et n’oublie pas : ${k} × 7 = 7 × ${k}, l’ordre ne compte pas !`}</span>`); S.ctx = null; boutons([[`🧠 Interroge-moi sur la table de ${k}`, () => quizTable(k)], ['🎮 Le jeu des tables', () => { location.hash = '#/tables'; }], ['🏠 Menu', menu]]); return true; }
     // multiples / table
     if ((m = nt.match(/(?:multiples? (?:de |du nombre )?|table (?:de |du )?)(\d[\d ]*)/)) && !/est (?:un )?multiple/.test(nt)) { const n = num(m[1]); if (n > 0) { dit(`Les premiers multiples de ${F(n)} sont : ${Array.from({ length: 11 }, (_, i) => F(n * i)).join(' ; ')}…<br><span class="small">Ce sont les résultats de la table de ${F(n)} : ${F(n)} × 0, ${F(n)} × 1, ${F(n)} × 2… La liste ne s’arrête jamais.</span>`); return finCalc(4); } }
     // « a est-il divisible par b », « a multiple de b », « b diviseur de a »
