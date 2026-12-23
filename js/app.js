@@ -44,8 +44,10 @@ function chapitre(n) {
       ${tuile(c.supp, ICO.imprimer, 'Énoncé à imprimer', 'Les mêmes exercices en PDF', true)}
     </div>` : ''}
     <h2>Réviser</h2>
-    ${tuile(`#/ch/${n}/hibou`, `<svg class="ico" viewBox="0 0 80 90" aria-hidden="true"><ellipse cx="40" cy="55" rx="28" ry="32" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="29" cy="42" r="9" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="51" cy="42" r="9" fill="none" stroke="currentColor" stroke-width="4"/><path d="M16 30 L22 14 L32 26 M64 30 L58 14 L48 26" fill="none" stroke="currentColor" stroke-width="5"/></svg>`, 'Le hibou des maths', 'Pose tes questions, demande une explication, un exercice guidé ou un défi', false)}
     ${BANKS[n] ? `<a class="tuile large" href="#/ch/${n}/quiz"><span class="t-ico">${ICO.revision}</span><span><span class="t-tit">Révision interactive</span><span class="t-txt">Environ 24 questions (40 minutes au plus), corrigées une à une avec une explication. La difficulté s’adapte à tes réponses et un bilan par compétence est donné à la fin.</span></span><span class="t-go">Commencer →</span></a>` : `<p class="nd">La révision interactive de ce chapitre sera bientôt disponible.</p>`}
+    <h2>Besoin d’aide ? Le hibou des maths</h2><div class="tuiles">
+    ${tuile(`#/ch/${n}/hibou`, `<svg class="ico" viewBox="0 0 80 90" aria-hidden="true"><ellipse cx="40" cy="55" rx="28" ry="32" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="29" cy="42" r="9" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="51" cy="42" r="9" fill="none" stroke="currentColor" stroke-width="4"/><path d="M16 30 L22 14 L32 26 M64 30 L58 14 L48 26" fill="none" stroke="currentColor" stroke-width="5"/></svg>`, 'Le hibou des maths', 'Il t’explique les notions avec des exemples, te pose des questions et corrige tes erreurs', false)}
+    </div>
 `;
 }
 function exercices(n) {
