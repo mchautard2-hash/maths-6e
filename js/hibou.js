@@ -56,7 +56,7 @@ const Hibou = (() => {
     majBarre();
     // on retrouve la conversation en cours (dans cet onglet seulement)
     let ancien = null; try { ancien = !neuf && sessionStorage.getItem('hibouChat'); } catch (e) {}
-    if (ancien) { $('#chat').innerHTML = ancien; delete $('#chat').dataset.ec; $('#chat').querySelectorAll('.rep-inline input, .rep-inline button').forEach(x => x.disabled = true); $('#chat').scrollTop = $('#chat').scrollHeight; dit('Re-bonjour ! 😊 On continue ? (Le bouton « 🆕 Nouvelle conversation » efface tout.)'); menu(); ecouter(); return; }
+    if (ancien) { $('#chat').innerHTML = ancien; delete $('#chat').dataset.ec; $('#chat').querySelectorAll('.rep-inline input, .rep-inline button').forEach(x => x.disabled = true); $('#chat').querySelectorAll('.msg.lui').forEach(m => { if (/^\s*Re-bonjour/.test(m.querySelector('.txt').textContent)) m.remove(); }); $('#chat').scrollTop = $('#chat').scrollHeight; dit('Re-bonjour ! 😊 On continue ? (Le bouton « 🆕 Nouvelle conversation » efface tout.)'); menu(); ecouter(); return; }
     const ta = $('#msg-h'); ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = Math.min(140, ta.scrollHeight) + 'px'; });
     setTimeout(() => ta && ta.focus(), 50);
     dit(`Salut ! Je suis <b>Hibou</b> 🦉. Écris-moi ta question comme tu veux : je t’explique les leçons, je fais et je vérifie les calculs avec toi, je te pose des questions et je t’aide quand tu te trompes.${S.n ? `<br>On travaille le <b>chapitre ${S.n}</b> : ${titreCh(S.n)}.` : ''}`);
