@@ -601,8 +601,6 @@ body { background:#dff3fd; }
 .t-sous { display:grid; gap:6px; margin:6px 0 0 14px; }
 .t-sous a { display:flex; align-items:center; gap:10px; min-height:44px; padding:6px 12px; border:1.5px solid var(--ligne); border-radius:10px; background:#fff; color:var(--bleu); font-weight:700; text-decoration:none; }
 .t-sous a:hover { border-color:var(--bleu); background:var(--clair); }
-/* téléphone : la barre du bas mène déjà aux automatismes, aux tables et au hibou */
-@media (max-width:720px) { .raccourcis-accueil { display:none; } }
 @media print { .lien-parents { display:none; } }
 .tuiles:has(> .t-groupe[open]) { align-items:start; } .t-groupe:not([open]) > summary { height:100%; box-sizing:border-box; }
 @media (min-width:721px) and (max-width:900px) { header { padding-left:14px; padding-right:14px; gap:8px; } .nav-haut { gap:0; } .nav-haut a { padding:8px 9px; font-size:15px; } .nav-haut a span, .lien-parents span { display:none; } }
