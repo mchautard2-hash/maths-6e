@@ -846,11 +846,13 @@ const Auto = (() => {
       <section class="au-dojo">${hibouSVG}
         <div><h1>Automatismes</h1><p>Quelques minutes par jour, et tu calcules vite et bien !</p>
         <p class="au-badges">${fl > 1 ? `<span>🔥 ${fl} jours de suite</span>` : ''}<span>★ ${et} étoile${et > 1 ? 's' : ''} sur ${3 * dispos.length}</span></p></div></section>
+      <div class="au-modes au-seul">
+        <button class="au-mode au-jour" data-m="jour"><span class="au-m-ico">📅</span><b>Le défi du jour</b><span>${dj !== undefined ? `Fait aujourd’hui : <b>${dj} / 10</b>. Reviens demain !` : 'Les mêmes 10 questions pour toute la classe.'}</span></button>
+      </div>
       <h2>Par chapitre</h2>
       <div class="au-chs">${chs.map(n => `<a href="#/automatismes/${n}" class="${n === der ? 'der' : ''}"><i>${n}</i><span>${nomCh(n)}</span></a>`).join('')}</div>
       <h2>Tout mélanger</h2>
       <div class="au-modes">
-        <button class="au-mode au-jour" data-m="jour"><span class="au-m-ico">📅</span><b>Le défi du jour</b><span>${dj !== undefined ? `Fait aujourd’hui : <b>${dj} / 10</b>. Reviens demain !` : 'Les mêmes 10 questions pour toute la classe.'}</span></button>
         <button class="au-mode au-libre" data-m="surprise"><span class="au-m-ico">🎁</span><b>La série surprise</b><span>10 questions sur les chapitres déjà vus, sans chrono.</span></button>
         <button class="au-mode au-course" data-m="course"><span class="au-m-ico">🏃</span><b>La course aux nombres</b><span>Les chapitres déjà vus, contre la montre.${d.record ? ` Ton record : <b>${d.record} / 10</b>.` : ''}</span></button>
       </div>

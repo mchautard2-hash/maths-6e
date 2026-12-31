@@ -32,12 +32,7 @@ function menu() {
     <div class="tuiles">
       <a class="tuile" href="https://mathix.org/permis_equerre/" target="_blank" rel="noopener"><span class="t-ico" aria-hidden="true">📐</span><span><span class="t-tit">Passer le permis équerre</span><span class="t-txt">Reconnaître et tracer des angles droits (site Mathix, nouvel onglet)</span></span></a>
       <a class="tuile" href="https://mathix.org/permis_rapporteur/" target="_blank" rel="noopener"><span class="t-ico" aria-hidden="true">🧭</span><span><span class="t-tit">Passer le permis rapporteur</span><span class="t-txt">Mesurer des angles (site Mathix, nouvel onglet)</span></span></a>
-    </div>
-    <details class="parents"><summary>👨‍👩‍👧 Pour les parents : comment utiliser ce site ?</summary>
-      <ul><li><b>Le cours</b> : votre enfant le complète en classe ; le <b>cours corrigé</b> permet de vérifier et de réviser.</li>
-      <li><b>Un peu chaque jour</b> vaut mieux que beaucoup la veille : 10 minutes d’automatismes ou de tables suffisent.</li>
-      <li>Avant un contrôle : la <b>carte mentale</b>, puis les <b>exercices corrigés</b> (correction en touchant ou en survolant l’exercice) et la <b>révision interactive</b>. La veille : le <b>contrôle blanc</b>, avec son corrigé.</li>
-      <li>Aucun compte : les résultats restent sur votre appareil. Le site compte seulement le nombre de visites, sans savoir qui vient (<a href="#/licence">en savoir plus</a>).</li></ul></details>`;
+    </div>`;
 }
 // Les documents du Drive s'affichent dans le site (aperçu intégré), sans renvoyer vers le Drive.
 const DOCS = {};
@@ -132,7 +127,11 @@ function chapitre(n) {
   const head = `${fil([['Accueil', '#/'], [`Chapitre ${n}`]])}<div class="ch-head"><span class="ch-ico">${ICO.chap(n)}</span><h1><span class="nch">Chapitre ${n}</span><br>${c.titre}</h1></div>`;
   if (!dispo(c)) { $('#app').innerHTML = `${head}<p class="nd big">Ce chapitre n’est pas encore disponible. Il arrivera au fil de l’année.</p><p class="rangee"><a class="btn" href="#chapitres">📚 Voir les chapitres ouverts</a> <a class="btn ghost" href="#/automatismes">⚡ M’entraîner en attendant</a></p>`; return; }
   try { localStorage.setItem('dernierCh', n); } catch (e) {}
-  const fiches = (c.fiches || []).map(f => tuile(f[1], ICO.fiche, f[0], 'Fiche d’exercices donnée en classe', true)).join('');
+  // plusieurs programmes de construction : un seul bouton, qui se déplie
+  const prog = (c.fiches || []).filter(f => /^Programme de construction/.test(f[0])), groupe = prog.length > 1;
+  const fiches = (c.fiches || []).filter(f => !groupe || !prog.includes(f)).map(f => tuile(f[1], ICO.fiche, f[0], 'Fiche d’exercices donnée en classe', true)).join('')
+    + (groupe ? `<details class="t-groupe"><summary class="tuile"><span class="t-ico">${ICO.fiche}</span><span><span class="t-tit">Programmes de construction</span><span class="t-txt">${prog.length} fiches d’exercices données en classe</span></span><span class="t-fl" aria-hidden="true">▼</span></summary>
+      <div class="t-sous">${prog.map((f, i) => { const t = f[0].split(/ : /)[1] || f[0]; return `<a href="${f[1]}" target="_blank" rel="noopener"><b>${i + 1}</b> ${t[0].toUpperCase() + t.slice(1)}</a>`; }).join('')}</div></details>` : '');
   const hibIco = `<svg class="ico" viewBox="0 0 80 90" aria-hidden="true"><ellipse cx="40" cy="55" rx="28" ry="32" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="29" cy="42" r="9" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="51" cy="42" r="9" fill="none" stroke="currentColor" stroke-width="4"/><path d="M16 30 L22 14 L32 26 M64 30 L58 14 L48 26" fill="none" stroke="currentColor" stroke-width="5"/></svg>`;
   let num = 2; // numéro de la dernière partie affichée
   const som = [['p-cours', '📘', 'Cours'], ['p-eval', '✏️', 'Réviser'], c.evaluation && ['p-test', '📝', 'Contrôle'], MATHIX[n] && ['p-jeux', '🎮', 'Jeux'], ['p-hibou', '🦉', 'Aide']].filter(Boolean);
@@ -213,6 +212,26 @@ function carte(n) {
   $('#app').innerHTML = fil([['Accueil', '#/'], [`Chapitre ${n}`, `#/ch/${n}`], ['Carte mentale']]) + Carte.page(c);
   requestAnimationFrame(() => Carte.liens());
 }
+function parents() {
+  document.title = 'Pour les parents – Maths 6e';
+  $('#app').innerHTML = `${fil([['Accueil', '#/'], ['Parents']])}<h1>👨‍👩‍👧 Pour les parents</h1>
+    <p>Vous pouvez aider votre enfant même si les maths sont loin pour vous : le site contient les explications et les corrections.</p>
+    <h2>Chaque jour : 10 minutes</h2>
+    <p><a href="#/automatismes">Le défi du jour</a> ou <a href="#/tables">les tables</a>. Un peu chaque jour vaut mieux que beaucoup la veille.</p>
+    <h2>Avant un contrôle</h2>
+    <p>Ouvrez le <a href="#chapitres">chapitre</a> concerné, puis suivez cet ordre :</p>
+    <ol class="etapes"><li><b>Quelques jours avant</b> : relire le cours corrigé et la carte mentale.</li>
+      <li><b>Ensuite</b> : faire les exercices corrigés (correction en touchant ou en survolant l’exercice) et la révision interactive.</li>
+      <li><b>La veille</b> : faire le contrôle blanc sans aide, puis le corriger avec les pages 3 et 4.</li></ol>
+    <h2>Il ou elle est bloqué(e) ?</h2>
+    <ul class="liens"><li>Demandez-lui de vous expliquer l’exercice avec ses mots : c’est souvent là que l’erreur apparaît.</li>
+      <li><a href="#/hibou">Le hibou des maths</a> réexplique les notions avec des exemples.</li>
+      <li>Si cela ne suffit pas, notez la question : votre enfant la posera en classe.</li></ul>
+    <h2>Le cours</h2>
+    <p>Votre enfant le complète en classe. Le <b>cours corrigé</b> permet de vérifier, ou de rattraper une absence.</p>
+    <h2>Vie privée</h2>
+    <p>Aucun compte : les résultats restent sur votre appareil. Le site compte seulement le nombre de visites, sans savoir qui vient (<a href="#/licence">en savoir plus</a>).</p>`;
+}
 function licence() {
   document.title = 'Licence et droits d’auteur';
   $('#app').innerHTML = `${fil([['Accueil', '#/'], ['Licence']])}<h1>Licence et droits d’auteur</h1>
@@ -238,6 +257,7 @@ function route() {
   if (h[0] === 'tables') return Tables.page();
   if (h[0] === 'automatismes') return h[1] ? Auto.chapitre(+h[1]) : Auto.page();
   if (h[0] === 'licence') return licence();
+  if (h[0] === 'parents') return parents();
   if (h[0] === 'prof') return Visites.page();
   if (h[0] === 'hibou') return Hibou.page(null);
   if (h[0] === 'ch' && h[1]) { const n = +h[1]; if (h[2] === 'doc' && h[3]) return doc(n, h[3]); if (h[2] === 'hibou') return Hibou.page(n); const v = { quiz, carte, exercices }[h[2]]; return v ? v(n) : chapitre(n); }

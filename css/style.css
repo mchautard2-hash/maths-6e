@@ -590,3 +590,19 @@ body[data-vue="accueil"] :is(.hero, .rac-carte, .chap-item, .tuile, main details
 /* 6e : une vallée en plein jour */
 :root { --ciel:linear-gradient(#a9dcf8, #dff3fd 55%, #fdf6e0); --sol:#7fbf6a; --hero:linear-gradient(#d3eefc, #f3fbff); }
 body { background:#dff3fd; }
+
+/* ----- lien Parents, défi du jour en premier, fiches regroupées ----- */
+.nav-haut { margin-left:auto; }
+.lien-parents { flex:none; display:flex; align-items:center; gap:7px; min-height:40px; padding:6px 13px; border:1.5px solid rgba(255,255,255,.75); border-radius:20px; color:#fff; font-weight:700; font-size:15px; text-decoration:none; }
+.lien-parents:hover { background:rgba(255,255,255,.16); } .lien-parents.actif { background:#fff; color:var(--bleu); }
+.au-seul { margin:16px 0 4px; }
+.t-groupe > summary { list-style:none; cursor:pointer; } .t-groupe > summary::-webkit-details-marker { display:none; }
+.t-fl { margin-left:auto; color:var(--pc, var(--bleu)); transition:transform .15s; } .t-groupe[open] .t-fl { transform:rotate(180deg); }
+.t-sous { display:grid; gap:6px; margin:6px 0 0 14px; }
+.t-sous a { display:flex; align-items:center; gap:10px; min-height:44px; padding:6px 12px; border:1.5px solid var(--ligne); border-radius:10px; background:#fff; color:var(--bleu); font-weight:700; text-decoration:none; }
+.t-sous a:hover { border-color:var(--bleu); background:var(--clair); }
+/* téléphone : la barre du bas mène déjà aux automatismes, aux tables et au hibou */
+@media (max-width:720px) { .raccourcis-accueil { display:none; } }
+@media print { .lien-parents { display:none; } }
+.tuiles:has(> .t-groupe[open]) { align-items:start; } .t-groupe:not([open]) > summary { height:100%; box-sizing:border-box; }
+@media (min-width:721px) and (max-width:900px) { header { padding-left:14px; padding-right:14px; gap:8px; } .nav-haut { gap:0; } .nav-haut a { padding:8px 9px; font-size:15px; } .nav-haut a span, .lien-parents span { display:none; } }
