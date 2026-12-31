@@ -578,6 +578,7 @@ body[data-vue="accueil"] :is(.hero, .rac-carte, .chap-item, .tuile, main details
 @keyframes flotte { from { transform:translateY(-7px); } to { transform:translateY(9px); } }
 @media screen and (max-width:1200px) { .decor .d-cg, .decor .d-cd { display:none; } }
 @media screen and (max-width:1100px) { .decor .d-g, .decor .d-d { display:none; } }
+@media screen and (max-width:1100px) { body[data-vue="accueil"] main#app::after { content:""; display:block; height:min(190px, 44vw); margin-top:22px; background:url(../img/frise.svg) center bottom / contain no-repeat; } body[data-vue="accueil"] main#app { padding-bottom:0; } }
 @media screen and (max-width:760px) {
   main#app, body[data-p] main#app { width:calc(100% - 16px); margin:8px auto 14px; border-radius:16px; padding-left:12px; padding-right:12px; }
   footer { width:calc(100% - 16px); padding-bottom:14px; margin-bottom:calc(80px + env(safe-area-inset-bottom)); }
