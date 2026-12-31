@@ -230,7 +230,7 @@ function route() {
   if (location.hash === '#chapitres') { const e = document.getElementById('chapitres'); if (e) { e.scrollIntoView({ behavior: 'smooth' }); document.querySelectorAll('[data-r]').forEach(a => a.classList.toggle('actif', a.dataset.r === 'chapitres')); return; } history.replaceState(null, '', '#/'); route(); const c = document.getElementById('chapitres'); if (c) c.scrollIntoView(); document.querySelectorAll('[data-r]').forEach(a => a.classList.toggle('actif', a.dataset.r === 'chapitres')); return; }
   const h = location.hash.replace(/^#\/?/, '').split('/');
   const ph = h[0] === 'hibou' || h[2] === 'hibou' ? 'hibou' : h[2] === 'carte' ? 'cours' : ['exercices', 'quiz'].includes(h[2]) ? 'eval' : '';
-  document.body.dataset.p = ph;
+  document.body.dataset.p = ph; document.body.dataset.vue = h[0] ? 'page' : 'accueil';
   document.querySelectorAll('[data-r]').forEach(a => a.classList.toggle('actif', a.dataset.r === (h[0] === 'ch' && h[2] === 'hibou' ? 'hibou' : h[0] === 'ch' ? 'chapitres' : h[0] || 'accueil')));
   Visites.signaler(); window.scrollTo(0, 0); const tp = document.getElementById('tip'); if (tp) tp.style.display = 'none';
   if (typeof Tables !== 'undefined') Tables.stop();

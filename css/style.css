@@ -550,3 +550,42 @@ figure.exo figcaption { display:flex; flex-wrap:wrap; justify-content:space-betw
 .t-emo { font-size:30px; line-height:36px; display:block; width:36px; text-align:center; } .p-eval .tuiles { grid-template-columns:repeat(auto-fit, minmax(255px, 1fr)); }
 @media (max-width:900px) { .au-chs { grid-template-columns:repeat(2, 1fr); } }
 @media (max-width:720px) { .au-chs { gap:8px; } .au-chs a { padding:7px 8px; gap:8px; font-size:13.5px; hyphens:auto; min-width:0; } .au-chs i { width:28px; height:28px; font-size:15px; } .au-un { grid-template-columns:1fr; } .p-eval .tuiles { grid-template-columns:1fr; } }
+
+/* ===== Décor du site (images dans img/) : le texte reste toujours sur un fond clair et uni ===== */
+.decor { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; background:var(--ciel); }
+.decor i { position:absolute; background:center bottom / contain no-repeat; }
+.decor .d-sol { left:0; right:0; bottom:0; height:230px; background-size:100% 100%; background-image:url(../img/sol.svg); }
+.decor .d-g, .decor .d-d { bottom:0; width:calc((100vw - 1010px) / 2); max-width:430px; aspect-ratio:420/640; }
+.decor .d-cg, .decor .d-cd { top:84px; width:calc((100vw - 1040px) / 2); max-width:330px; aspect-ratio:420/500; }
+.decor .d-g { left:0; background-image:url(../img/gauche.svg); } .decor .d-d { right:0; background-image:url(../img/droite.svg); }
+.decor .d-cg { left:12px; background-image:url(../img/ciel-gauche.svg); } .decor .d-cd { right:12px; background-image:url(../img/ciel-droite.svg); }
+main#app, body[data-p] main#app { box-sizing:border-box; width:calc(100% - 28px); max-width:1000px; margin:18px auto 26px; border-radius:20px; box-shadow:0 6px 26px rgba(16,34,74,.2); padding-bottom:34px; }
+main { background:#fff; } /* les teintes par partie (cours, révision, hibou) restent */
+main#app:focus { outline:none; }
+footer { box-sizing:border-box; width:calc(100% - 28px); max-width:1000px; margin:0 auto 22px; background:#fff; border:0; border-radius:16px; }
+/* accueil : les cartes sont posées directement sur le décor */
+body[data-vue="accueil"] main#app { background:none; box-shadow:none; padding-top:4px; padding-left:0; padding-right:0; }
+body[data-vue="accueil"] main h2 { display:table; background:#fff; border:0; border-radius:999px; padding:6px 20px; margin-top:26px; box-shadow:0 3px 10px rgba(16,34,74,.16); }
+body[data-vue="accueil"] main details { background:#fff; border-radius:14px; padding:4px 16px; }
+body[data-vue="accueil"] main summary { padding:9px 0; }
+body[data-vue="accueil"] .hero { background:url(../img/hero.svg) right bottom / cover no-repeat, var(--hero); }
+body[data-vue="accueil"] :is(.hero, .rac-carte, .chap-item, .tuile, main details) { box-shadow:0 3px 12px rgba(16,34,74,.14); }
+/* léger mouvement, sur l'accueil seulement : rien ne bouge pendant le travail */
+@media (prefers-reduced-motion:no-preference) {
+  body[data-vue="accueil"] .d-cd { animation:flotte 9s ease-in-out infinite alternate; }
+  body[data-vue="accueil"] .d-cg { animation:flotte 12s ease-in-out infinite alternate-reverse; }
+}
+@keyframes flotte { from { transform:translateY(-7px); } to { transform:translateY(9px); } }
+@media screen and (max-width:1200px) { .decor .d-cg, .decor .d-cd { display:none; } }
+@media screen and (max-width:1100px) { .decor .d-g, .decor .d-d { display:none; } }
+@media screen and (max-width:760px) {
+  main#app, body[data-p] main#app { width:calc(100% - 16px); margin:8px auto 14px; border-radius:16px; padding-left:12px; padding-right:12px; }
+  footer { width:calc(100% - 16px); padding-bottom:14px; margin-bottom:calc(80px + env(safe-area-inset-bottom)); }
+  .decor .d-sol { height:170px; bottom:56px; } .decor::after { content:""; position:absolute; left:0; right:0; bottom:0; height:57px; background:var(--sol); }
+}
+@media screen and (min-width:761px) { body[data-vue="accueil"] .hero { background:url(../img/hero-ciel.svg) right top / 250px auto no-repeat, url(../img/hero.svg) right bottom / cover no-repeat, var(--hero); } }
+@media print { .decor { display:none !important; } body { background:#fff !important; } main#app, body[data-p] main#app { width:auto; max-width:none; margin:0; padding:0; box-shadow:none; border-radius:0; } }
+@media (forced-colors:active) { .decor { display:none; } }
+/* 6e : une vallée en plein jour */
+:root { --ciel:linear-gradient(#a9dcf8, #dff3fd 55%, #fdf6e0); --sol:#7fbf6a; --hero:linear-gradient(#d3eefc, #f3fbff); }
+body { background:#dff3fd; }
