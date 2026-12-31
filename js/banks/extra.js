@@ -126,7 +126,7 @@ A[6] = {
   comparer: () => {
     const ref = dec(ri(21, 89), 1), cand = shuffle([r(ref + 0.05), r(ref - 0.05), r(ref + 0.1), r(ref - 0.01), r(ref + 0.001), r(ref - 0.3)]);
     return { type: 'tri', enonce: `Trie ces nombres par rapport à <b>${fr(ref)}</b>.`, items: cand.map(x => fr(x)), bins: [`plus grand que ${fr(ref)}`, `plus petit que ${fr(ref)}`], answer: cand.map(x => x > ref ? 0 : 1),
-      expl: `On écrit ${fr(ref)} = ${fr(ref)}00 pour comparer chiffre à chiffre : ${cand.map(x => `${fr(x)} ${x > ref ? '&gt;' : '&lt;'} ${fr(ref)}`).join(' ; ')}.` };
+      expl: `On écrit ${fr(ref)} = ${fr(ref, 3)} pour comparer chiffre à chiffre : ${cand.map(x => `${fr(x)} ${x > ref ? '&gt;' : '&lt;'} ${fr(ref)}`).join(' ; ')}.` };
   },
 };
 // ---------- chapitre 7

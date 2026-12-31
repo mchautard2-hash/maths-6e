@@ -66,7 +66,7 @@ BANKS[4] = [
         () => { const b = ri(4, 9), q = ri(8, 25), r = ri(1, b - 1), a = b * q + r; return num(`${fr(a)} bonbons sont partagés équitablement entre ${b} enfants. Combien chaque enfant reçoit-il de bonbons au maximum ?`, q, `${fr(a)} = ${b} × ${q} + ${r} : chacun reçoit ${q} bonbons et il en reste ${r}.`); },
         () => { const b = ri(4, 9), q = ri(8, 25), r = ri(1, b - 1), a = b * q + r; return num(`${fr(a)} bonbons sont partagés équitablement entre ${b} enfants (chacun en reçoit le plus possible). Combien de bonbons reste-t-il ?`, r, `${fr(a)} = ${b} × ${q} + ${r} avec ${r} &lt; ${b} : il en reste ${r}.`); },
         () => { const b = pick([45, 50, 52, 55, 60]), q = ri(3, 8), r = ri(1, b - 1), a = b * q + r; return num(`${fr(a)} élèves partent en sortie dans des cars de ${b} places. Combien faut-il de cars au minimum ?`, q + 1, `${fr(a)} = ${b} × ${q} + ${r} : ${q} cars sont pleins et il reste ${r} élèves, il faut donc un car de plus : ${q + 1} cars.`); },
-        () => { const b = pick([6, 8, 12]), q = ri(10, 40), r = ri(1, b - 1), a = b * q + r; return num(`On range ${fr(a)} œufs dans des boîtes de ${b}. Combien de boîtes pleines obtient-on ?`, q, `${fr(a)} = ${b} × ${q} + ${r} : ${q} boîtes pleines (et ${r} œufs restants).`); },
+        () => { const b = pick([6, 8, 12]), q = ri(10, 40), r = ri(1, b - 1), a = b * q + r; return num(`On range ${fr(a)} œufs dans des boîtes de ${b}. Combien de boîtes pleines obtient-on ?`, q, `${fr(a)} = ${b} × ${q} + ${r} : ${q} boîtes pleines (et ${r} œuf${r > 1 ? 's' : ''} restant${r > 1 ? 's' : ''}).`); },
       ];
       return l === 1 ? P[pick([0, 1])]() : l === 2 ? P[pick([0, 1, 3])]() : P[2]();
     } },

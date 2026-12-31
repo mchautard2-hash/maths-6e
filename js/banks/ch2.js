@@ -56,7 +56,7 @@ BANKS[2] = [
       if (l === 1) { const a = ri(12, 99), b = ri(3, 9); return num(`Calcule : ${a} × ${b}`, a * b, `${a} × ${b} = ${a * b}. Pense à la retenue des dizaines.` + Poser.mul(a, b)); }
       if (l === 2) {
         if (Math.random() < 0.4) { const a = ri(12, 999), p = pick([10, 100, 1000]); return num(`Calcule : ${fr(a)} × ${fr(p)}`, a * p, `Multiplier par ${fr(p)}, c'est écrire ${String(p).length - 1} zéro${p > 10 ? 's' : ''} à droite du nombre entier : ${fr(a * p)}.`, { show: fr(a * p) }); }
-        const a = ri(112, 489), b = ri(12, 39); return num(`Calcule : ${a} × ${b}`, a * b, `On pose : ${a} × ${b % 10} = ${a * (b % 10)} puis ${a} × ${b - b % 10} = ${fr(a * (b - b % 10))} (on décale d'un rang), et on additionne : ${fr(a * b)}.`, { show: fr(a * b) });
+        const a = ri(112, 489), b = ri(12, 39); return num(`Calcule : ${a} × ${b}`, a * b, `On pose : ${a} × ${b % 10} = ${fr(a * (b % 10))} puis ${a} × ${b - b % 10} = ${fr(a * (b - b % 10))} (on décale d'un rang), et on additionne : ${fr(a * b)}.`, { show: fr(a * b) });
       }
       const a = ri(205, 987), b = ri(102, 409);
       return num(`Calcule : ${a} × ${b}`, a * b, `On pose la multiplication en trois lignes (unités, dizaines, centaines de ${b}) puis on additionne : ${fr(a * b)}. Ordre de grandeur : ${fr(Math.round(a / 100) * 100)} × ${fr(Math.round(b / 100) * 100)} = ${fr(Math.round(a / 100) * Math.round(b / 100) * 10000)}.` + Poser.mul(a, b), { show: fr(a * b) });

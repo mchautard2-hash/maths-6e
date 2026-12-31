@@ -64,7 +64,7 @@ BANKS[6] = [
     gen(l) {
       if (l === 3 && Math.random() < 0.5) {
         const a = dec(ri(11, 98), 1), b = r(a + 0.1);
-        const good = fr(r(a + 0.05)); return qcm(`Quel nombre est compris entre ${fr(a)} et ${fr(b)} ?`, good, [fr(r(a + 0.5)), fr(r(b + 0.05)), fr(r(b + 0.01))], `On écrit ${fr(a)} = ${fr(a)}0 et ${fr(b)} = ${fr(b)}0 : par exemple ${good} est entre les deux.`);
+        const good = fr(r(a + 0.05)); return qcm(`Quel nombre est compris entre ${fr(a)} et ${fr(b)} ?`, good, [fr(r(a + 0.5)), fr(r(b + 0.05)), fr(r(b + 0.01))], `On écrit ${fr(a)} = ${fr(a, 2)} et ${fr(b)} = ${fr(b, 2)} : par exemple ${good} est entre les deux.`);
       }
       const x = dec(ri(1000, 9999) * 10 + ri(1, 9), 3), p = l === 1 ? 1 : l === 2 ? 0.1 : 0.01, k = l - 1;
       const N = Math.round(x * 1000), P = 10 ** (3 - k), lo = dec(Math.floor(N / P) * P, 3), hi = r(lo + p), inf = Math.random() < 0.5;
