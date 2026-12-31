@@ -239,7 +239,7 @@ function licence() {
     <p><label class="coche"><input type="checkbox" onchange="Visites.exclure(this.checked)" ${Visites.exclu() ? 'checked' : ''}> Ne pas compter cet appareil</label></p>`;
 }
 // un lien vers la page déjà affichée (même adresse) doit quand même la recharger
-document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash && !e.ctrlKey && !e.metaKey) { e.preventDefault(); route(); } });
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash && !e.ctrlKey && !e.metaKey) { e.preventDefault(); route(); Secrets.maj(); } });
 function route() {
   if (location.hash === '#chapitres') { const e = document.getElementById('chapitres'); if (e) { e.scrollIntoView({ behavior: 'smooth' }); document.querySelectorAll('[data-r]').forEach(a => a.classList.toggle('actif', a.dataset.r === 'chapitres')); return; } history.replaceState(null, '', '#/'); route(); const c = document.getElementById('chapitres'); if (c) c.scrollIntoView(); document.querySelectorAll('[data-r]').forEach(a => a.classList.toggle('actif', a.dataset.r === 'chapitres')); return; }
   const h = location.hash.replace(/^#\/?/, '').split('/');
@@ -258,14 +258,14 @@ function route() {
   if (h[0] === 'ch' && h[1]) { const n = +h[1]; if (h[2] === 'doc' && h[3]) return doc(n, h[3]); if (h[2] === 'hibou') return Hibou.page(n); const v = { quiz, carte, exercices }[h[2]]; return v ? v(n) : chapitre(n); }
   menu();
 }
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', () => { route(); Secrets.maj(); });
 // téléphone : quand le clavier est ouvert, on masque la barre de navigation du bas
 document.addEventListener('focusin', e => { if (e.target.matches('input:not([type=checkbox]):not([readonly]), textarea')) document.body.classList.add('clavier'); });
 document.addEventListener('focusout', () => setTimeout(() => { if (!document.activeElement || !document.activeElement.matches('input:not([type=checkbox]):not([readonly]), textarea')) document.body.classList.remove('clavier'); }, 100));
 window.addEventListener('resize', () => Carte.liens());
 window.addEventListener('beforeprint', () => setTimeout(() => Carte.liens(), 0));
 window.addEventListener('DOMContentLoaded', () => {
-  Carte.init(); route();
+  Carte.init(); route(); Secrets.init();
   const avant = JSON.stringify(CHAPITRES);   // on ne réaffiche que l'accueil ou une page de chapitre, et seulement si le Drive apporte du nouveau
-  Drive.charger().then(() => { if (/^(#\/?)?$|^#\/ch\/\d+$/.test(location.hash) && JSON.stringify(CHAPITRES) !== avant) { const y = scrollY; route(); scrollTo(0, y); } });
+  Drive.charger().then(() => { if (/^(#\/?)?$|^#\/ch\/\d+$/.test(location.hash) && JSON.stringify(CHAPITRES) !== avant) { const y = scrollY; route(); Secrets.maj(); scrollTo(0, y); } });
 });
