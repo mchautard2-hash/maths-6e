@@ -611,12 +611,12 @@ body { background:#dff3fd; }
 .oz-g { left:0; } .oz-d { right:0; } .oz-cg { left:12px; } .oz-cd { right:12px; }
 .oeuf { position:absolute; transform:translate(-50%, -50%); min-width:28px; min-height:28px; padding:0; border:0; border-radius:16px; background:none; cursor:pointer; pointer-events:auto; -webkit-tap-highlight-color:transparent; }
 .oeuf:hover, .oeuf:focus-visible { background:rgba(255,255,255,.12); outline:3px solid #fff; box-shadow:0 0 0 5px var(--bleu); }
-.oeuf.vu::after { content:"⭐"; position:absolute; right:-4px; top:-6px; font-size:15px; line-height:1; }
 .oeufs-frise { display:none; }
 .secret { position:fixed; z-index:45; box-sizing:border-box; width:340px; max-height:calc(100vh - 90px); overflow:auto; background:#fff; color:var(--ink); border:3px solid var(--bleu); border-radius:18px; padding:14px 18px; box-shadow:0 10px 30px rgba(10,24,56,.35); font-size:16px; line-height:1.5; }
 .secret h2 { margin:0 34px 6px 0; padding:0; border:0; font-size:19px; color:var(--bleu); } .secret p { margin:8px 0; }
 .secret .s-x { position:absolute; right:6px; top:6px; width:44px; height:44px; border:0; background:none; font-size:20px; color:#444; cursor:pointer; }
-.secret .s-rep { background:#eef8f0; border-left:5px solid #1e7a3c; border-radius:0 10px 10px 0; padding:8px 12px; outline:0; } .secret .s-nb { font-weight:700; font-size:15px; }
+.secret { outline:0; } .secret .s-img { display:block; width:100%; height:auto; margin:8px 0; background:#f7f9fd; border-radius:12px; } .secret .s-nb { font-weight:700; font-size:15px; color:var(--bleu); }
+.secret { display:flex; flex-direction:column; } .s-corps { overflow:auto; } .s-bas { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-top:10px; } .s-bas .btn { min-height:44px; border-radius:22px; } .s-bonus { background:#fff; color:var(--bleu); }
 @media screen and (max-width:1200px) { .oz-cg, .oz-cd { display:none; } }
 @media screen and (max-width:1100px) {
   .oeufs { display:none; }
@@ -631,3 +631,5 @@ body { background:#dff3fd; }
 @keyframes scintille { 0%, 80%, 100% { box-shadow:0 0 0 0 rgba(255,255,255,0); } 90% { box-shadow:0 0 14px 7px rgba(255,240,150,.95); } }
 @media print { .oeufs, .oeufs-frise, .secret { display:none !important; } }
 @media (forced-colors:active) { .oeufs, .oeufs-frise { display:none; } }
+@media screen and (max-width:720px) { .secret.haut { max-height:calc(100vh - 64px - 62px); max-height:calc(100dvh - 64px - 62px); } }
+@media screen and (max-width:350px) { .secret { font-size:15px; line-height:1.4; padding:10px 14px; } }
