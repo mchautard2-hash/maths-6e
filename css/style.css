@@ -660,3 +660,21 @@ a.hero-hibou span { white-space:nowrap; }
 @media (max-width:640px) { a.hero-hibou { font-size:12px; } a.hero-hibou span { padding:3px 5px; } }
 @media (max-width:360px) { .chap-list { grid-template-columns:minmax(0, 1fr); } .hero-btns .btn { padding:9px 14px; } }
 @media (max-width:640px) { .bilan .tb { font-size:14px; table-layout:fixed; width:100%; } .bilan .tb th, .bilan .tb td { padding:6px 5px; overflow-wrap:anywhere; } .bilan .tb th:nth-child(2) { width:25%; } .bilan .tb th:nth-child(3) { width:25%; } .bilan .tb .st { white-space:normal; } }
+
+/* garde-robe : le hibou reste visible pendant le choix */
+.gr { display:grid; grid-template-columns:270px minmax(0, 1fr); gap:24px; align-items:start; margin-bottom:22px; }
+.gr-haut { position:sticky; top:72px; z-index:6; display:block; background:#fff; }
+.gr-haut .gr-svg { width:auto; max-width:100%; height:min(240px, calc(100vh - 290px)); min-height:110px; margin:0 auto; }
+.gr-txt p { margin:6px 0; text-align:center; }
+.gr-onglets { display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-top:10px; }
+.gr-onglets button { min-height:44px; padding:4px 0; font:inherit; font-size:16px; color:var(--bleu); background:#fff; border:2px solid var(--bleu); border-radius:10px; cursor:pointer; }
+.gr-onglets button[aria-pressed="true"] { background:var(--bleu); color:#fff; font-weight:700; }
+.gr-liste[hidden] { display:none; }
+@media (max-width:640px) {
+  .gr { display:block; }
+  .gr-haut { top:50px; display:grid; grid-template-columns:auto minmax(0, 1fr); align-items:center; gap:4px 14px; padding:4px 0 10px; margin-bottom:10px; border-bottom:2px solid var(--ligne); }
+  .gr-haut .gr-svg { height:clamp(110px, 23vh, 170px); }
+  .gr-txt p { text-align:left; font-size:16px; line-height:1.35; margin:4px 0; } .gr-onglets { grid-column:1 / -1; margin-top:4px; }
+}
+@media (prefers-reduced-motion:no-preference) { .gr-svg.saut { animation:gr-saut .35s ease-out; } @keyframes gr-saut { 40% { transform:translateY(-7px) scale(1.04); } } }
+@media (min-width:641px) and (max-height:480px) { .gr-haut { top:60px; } .gr-haut .gr-txt { display:none; } .gr-haut .gr-svg { height:min(170px, calc(100vh - 150px)); } }

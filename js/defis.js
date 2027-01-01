@@ -38,17 +38,25 @@ const Defis = (() => {
     const d = lire(), n = d.n || 0, suiv = TENUE.find(o => o.s > n), T = porte();
     document.title = 'Mon hibou';
     $('#app').innerHTML = `${fil([['Accueil', '#/'], ['Mon hibou']])}<h1>🦉 Mon hibou</h1>
-      <div class="gr-haut"><div id="gr-hib">${hibou('gr-svg')}</div><div><p class="big">Tu as réussi <b>${pl(n, 'défi')}</b>.</p><p>${suiv ? `Encore <b>${pl(suiv.s - n, 'défi')}</b> pour gagner : <b>${suiv.n}</b>.` : 'Tu as débloqué toute la garde-robe, bravo ! 🏆'}</p></div></div>
-      ${Object.entries(PLACES).map(([p, nom]) => `<h2>${nom}</h2><div class="gr-liste"><button type="button" class="gr-obj" data-p="${p}" data-id="" aria-pressed="${!T[p]}"><span class="gr-ico">∅</span><span>Rien</span></button>${TENUE.filter(o => o.p === p).map(o => o.s <= n
+      <div class="gr"><div class="gr-haut"><div id="gr-hib">${hibou('gr-svg')}</div><div class="gr-txt"><p>Tu as réussi <b>${pl(n, 'défi')}</b>.</p><p>${suiv ? `Encore <b>${pl(suiv.s - n, 'défi')}</b> pour gagner : <b>${suiv.n}</b>.` : 'Tu as débloqué toute la garde-robe, bravo ! 🏆'}</p></div>
+        <div class="gr-onglets" role="group" aria-label="Que veux-tu changer ?">${Object.entries(ONGLETS).map(([p, nom]) => `<button type="button" data-o="${p}" aria-pressed="false">${nom}</button>`).join('')}</div></div>
+      <div class="gr-choix">${Object.entries(PLACES).map(([p, nom]) => `<div class="gr-liste" data-l="${p}" role="group" aria-label="${nom}"><button type="button" class="gr-obj" data-p="${p}" data-id="" aria-pressed="${!T[p]}"><span class="gr-ico">∅</span><span>Rien</span></button>${TENUE.filter(o => o.p === p).map(o => o.s <= n
         ? `<button type="button" class="gr-obj" data-p="${p}" data-id="${o.id}" aria-pressed="${T[p] === o.id}"><span class="gr-ico">${vignette(o)}</span><span>${o.n}</span></button>`
-        : `<div class="gr-obj off"><span class="gr-ico">🔒</span><span>${o.n}<br><small>à ${o.s} défi${o.s > 1 ? 's' : ''}</small></span></div>`).join('')}</div>`).join('')}
+        : `<div class="gr-obj off"><span class="gr-ico">🔒</span><span>${o.n}<br><small>à ${o.s} défi${o.s > 1 ? 's' : ''}</small></span></div>`).join('')}</div>`).join('')}</div></div>
       <div class="df-info"><b>Comment réussir un défi\u00a0?</b> Termine une série d’automatismes, de tables ou de révision interactive avec au moins la moitié de bonnes réponses, ou trouve l’énigme de la semaine. Jusqu’à ${MAX} défis comptent chaque jour : un peu tous les jours, c’est le mieux !</div>
       <p class="tb-boutons"><a class="btn" href="#/automatismes">⚡ Faire un défi</a></p>`;
+    const onglet = p => {
+      document.querySelectorAll('.gr-onglets button').forEach(x => x.setAttribute('aria-pressed', x.dataset.o === p));
+      document.querySelectorAll('.gr-liste').forEach(x => { x.hidden = x.dataset.l !== p; });
+    };
+    document.querySelectorAll('.gr-onglets button').forEach(b => b.onclick = () => onglet(b.dataset.o));
+    onglet('tete');
     document.querySelectorAll('.gr-obj[data-p]').forEach(b => b.onclick = () => {
-      const e = lire(); e.tenue = { ...porte(), [b.dataset.p]: b.dataset.id }; ecrire(e); $('#gr-hib').innerHTML = hibou('gr-svg');
+      const e = lire(); e.tenue = { ...porte(), [b.dataset.p]: b.dataset.id }; ecrire(e); $('#gr-hib').innerHTML = hibou('gr-svg saut');
       document.querySelectorAll(`.gr-obj[data-p="${b.dataset.p}"]`).forEach(x => x.setAttribute('aria-pressed', x === b));
     });
   }
+  const ONGLETS = { tete: 'Tête', yeux: 'Yeux', cou: 'Cou', aile: 'Aile', dos: 'Dos' };
   const BOITE = { tete: '44 0 132 92', yeux: '48 62 124 72', cou: '50 124 120 76', aile: '150 70 66 112', dos: '14 108 192 94' };
   const vignette = o => `<svg viewBox="${BOITE[o.p]}" aria-hidden="true">${o.d}</svg>`;
 
