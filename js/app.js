@@ -18,8 +18,9 @@ function menu() {
         <h1>Les maths, pas à pas</h1>
         <p>Les <b>cours</b> et leurs corrigés, des <b>exercices corrigés</b>, des <b>révisions en jeu</b>… et un hibou pour t’aider.</p>
         <p class="hero-btns">${der ? `<a class="btn" href="#/ch/${der.n}">▶ Reprendre le ch<span class="gd">apitre</span><span class="pt">.</span> ${der.n}</a>` : '<a class="btn" href="#chapitres">📚 Mes chapitres</a>'} <a class="btn ghost" href="#/automatismes">⚡ ${dj != null ? `Défi du jour : ${dj} / 10 ✔` : 'Le défi du jour'}</a></p></div>
-      ${'<svg viewBox="0 0 220 200" class="hero-hibou" aria-hidden="true"><g font-weight="700" font-size="26" fill="#9db7df"><text x="8" y="40">+</text><text x="180" y="52">×</text><text x="12" y="170">÷</text><text x="186" y="168">=</text><text x="40" y="104" font-size="18">3,5</text><text x="160" y="110" font-size="18">½</text></g><ellipse cx="110" cy="118" rx="58" ry="66" fill="#f4e3c4" stroke="#5a3e1b" stroke-width="5"/><path d="M70 74 L60 34 L94 62 M150 74 L160 34 L126 62" fill="#f4e3c4" stroke="#5a3e1b" stroke-width="5" stroke-linejoin="round"/><circle cx="88" cy="98" r="20" fill="#fff" stroke="#5a3e1b" stroke-width="4"/><circle cx="132" cy="98" r="20" fill="#fff" stroke="#5a3e1b" stroke-width="4"/><circle cx="92" cy="100" r="8" fill="#1b2233"/><circle cx="128" cy="100" r="8" fill="#1b2233"/><circle cx="95" cy="97" r="2.5" fill="#fff"/><circle cx="131" cy="97" r="2.5" fill="#fff"/><path d="M102 116 L110 130 L118 116 Z" fill="#e8a33a" stroke="#5a3e1b" stroke-width="2"/><path d="M80 150 q30 18 60 0" fill="none" stroke="#e3cfa6" stroke-width="5" stroke-linecap="round"/><path d="M66 60 h88 l-44 -22 z" fill="#1d4f91"/><rect x="104" y="38" width="12" height="6" fill="#1d4f91"/><path d="M154 60 v22" stroke="#e8a33a" stroke-width="3"/><circle cx="154" cy="84" r="4" fill="#e8a33a"/></svg>'}
+      <a class="hero-hibou" href="#/mon-hibou" aria-label="Habiller mon hibou">${Defis.hibou('')}<span>Habille‑moi !</span></a>
     </section>
+    ${Defis.semaine()}
     <h2 id="chapitres">📚 Les chapitres</h2>
     <div class="chap-list">${ouverts.map(item).join('')}</div>
     ${aVenir.length ? `<details class="a-venir"><summary>🔒 ${aVenir.length} chapitre${aVenir.length > 1 ? 's' : ''} à venir au fil de l’année</summary><div class="chap-list">${aVenir.map(item).join('')}</div></details>` : ''}
@@ -225,7 +226,7 @@ function parents() {
     <h2>Le cours</h2>
     <p>Votre enfant le complète en classe. Le <b>cours corrigé</b> permet de vérifier, ou de rattraper une absence.</p>
     <h2>Vie privée</h2>
-    <p>Aucun compte : les résultats restent sur votre appareil. Le site compte seulement le nombre de visites, sans savoir qui vient (<a href="#/licence">en savoir plus</a>).</p>`;
+    <p>Aucun compte : les résultats restent sur votre appareil. Le site compte seulement le nombre de visites et de défis réussis, sans savoir par qui (<a href="#/licence">en savoir plus</a>).</p>`;
 }
 function licence() {
   document.title = 'Licence et droits d’auteur';
@@ -235,7 +236,7 @@ function licence() {
     <h2>Ce qui est autorisé</h2><ul class="liens"><li>Consulter, télécharger, imprimer et partager les documents, par exemple avec un camarade ou en classe.</li></ul>
     <h2>À condition de</h2><ul class="liens"><li><b>citer l’auteur</b> (« M. C., collège Jean Moulin ») et la licence ;</li><li><b>ne pas en faire un usage commercial</b> (vente, site payant…) ;</li><li><b>ne pas diffuser de version modifiée</b>.</li></ul>
     <p class="note">Pour toute autre utilisation, demander l’autorisation à l’auteur par l’intermédiaire du collège.</p>
-    <h2>Le compteur de visites</h2><p>Le professeur connaît seulement le nombre de visites et d’appareils par jour. Ni nom, ni réponse, ni page consultée ne sont transmis au compteur. Pour ne pas compter deux fois la même visite, l’appareil garde l’heure de sa dernière page. L’envoi passe par un script Google : comme pour tout site, Google reçoit alors l’adresse IP de l’appareil, qui n’apparaît pas dans le compteur.</p>
+    <h2>Le compteur de visites et de défis</h2><p>Le professeur connaît seulement le nombre de visites et d’appareils par jour. Quand une série est réussie, le site envoie « un défi de plus » pour la jauge commune à tous les élèves. Ni nom, ni réponse, ni page consultée ne sont transmis au compteur. Pour ne pas compter deux fois la même visite, l’appareil garde l’heure de sa dernière page. L’envoi passe par un script Google : comme pour tout site, Google reçoit alors l’adresse IP de l’appareil, qui n’apparaît pas dans le compteur.</p>
     <p><label class="coche"><input type="checkbox" onchange="Visites.exclure(this.checked)" ${Visites.exclu() ? 'checked' : ''}> Ne pas compter cet appareil</label></p>`;
 }
 // un lien vers la page déjà affichée (même adresse) doit quand même la recharger
@@ -253,6 +254,9 @@ function route() {
   if (h[0] === 'automatismes') return h[1] ? Auto.chapitre(+h[1]) : Auto.page();
   if (h[0] === 'licence') return licence();
   if (h[0] === 'parents') return parents();
+  if (h[0] === 'enigme') return Enigmes.page();
+  if (h[0] === 'defi') return Defis.page();
+  if (h[0] === 'mon-hibou') return Defis.garderobe();
   if (h[0] === 'prof') return Visites.page();
   if (h[0] === 'hibou') return Hibou.page(null);
   if (h[0] === 'ch' && h[1]) { const n = +h[1]; if (h[2] === 'doc' && h[3]) return doc(n, h[3]); if (h[2] === 'hibou') return Hibou.page(n); const v = { quiz, carte, exercices }[h[2]]; return v ? v(n) : chapitre(n); }
@@ -265,7 +269,7 @@ document.addEventListener('focusout', () => setTimeout(() => { if (!document.act
 window.addEventListener('resize', () => Carte.liens());
 window.addEventListener('beforeprint', () => setTimeout(() => Carte.liens(), 0));
 window.addEventListener('DOMContentLoaded', () => {
-  Carte.init(); route(); Secrets.init();
+  Carte.init(); route(); Secrets.init(); Defis.init();
   const avant = JSON.stringify(CHAPITRES);   // on ne réaffiche que l'accueil ou une page de chapitre, et seulement si le Drive apporte du nouveau
   Drive.charger().then(() => { if (/^(#\/?)?$|^#\/ch\/\d+$/.test(location.hash) && JSON.stringify(CHAPITRES) !== avant) { const y = scrollY; route(); Secrets.maj(); scrollTo(0, y); } });
 });

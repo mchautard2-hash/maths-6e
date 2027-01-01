@@ -207,6 +207,7 @@ const Tables = (() => {
       <div class="tb-fin"><h1>${titre}</h1><p class="big">${msg}</p>
       ${errs.length ? `<div class="encadre pg"><b>À revoir :</b><ul>${errs.map(([a, b]) => `<li><b>${a} × ${b} = ${a * b}</b> — <span class="small">${astuce(a, b)}</span></li>`).join('')}</ul></div>` : ''}
       <p class="tb-boutons"><button class="btn" id="tb-rejouer">🔁 Rejouer</button> ${errs.length ? '<button class="btn" id="tb-pieges">🎯 Revoir mes pièges</button>' : ''} <button class="btn ghost" id="tb-changer">Changer de jeu</button></p></div>`;
+    if (!abandon && (g.mode === 'course' ? g.pos >= ARRIVEE : g.bons >= (g.mode === 'chrono' ? 10 : 5) && g.bons >= g.erreurs.length)) { const z = document.createElement('div'); $('.tb-fin .big').after(z); Defis.reussi(z); }
     $('#tb-rejouer').onclick = () => jouer(g.mode, g.niveau);
     if ($('#tb-pieges')) $('#tb-pieges').onclick = () => jouer('pieges');
     $('#tb-changer').onclick = () => page();

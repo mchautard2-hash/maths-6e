@@ -1017,6 +1017,7 @@ const Auto = (() => {
       <p class="tb-boutons"><button class="btn" id="au-rejouer">🔁 ${p.mode === 'jour' ? 'Refaire le défi' : 'Rejouer'}</button>${faibles.length ? ` <button class="btn ghost" id="au-faibles">🎯 M’entraîner sur mes erreurs</button>` : ''} <button class="btn ghost" id="au-menu">Choisir autre chose</button></p>
       ${ko.length ? `<h2>À revoir (${ko.length})</h2><ul class="au-corr">${ko.map(ligne).join('')}</ul>` : ''}
       ${bons.length ? `<details class="au-bons"><summary>✅ Mes bonnes réponses (${bons.length})</summary><ul class="au-corr">${bons.map(ligne).join('')}</ul></details>` : ''}</div>`;
+    if (!arret && n >= 5 && ok / n >= 0.5) { const z = document.createElement('div'); $('.au-fin .tb-boutons').before(z); Defis.reussi(z); }
     $('#au-rejouer').onclick = () => lancer(p.mode, p.ids, p.opt);
     if ($('#au-faibles')) $('#au-faibles').onclick = () => lancer('libre', faibles, { max: 10, g: p.opt.g, ch: p.opt.ch });
     $('#au-menu').onclick = () => p.opt.ch ? chapitre(p.opt.ch) : page();

@@ -126,6 +126,7 @@ const Quiz = {
       ${n ? `<table class="tb"><tr><th>Compétence</th><th>Réussites</th><th>Bilan</th></tr>${rows}</table>
       <p class="small">« Acquis » : les dernières questions, de niveau ★★ ou ★★★, sont réussies. Pour une compétence « À revoir », relis la partie du cours indiquée puis recommence.</p>` : ''}
       <div class="row"><button class="btn" id="again">Recommencer une série</button><a class="btn ghost" href="#/ch/${S.ch.n}">Retour au chapitre</a></div></div>`;
+    if (n >= 8 && pct >= 50) { const z = document.createElement('div'); R.querySelector('.bilan .big').after(z); Defis.reussi(z); }
     R.querySelector('#again').onclick = () => this.start(S.ch, R, true);
   }
 };

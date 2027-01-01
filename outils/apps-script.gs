@@ -1,6 +1,7 @@
 /**
  * Script Google Apps Script des sites « Maths en 6e » et « Maths en 5e »
  *  - liste les dossiers de chapitres du Drive de 6e (mise à jour automatique du site de 6e) ;
+ *  - compte les défis réussis par niveau, pour la jauge commune ;
  *  - compte les visites de chaque site, séparément (des nombres par jour, rien d'autre) et affiche le bilan au professeur.
  */
 const RACINE = '1WK80lztge6tLh9h1Tw2Sjov0fXwOJ2ZD';
@@ -9,6 +10,19 @@ const CODE_BILAN = 'CHOISIR-UN-CODE';
 
 function doGet(e) {
   const p = (e && e.parameter) || {};
+  // Défi de la classe : ajoute 1 défi (defi=6 ou defi=5) ou lit le total (defis=6 ou defis=5). Repart à zéro chaque 1er août.
+  const classe = p.defi || p.defis;
+  if (classe === '6' || classe === '5') {
+    const P = PropertiesService.getScriptProperties(), jour = Utilities.formatDate(new Date(), 'Europe/Paris', 'yyyy-MM-dd');
+    const annee = +jour.slice(0, 4) - (+jour.slice(5, 7) < 8 ? 1 : 0), cle = 'defi' + classe + '-' + annee, lire = () => JSON.parse(P.getProperty(cle) || '{"n":0}');
+    let d = lire(); const verrou = LockService.getScriptLock();
+    if (p.defi && verrou.tryLock(8000)) {
+      d = lire(); if (d.j !== jour) { d.j = jour; d.a = 0; }
+      if (d.a < 150) { d.n++; d.a++; P.setProperty(cle, JSON.stringify(d)); } // 150 par jour au maximum, contre les abus
+      verrou.releaseLock();
+    }
+    return json({ defis: d.n });
+  }
   if (p.visite) { compter('v-', p.visite === '2'); return json({ ok: true }); }     // site de 6e
   if (p.visite5) { compter('v5-', p.visite5 === '2'); return json({ ok: true }); }  // site de 5e
   if (p.bilan !== undefined) return bilan(p.bilan, p.site === '5');
