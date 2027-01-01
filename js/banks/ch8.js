@@ -11,7 +11,7 @@ BANKS[8] = [
       else { a = pick([ri(5, 60), dec(ri(10, 99), 1)]); b = dec(ri(101, 999), pick([2, 3])); op = '−'; if (b > a) a = r(a + Math.ceil(b)); }
       if (op === '−' && b > a) [a, b] = [b, a];
       const res = op === '+' ? r(a + b) : r(a - b);
-      return num(`Calcule : ${fr(a)} ${op} ${fr(b)}`, res, `On aligne les virgules (unités sous unités, dixièmes sous dixièmes…) et on complète par des zéros si besoin : ${op === '−' && !fr(a).includes(',') ? `${fr(a)} = ${fr(a)},000 ; ` : ''}${fr(a)} ${op} ${fr(b)} = ${fr(res)}.` + Poser.addsub(a, b, op === '+' ? '+' : '-'), { show: fr(res) });
+      return num(`Calcule : ${fr(a)} ${op} ${fr(b)}`, res, `On aligne les virgules (unités sous unités, dixièmes sous dixièmes…) et on complète par des zéros si besoin : ${op === '−' && !fr(a).includes(',') ? `${fr(a)} = ${fr(a)},${'0'.repeat((fr(b).split(',')[1] || '0').length)} ; ` : ''}${fr(a)} ${op} ${fr(b)} = ${fr(res)}.` + Poser.addsub(a, b, op === '+' ? '+' : '-'), { show: fr(res) });
     } },
   { id: 'x10', nom: 'Multiplier par 10, 100, 1 000 ou par 0,1 ; 0,01 ; 0,001', partie: 'II.1 – Décaler la virgule',
     gen(l) {
@@ -54,8 +54,7 @@ BANKS[8] = [
   { id: 'problemes', nom: 'Problèmes et ordres de grandeur', partie: 'Problèmes',
     gen(l) {
       if (l === 1) {
-        const a = dec(ri(201, 989), 1); let b = ri(11, 49); if (b % 10 === 5) b++;
-        const oa = Math.round(a / 10) * 10, ob = Math.round(b / 10) * 10;
+        let a, b, oa, ob; do { a = dec(ri(201, 989), 1); b = ri(11, 49); oa = Math.round(a / 10) * 10; ob = Math.round(b / 10) * 10; } while (b % 10 === 5 || Math.abs(a * b - oa * ob) > .15 * a * b);
         return qcm(`Quel est le meilleur ordre de grandeur de ${fr(a)} × ${b} ?`, fr(oa * ob), [fr(oa * ob * 10), fr(Math.round(oa * ob / 10)), fr(oa + ob)], `${fr(a)} ≈ ${oa} et ${b} ≈ ${ob} : ${oa} × ${ob} = ${fr(oa * ob)}.`);
       }
       if (l === 2) {

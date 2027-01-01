@@ -94,7 +94,7 @@ A[4] = {
 // ---------- chapitre 5
 A[5] = {
   proprietes: () => ({ type: 'paires', enonce: `Relie chaque information à ce que l’on peut en déduire.`, pairs: shuffle([["(d₁) ⊥ (d₃) et (d₂) ⊥ (d₃)", "(d₁) // (d₂)"], ["(d₁) // (d₂) et (d₃) ⊥ (d₁)", "(d₃) ⊥ (d₂)"], ["(d₂) // (d₁) et (d₃) // (d₁)", "(d₂) // (d₃)"]]).map(p => p),
-    expl: `Propriété 1 : deux droites ⊥ à une même droite sont parallèles. Propriété 2 : si deux droites sont parallèles, toute perpendiculaire à l’une est perpendiculaire à l’autre. Propriété 3 : deux droites parallèles à une même droite sont parallèles.` }),
+    expl: `Propriété 1 : deux droites ⊥ à une même droite sont parallèles. Propriété 2 : deux droites parallèles à une même droite sont parallèles. Propriété 3 : si deux droites sont parallèles, toute perpendiculaire à l’une est perpendiculaire à l’autre.` }),
   defs: () => {
     const S = [['Deux droites parallèles se coupent toujours.', 1], ['Deux droites perpendiculaires sont sécantes.', 0], ['Deux droites sécantes sont toujours perpendiculaires.', 1], ["« (d) ⊥ (d') » se lit « (d) est perpendiculaire à (d') ».", 0], ['Par un point A, il passe une seule droite parallèle à une droite (d).', 0], ['Deux droites sécantes ont deux points communs.', 1], ["On vérifie un angle droit avec l’équerre.", 0], ["Deux droites qui ne se coupent pas sur la feuille sont toujours parallèles.", 1]];
     const ch = shuffle(S).slice(0, 5);
@@ -115,7 +115,7 @@ A[6] = {
     let t; do t = ri(1, n * sub - 1); while (t % sub === 0);
     const val = r(start + t * unit / sub), labels = {}; for (let k = 0; k <= n; k++) labels[k * sub] = fr(r(start + k * unit));
     return { type: 'placer', enonce: `Place le point A d’abscisse <b>${fr(val)}</b>.`, ligne: { n, sub, labels }, answer: t, show: `A(${fr(val)})`,
-      expl: `Chaque unité (${fr(unit)}) est partagée en 10 : une petite graduation vaut ${fr(r(unit / 10))}. ${fr(val)} = ${fr(start)} + ${t} × ${fr(r(unit / 10))}.` };
+      expl: `Chaque intervalle de ${fr(unit)} est partagé en 10 : une petite graduation vaut ${fr(r(unit / 10))}. ${fr(val)} = ${fr(start)} + ${t} × ${fr(r(unit / 10))}.` };
   },
   fracdec: () => {
     const n = ri(2, 9); let m = ri(11, 99); if (m % 10 === 0) m++;

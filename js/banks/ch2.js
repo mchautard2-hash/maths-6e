@@ -42,13 +42,15 @@ BANKS[2] = [
     } },
   { id: 'odg', nom: 'Ordre de grandeur', partie: 'Ordre de grandeur',
     gen(l) {
-      let a, b, op, oa, ob, res;
+      let a, b, op, oa, ob, res, exact;
       const arr = (x, p) => Math.round(x / p) * p;
+      do {
       if (l === 1) { a = ri(110, 980); b = ri(110, 980); op = '+'; oa = arr(a, 100); ob = arr(b, 100); res = oa + ob; }
-      else if (l === 2) { a = ri(1100, 9800); b = ri(110, 980); op = pick(['+', '−']); oa = arr(a, 1000) === 0 ? 1000 : arr(a, 100); ob = arr(b, 100); if (op === '−' && ob >= oa) op = '+'; res = op === '+' ? oa + ob : oa - ob; }
+      else if (l === 2) { a = ri(1100, 9800); b = ri(110, 980); op = pick(['+', '−']); oa = arr(a, 1000) === 0 ? 1000 : arr(a, 100); ob = arr(b, 100); if (op === '−' && oa - ob < 500) op = '+'; res = op === '+' ? oa + ob : oa - ob; }
       else { a = ri(21, 98); b = ri(110, 980); op = '×'; oa = arr(a, 10); ob = arr(b, 100); res = oa * ob; }
-      const exact = op === '+' ? a + b : op === '−' ? a - b : a * b;
-      return qcm(`Quel est le meilleur ordre de grandeur de ${fr(a)} ${op} ${fr(b)} ?`, fr(res), [fr(res * 10), fr(Math.round(res / 10)), fr(res + (op === '×' ? oa * 100 : 1000))],
+      exact = op === '+' ? a + b : op === '−' ? a - b : a * b;
+      } while (Math.abs(exact - res) > exact * .1);
+      return qcm(`Quel est le meilleur ordre de grandeur de ${fr(a)} ${op} ${fr(b)} ?`, fr(res), [fr(res * 10), fr(Math.round(res / 10)), fr(op === '×' ? oa + ob : res + 1000)],
         `On remplace chaque nombre par un nombre proche facile à calculer : ${fr(oa)} ${op} ${fr(ob)} = ${fr(res)}. (Le résultat exact est ${fr(exact)}.)`);
     } },
   { id: 'mult', nom: 'Multiplier', partie: 'II – Poser une multiplication',

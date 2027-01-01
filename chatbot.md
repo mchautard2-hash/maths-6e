@@ -3360,8 +3360,8 @@ Une droite est illimitée : elle n’a pas de longueur ! Si deux droites ne sont
 
 ### 📏 Les trois propriétés
 **P1** : si deux droites sont perpendiculaires à une même droite, alors elles sont parallèles.  
-**P2** : si deux droites sont parallèles et qu’une troisième droite est perpendiculaire à l’une, alors elle est perpendiculaire à l’autre.  
-**P3** : si deux droites sont parallèles à une même droite, alors elles sont parallèles entre elles.
+**P2** : si deux droites sont parallèles à une même droite, alors elles sont parallèles entre elles.  
+**P3** : si deux droites sont parallèles et qu’une troisième droite est perpendiculaire à l’une, alors elle est perpendiculaire à l’autre.
 
 :::info Exemple
 On sait que (d1) ⊥ (Δ) et (d2) ⊥ (Δ).  
@@ -3398,7 +3398,7 @@ On sait que (a) // (b) et (c) ⊥ (a). Que peut-on en déduire ?
 ## n5-3 q-ok
 
 ### ✅ Bravo, c’est juste !
-Propriété P2 : deux droites parallèles, une troisième perpendiculaire à l’une est perpendiculaire à l’autre. Donc (c) ⊥ (b).
+Propriété P3 : deux droites parallèles, une troisième perpendiculaire à l’une est perpendiculaire à l’autre. Donc (c) ⊥ (b).
 
 1. [➡️ Notion suivante : Tracer avec l’équerre](n5-4)
 2. [📚 Chapitre 5](Chapitre 5)
@@ -3409,7 +3409,7 @@ Propriété P2 : deux droites parallèles, une troisième perpendiculaire à l�
 ### ❌ Pas tout à fait…
 Tu as répondu **(c) // (b)**.
 
-Avec la propriété P2 : (c) est perpendiculaire à (a), donc aussi à (b) : (c) ⊥ (b).
+Avec la propriété P3 : (c) est perpendiculaire à (a), donc aussi à (b) : (c) ⊥ (b).
 
 1. [🔁 Je réessaie](n5-3 question)
 2. [↩️ Revoir l’explication](n5-3)
@@ -3609,7 +3609,7 @@ On sait que (a) // (b) et (c) ⊥ (a). Que peut-on en déduire ?
 
 `@score = calc(@score+1)`
 ### ✅ Juste !
-Propriété P2 : deux droites parallèles, une troisième perpendiculaire à l’une est perpendiculaire à l’autre. Donc (c) ⊥ (b).
+Propriété P3 : deux droites parallèles, une troisième perpendiculaire à l’une est perpendiculaire à l’autre. Donc (c) ⊥ (b).
 
 <span class="score">Score : `@score` / 3</span>
 
@@ -3620,7 +3620,7 @@ Propriété P2 : deux droites parallèles, une troisième perpendiculaire à l�
 ### ❌ Ce n’est pas ça.
 Tu as répondu **(c) // (b)**. La bonne réponse était **(c) ⊥ (b)**.
 
-Avec la propriété P2 : (c) est perpendiculaire à (a), donc aussi à (b) : (c) ⊥ (b).
+Avec la propriété P3 : (c) est perpendiculaire à (a), donc aussi à (b) : (c) ⊥ (b).
 
 <span class="score">Score : `@score` / 3</span>
 
@@ -3725,7 +3725,7 @@ Commence par (d1) et (d3) : elles sont toutes les deux perpendiculaires à (d2).
 ## Défi 5 ok
 
 ### 🏆 Défi réussi !
-P1 : (d1) et (d3) sont perpendiculaires à (d2), donc (d1) // (d3). Puis P2 : (d4) est perpendiculaire à (d3), donc aussi à sa parallèle (d1).
+P1 : (d1) et (d3) sont perpendiculaires à (d2), donc (d1) // (d3). Puis P3 : (d4) est perpendiculaire à (d3), donc aussi à sa parallèle (d1).
 
 1. [🧩 Un autre défi](Défis)
 2. [🏠 Menu](Menu principal)
@@ -3733,7 +3733,7 @@ P1 : (d1) et (d3) sont perpendiculaires à (d2), donc (d1) // (d3). Puis P2 : (d
 ## Défi 5 ko1
 
 ### 🤔 Pas encore…
-Tu as répondu **(d1) // (d4)**. On a (d1) // (d3) (P1). Mais (d4) ⊥ (d3), donc (d4) ⊥ (d1) (P2).
+Tu as répondu **(d1) // (d4)**. On a (d1) // (d3) (P1). Mais (d4) ⊥ (d3), donc (d4) ⊥ (d1) (P3).
 
 1. [🔁 Je réessaie](Défi 5)
 2. [💡 Un indice](Défi 5 indice)
@@ -3741,7 +3741,7 @@ Tu as répondu **(d1) // (d4)**. On a (d1) // (d3) (P1). Mais (d4) ⊥ (d3), don
 ## Défi 5 ko2
 
 ### 🤔 Pas encore…
-Tu as répondu **On ne peut rien dire**. Si, en enchaînant deux propriétés ! (d1) // (d3) par P1, puis (d4) ⊥ (d1) par P2.
+Tu as répondu **On ne peut rien dire**. Si, en enchaînant deux propriétés ! (d1) // (d3) par P1, puis (d4) ⊥ (d1) par P3.
 
 1. [🔁 Je réessaie](Défi 5)
 2. [💡 Un indice](Défi 5 indice)

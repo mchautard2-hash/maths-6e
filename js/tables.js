@@ -57,7 +57,7 @@ const Tables = (() => {
       <section class="tb-bloc"><h2>1. Choisis tes tables</h2>
         <div class="tb-chips">${chips}</div>
         <div class="tb-presets"><button data-p="2,5,10">Les faciles (2, 5, 10)</button><button data-p="3,4,6">Les moyennes (3, 4, 6)</button><button data-p="6,7,8,9">Les difficiles (6, 7, 8, 9)</button><button data-p="2,3,4,5,6,7,8,9,10">Toutes (2 à 10)</button><button data-p="11,12">11 et 12</button></div>
-        <p class="note">Conseil : commence par 2, 5 et 10, puis travaille une ou deux tables à la fois. D’abord juste, ensuite vite !</p>
+        <p class="note">Conseil : commence par 2, 5 et 10, puis travaille une ou deux tables à la fois. D’abord juste, ensuite vite&nbsp;!</p>
       </section>
       <section class="tb-bloc"><h2>2. Choisis ton jeu</h2>
         <div class="tb-modes">
