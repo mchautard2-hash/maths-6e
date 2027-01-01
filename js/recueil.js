@@ -1,8 +1,8 @@
 // Recueil de tous les cours corrigés, réservé au professeur (fichier identique sur les sites de 6e et de 5e).
 // Le fichier pdf/recueil.bin est chiffré (AES-256) : sans le code, il est illisible. Le code n'est écrit nulle part sur le site.
 const Recueil = {
-  // majuscules, accents et espaces ne comptent pas
-  propre: c => c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''),
+  // le code est vérifié tel quel : majuscules et symboles comptent
+  propre: c => c.normalize('NFC').trim(),
   html: () => `<h2>Tous les cours corrigés</h2><p>Un seul PDF avec tous les cours corrigés à la suite, pour projeter ou imprimer.</p>
     <form class="ansform" id="rec-form"><input type="password" id="rec-code" placeholder="Code du recueil" aria-label="Code du recueil" autocomplete="off" required><button class="btn">Ouvrir le recueil</button></form><div id="rec-msg" role="status"></div>`,
   brancher() {
