@@ -18,8 +18,9 @@ const Visites = {
   },
   page() {
     document.title = 'Espace du professeur';
-    $('#app').innerHTML = `${fil([['Accueil', '#/'], ['Espace du professeur']])}<h1>Bilan des visites</h1>
-      <p>Cette page est réservée au professeur. Quand vous ouvrez le bilan, vos propres visites sur cet appareil ne sont plus comptées.</p>
-      <form class="ansform" action="${DRIVE_SYNC_URL}" method="get" target="_blank" onsubmit="Visites.exclure(true)"><input type="password" name="bilan" placeholder="Code du bilan" aria-label="Code du bilan" autocomplete="off" required><button class="btn">Voir le bilan</button></form>`;
+    $('#app').innerHTML = `${fil([['Accueil', '#/'], ['Espace du professeur']])}<h1>Espace du professeur</h1><h2>Bilan des visites</h2>
+      <p>Quand vous ouvrez le bilan, vos propres visites sur cet appareil ne sont plus comptées.</p>
+      <form class="ansform" action="${DRIVE_SYNC_URL}" method="get" target="_blank" onsubmit="Visites.exclure(true)"><input type="password" name="bilan" placeholder="Code du bilan" aria-label="Code du bilan" autocomplete="off" required><button class="btn">Voir le bilan</button></form>${Recueil.html()}`;
+    Recueil.brancher();
   }
 };
